@@ -18,6 +18,7 @@ export const WithDot = { name: 'With dot', args: { dot: true, label: 'In review'
 
 export const AllTones = {
   name: 'All tones and variants',
+  parameters: { controls: { disable: true } },
   render: () => {
     const wrap = document.createElement('div');
     wrap.style.cssText = 'display:grid;gap:12px';

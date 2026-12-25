@@ -9,7 +9,7 @@ The design system for ERP and enterprise software, in code. Design tokens and HT
 | `tokens/` | The source of truth: design tokens exported from Figma, in the W3C design-token JSON format |
 | `scripts/build-tokens.mjs` | Turns the tokens into CSS variables (`dist/tokens.css`) |
 | `scripts/figma-export.js` | Re-exports the tokens from the Figma file |
-| `src/components/` | Components: Button, Input, Badge. Each has its CSS, a JS function and its Storybook stories |
+| `src/components/` | Components: Button, Input, Select, Checkbox, Badge, Table. Each has its CSS, a JS function and its Storybook stories |
 | `src/stories/` | Docs: introduction, colours, typography, spacing |
 | `.github/workflows/` | Publishes Storybook to GitHub Pages on every push |
 
@@ -62,4 +62,4 @@ Push this folder to a GitHub repository, then go to **Settings > Pages** and set
 
 ## Not yet in code
 
-The Figma library has 83 components. This repo starts with Button, Input and Badge, and their component tokens. The rest of the 646 Figma variables (component tokens for other components) are added as each component is built.
+The Figma library has 83 components. This repo has Button, Input, Select, Checkbox, Badge and Table, with their component tokens. The rest of the 646 Figma variables (component tokens for other components) are added as each component is built.

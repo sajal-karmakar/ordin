@@ -1,0 +1,18 @@
+/* Select: matches the Ordin Figma component "Select". Uses the native list, so keyboard and screen readers work. */
+.o-select { position: relative; display: flex; align-items: center; height: var(--size-control-sm);
+  border: var(--border-width-1) solid var(--field-border-default); border-radius: var(--radius-control);
+  background: var(--field-background-default); transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+.o-select:hover { border-color: var(--field-border-hover); }
+.o-select:focus-within { border-color: var(--field-border-focus); box-shadow: 0 0 0 3px var(--effect-focus-default); }
+.o-select select { appearance: none; -webkit-appearance: none; flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent;
+  padding: 0 36px 0 var(--spacing-12); color: var(--field-text-default); cursor: pointer;
+  font: var(--font-weight-regular) var(--body-md-size)/var(--body-md-line-height) var(--font-family-sans); }
+.o-select select:invalid, .o-select--empty select { color: var(--field-text-placeholder); }
+.o-select select option { color: var(--text-base-primary); background: var(--background-layer-overlay); }
+.o-select > .o-icon { position: absolute; right: var(--spacing-12); color: var(--field-icon-default); pointer-events: none; }
+.o-field--error .o-select { border-color: var(--field-border-error); }
+.o-field--error .o-select:focus-within { box-shadow: 0 0 0 3px var(--effect-focus-error); }
+.o-field--readonly .o-select, .o-field--readonly .o-select:hover { background: var(--field-background-readonly); border-color: var(--field-border-readonly); }
+.o-field--readonly .o-select select { cursor: default; }
+.o-field--readonly .o-select > .o-icon { display: none; }
+.o-field--disabled .o-select { pointer-events: none; }

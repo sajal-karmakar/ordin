@@ -25,6 +25,7 @@ export const Disabled = { args: { disabled: true } };
 
 export const AllVariants = {
   name: 'All variants',
+  parameters: { controls: { disable: true } },
   render: () => {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;flex-wrap:wrap;gap:12px;align-items:center';

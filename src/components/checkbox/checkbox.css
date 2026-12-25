@@ -1,0 +1,27 @@
+/* Checkbox: matches the Ordin Figma component "Checkbox" (16px box, radius checkbox, gap 8). */
+.o-check { display: inline-flex; align-items: flex-start; gap: var(--spacing-8); cursor: pointer; font-family: var(--font-family-sans); }
+.o-check__control { position: relative; display: flex; align-items: center; height: 20px; flex: none; }
+.o-check input { position: absolute; inset: 0; width: var(--size-selection); height: 20px; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
+.o-check__box {
+  width: var(--size-selection); height: var(--size-selection); display: grid; place-items: center;
+  border: var(--border-width-1) solid var(--selection-border-default); border-radius: var(--radius-checkbox);
+  background: var(--selection-background-default); color: var(--selection-icon-checked);
+  pointer-events: none; transition: background-color .15s ease-out, border-color .15s ease-out, box-shadow .15s ease-out;
+}
+.o-check__box .o-icon { width: 12px; height: 12px; opacity: 0; }
+.o-check:hover .o-check__box { border-color: var(--selection-border-hover); }
+.o-check input:checked + .o-check__box, .o-check input:indeterminate + .o-check__box { background: var(--selection-background-checked); border-color: var(--selection-border-checked); }
+.o-check:hover input:checked + .o-check__box, .o-check:hover input:indeterminate + .o-check__box { background: var(--selection-background-checked-hover); }
+.o-check input:checked + .o-check__box .o-icon--check, .o-check input:indeterminate + .o-check__box .o-icon--minus { opacity: 1; }
+.o-check input:indeterminate + .o-check__box .o-icon--check { display: none; }
+.o-check input:not(:indeterminate) + .o-check__box .o-icon--minus { display: none; }
+.o-check input:focus-visible + .o-check__box { border-color: var(--selection-border-focus); box-shadow: 0 0 0 3px var(--effect-focus-default); }
+.o-check__content { display: flex; flex-direction: column; gap: var(--spacing-2); }
+.o-check__label { font-size: var(--body-md-size); line-height: var(--body-md-line-height); color: var(--selection-label-default); }
+.o-check__desc { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--selection-description-default); }
+
+.o-check--error .o-check__box { border-color: var(--selection-border-error); }
+.o-check--error input:checked + .o-check__box { background: var(--selection-background-error); border-color: var(--selection-border-error); }
+.o-check--readonly { cursor: default; }
+.o-check--readonly .o-check__box, .o-check--readonly input:checked + .o-check__box { background: var(--selection-background-readonly); border-color: var(--selection-border-readonly); color: var(--selection-icon-readonly); }
+.o-check--disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }

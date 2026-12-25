@@ -1,0 +1,26 @@
+/* Table: matches the Ordin Figma "Table" (header 40, rows 40 or 32 compact, cell padding 12). */
+.o-table-wrap { border: var(--border-width-1) solid var(--table-border-default); border-radius: var(--radius-card); overflow: auto; background: var(--table-row-background-default); }
+.o-table { width: 100%; border-collapse: collapse; font-family: var(--font-family-sans); }
+.o-table th, .o-table td { padding: var(--spacing-4) var(--spacing-12); height: 40px; text-align: left; white-space: nowrap; border-bottom: var(--border-width-1) solid var(--table-border-default); }
+.o-table th { background: var(--table-header-background); color: var(--table-header-text); font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); font-weight: var(--font-weight-semibold); }
+.o-table td { color: var(--table-cell-text-default); font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); }
+.o-table tbody tr { background: var(--table-row-background-default); transition: background-color .1s ease-out; }
+.o-table tbody tr:hover { background: var(--table-row-background-hover); }
+.o-table tbody tr[aria-selected="true"] { background: var(--table-row-background-selected); }
+.o-table tbody tr:last-child td { border-bottom: 0; }
+.o-table--compact th, .o-table--compact td { height: var(--size-control-sm); }
+.o-table .o-num { text-align: right; font-variant-numeric: tabular-nums; }
+.o-table .o-muted { color: var(--table-cell-text-muted); }
+.o-table .o-cell-check { width: 40px; padding-right: 0; }
+.o-table a { color: var(--table-cell-link-text); text-decoration: none; }
+.o-table a:hover { text-decoration: underline; }
+.o-sort { display: inline-flex; align-items: center; gap: var(--spacing-4); border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
+.o-sort .o-icon { width: 14px; height: 14px; color: var(--table-header-icon); }
+.o-sort[aria-sort-active="true"] .o-icon { color: var(--table-sort-icon-active); }
+th.o-num .o-sort { flex-direction: row-reverse; }
+.o-table tfoot td { background: var(--table-footer-background); color: var(--table-footer-text); font-weight: var(--font-weight-semibold); border-top: var(--border-width-1) solid var(--table-border-default); border-bottom: 0; }
+.o-table .o-actions { display: flex; gap: var(--spacing-4); }
+.o-icon-btn { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: var(--radius-item); background: transparent; color: var(--table-cell-icon-default); cursor: pointer; }
+.o-icon-btn:hover { background: var(--background-state-hover); color: var(--icon-base-primary); }
+.o-icon-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--effect-focus-default); }
+.o-icon-btn--danger:hover { color: var(--icon-status-error); }
