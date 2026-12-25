@@ -28,7 +28,7 @@
 .o-btn--link:hover { text-decoration: underline; }
 
 .o-btn--loading { pointer-events: none; }
-.o-spinner { width: var(--size-icon-sm); height: var(--size-icon-sm); border-radius: var(--radius-pill); border: 2px solid currentColor; border-right-color: transparent; animation: o-spin .7s linear infinite; }
+.o-spinner { display: block; flex: none; box-sizing: border-box; width: var(--size-icon-sm); height: var(--size-icon-sm); border-radius: var(--radius-pill); border: 2px solid currentColor; border-right-color: transparent; animation: o-spin .7s linear infinite; }
 @keyframes o-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .o-spinner { animation-duration: 2s; } }
 

@@ -1,0 +1,22 @@
+/* Toast: matches the Ordin Figma "Toast" (360 wide, padding 12/12/12/16, radius overlay, shadow lg). */
+.o-toaster { position: fixed; right: var(--spacing-24); bottom: var(--spacing-24); z-index: 1000; display: flex; flex-direction: column; gap: var(--spacing-8); align-items: flex-end; pointer-events: none; }
+.o-toast { --toast-icon: var(--toast-default-icon);
+  pointer-events: auto; width: 360px; max-width: calc(100vw - 48px); display: flex; align-items: flex-start; gap: var(--spacing-12);
+  padding: var(--spacing-12) var(--spacing-12) var(--spacing-12) var(--spacing-16);
+  background: var(--toast-background); border: var(--border-width-1) solid var(--toast-border); border-radius: var(--radius-overlay); box-shadow: var(--shadow-lg);
+  font-family: var(--font-family-sans); animation: o-toast-in .2s ease-out; }
+.o-toast__icon { padding-top: 6px; color: var(--toast-icon); }
+.o-toast__icon .o-icon, .o-toast__icon .o-spinner { width: var(--size-icon-md); height: var(--size-icon-md); }
+.o-toast__content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-2); padding: 6px 0; }
+.o-toast__title { margin: 0; font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); font-weight: var(--font-weight-semibold); color: var(--toast-title); }
+.o-toast__desc { margin: 0; font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--toast-description); }
+.o-toast__action { margin-top: var(--spacing-8); align-self: flex-start; }
+.o-toast--success { --toast-icon: var(--toast-success-icon); }
+.o-toast--error { --toast-icon: var(--toast-error-icon); }
+.o-toast--warning { --toast-icon: var(--toast-warning-icon); }
+.o-toast--info { --toast-icon: var(--toast-info-icon); }
+.o-toast--loading { --toast-icon: var(--toast-loading-icon); }
+.o-toast.is-leaving { animation: o-toast-out .15s ease-in forwards; }
+@keyframes o-toast-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes o-toast-out { to { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .o-toast, .o-toast.is-leaving { animation-duration: .01s; } }

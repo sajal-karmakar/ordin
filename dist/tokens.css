@@ -527,4 +527,41 @@
   --table-footer-text: var(--text-base-primary);
   --table-sort-icon-active: var(--icon-base-primary);
   --table-skeleton-default: var(--background-skeleton);
+  --alert-neutral-background: var(--background-state-muted);
+  --alert-neutral-border: var(--border-base-default);
+  --alert-neutral-icon: var(--icon-base-primary);
+  --alert-info-background: var(--background-status-info-subtle);
+  --alert-info-border: var(--border-status-info-subtle);
+  --alert-info-icon: var(--icon-status-info);
+  --alert-success-background: var(--background-status-success-subtle);
+  --alert-success-border: var(--border-status-success-subtle);
+  --alert-success-icon: var(--icon-status-success);
+  --alert-warning-background: var(--background-status-warning-subtle);
+  --alert-warning-border: var(--border-status-warning-subtle);
+  --alert-warning-icon: var(--icon-status-warning);
+  --alert-error-background: var(--background-status-error-subtle);
+  --alert-error-border: var(--border-status-error-subtle);
+  --alert-error-icon: var(--icon-status-error);
+  --alert-title: var(--text-base-primary);
+  --alert-description: var(--text-base-primary);
+  --toast-background: var(--background-layer-overlay);
+  --toast-border: var(--border-base-default);
+  --toast-title: var(--text-base-primary);
+  --toast-description: var(--text-base-muted);
+  --toast-default-icon: var(--icon-base-primary);
+  --toast-loading-icon: var(--icon-base-muted);
+  --toast-success-icon: var(--icon-status-success);
+  --toast-error-icon: var(--icon-status-error);
+  --toast-warning-icon: var(--icon-status-warning);
+  --toast-info-icon: var(--icon-status-info);
+}
+
+/* 08 Effects: shadows and focus rings (colours follow light / dark) */
+:root, [data-theme="light"], [data-theme="dark"] {
+  --shadow-xs: 0px 1px 2px 0px var(--effect-shadow-subtle);
+  --shadow-sm: 0px 1px 3px 0px var(--effect-shadow-default), 0px 1px 2px -1px var(--effect-shadow-default);
+  --shadow-md: 0px 4px 6px -1px var(--effect-shadow-default), 0px 2px 4px -2px var(--effect-shadow-default);
+  --shadow-lg: 0px 10px 15px -3px var(--effect-shadow-default), 0px 4px 6px -4px var(--effect-shadow-default);
+  --focus-default: 0px 0px 0px 3px var(--effect-focus-default);
+  --focus-error: 0px 0px 0px 3px var(--effect-focus-error);
 }

@@ -1,0 +1,16 @@
+/* Alert: matches the Ordin Figma "Alert" (padding 12/16, gap 12, radius control, 5 tones). */
+.o-alert { --alert-bg: var(--alert-neutral-background); --alert-border: var(--alert-neutral-border); --alert-icon: var(--alert-neutral-icon);
+  display: flex; align-items: flex-start; gap: var(--spacing-12); padding: var(--spacing-12) var(--spacing-16);
+  background: var(--alert-bg); border: var(--border-width-1) solid var(--alert-border); border-radius: var(--radius-control);
+  font-family: var(--font-family-sans); max-width: 560px; }
+.o-alert__icon { padding-top: 6px; color: var(--alert-icon); }
+.o-alert__icon .o-icon { width: var(--size-icon-md); height: var(--size-icon-md); }
+.o-alert__content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-2); padding: 6px 0; }
+.o-alert__title { margin: 0; font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); font-weight: var(--font-weight-semibold); color: var(--alert-title); }
+.o-alert__desc { margin: 0; font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--alert-description); }
+.o-alert__actions { display: flex; gap: var(--spacing-8); margin-top: var(--spacing-8); }
+.o-alert__close { flex: none; }
+.o-alert--info { --alert-bg: var(--alert-info-background); --alert-border: var(--alert-info-border); --alert-icon: var(--alert-info-icon); }
+.o-alert--success { --alert-bg: var(--alert-success-background); --alert-border: var(--alert-success-border); --alert-icon: var(--alert-success-icon); }
+.o-alert--warning { --alert-bg: var(--alert-warning-background); --alert-border: var(--alert-warning-border); --alert-icon: var(--alert-warning-icon); }
+.o-alert--error { --alert-bg: var(--alert-error-background); --alert-border: var(--alert-error-border); --alert-icon: var(--alert-error-icon); }

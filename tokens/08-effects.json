@@ -1,0 +1,12 @@
+{
+  "shadow": {
+    "xs": { "$type": "shadow", "$value": [{ "offsetX": 0, "offsetY": 1, "blur": 2, "spread": 0, "color": "{effect.shadow.subtle}" }] },
+    "sm": { "$type": "shadow", "$value": [{ "offsetX": 0, "offsetY": 1, "blur": 3, "spread": 0, "color": "{effect.shadow.default}" }, { "offsetX": 0, "offsetY": 1, "blur": 2, "spread": -1, "color": "{effect.shadow.default}" }] },
+    "md": { "$type": "shadow", "$value": [{ "offsetX": 0, "offsetY": 4, "blur": 6, "spread": -1, "color": "{effect.shadow.default}" }, { "offsetX": 0, "offsetY": 2, "blur": 4, "spread": -2, "color": "{effect.shadow.default}" }] },
+    "lg": { "$type": "shadow", "$value": [{ "offsetX": 0, "offsetY": 10, "blur": 15, "spread": -3, "color": "{effect.shadow.default}" }, { "offsetX": 0, "offsetY": 4, "blur": 6, "spread": -4, "color": "{effect.shadow.default}" }] }
+  },
+  "focus": {
+    "default": { "$type": "shadow", "$value": [{ "offsetX": 0, "offsetY": 0, "blur": 0, "spread": 3, "color": "{effect.focus.default}" }] },
+    "error": { "$type": "shadow", "$value": [{ "offsetX": 0, "offsetY": 0, "blur": 0, "spread": 3, "color": "{effect.focus.error}" }] }
+  }
+}

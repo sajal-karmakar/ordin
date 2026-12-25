@@ -20,6 +20,7 @@ const cssName = (path) => '--' + path.join('-').toLowerCase().replace(/[^a-z0-9-
 const PX = /^(sizing|spacing|radius|border-width|size|layout)$|(size|line-height|letter-spacing)$/;
 function cssValue(t) {
   const v = t.$value;
+  if (t.$type === 'shadow') return v.map((x) => `${x.offsetX}px ${x.offsetY}px ${x.blur}px ${x.spread}px ${cssValue({ $value: x.color, path: [] })}`).join(', ');
   if (typeof v === 'string' && v.startsWith('{')) return `var(${cssName(v.slice(1, -1).split('.'))})`;
   if (t.$type === 'fontFamily') return `"${v}", system-ui, sans-serif`;
   if (t.path[0] === 'opacity') return String(v / 100);
@@ -35,6 +36,7 @@ const groups = {
   semanticLight: flatten(read('03-semantic.light.json')),
   semanticDark: flatten(read('03-semantic.dark.json')),
   component: flatten(read('04-component.json')),
+  effects: flatten(read('08-effects.json')),
 };
 
 const block = (list) => list.map((t) => `  ${cssName(t.path)}: ${cssValue(t)};`).join('\n');
@@ -69,6 +71,11 @@ ${block(groups.semanticDark)}
 /* 04 Component */
 :root {
 ${block(groups.component)}
+}
+
+/* 08 Effects: shadows and focus rings (colours follow light / dark) */
+:root, [data-theme="light"], [data-theme="dark"] {
+${block(groups.effects)}
 }
 `;
 

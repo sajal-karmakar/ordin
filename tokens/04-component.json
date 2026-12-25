@@ -588,5 +588,139 @@
         "$value": "{background.skeleton}"
       }
     }
+  },
+  "alert": {
+    "neutral": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.state.muted}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.primary}"
+      }
+    },
+    "info": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.status.info-subtle}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.status.info-subtle}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.info}"
+      }
+    },
+    "success": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.status.success-subtle}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.status.success-subtle}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.success}"
+      }
+    },
+    "warning": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.status.warning-subtle}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.status.warning-subtle}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.warning}"
+      }
+    },
+    "error": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.status.error-subtle}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.status.error-subtle}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.error}"
+      }
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "description": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    }
+  },
+  "toast": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.layer.overlay}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "description": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    },
+    "default": {
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.primary}"
+      }
+    },
+    "loading": {
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.muted}"
+      }
+    },
+    "success": {
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.success}"
+      }
+    },
+    "error": {
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.error}"
+      }
+    },
+    "warning": {
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.warning}"
+      }
+    },
+    "info": {
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.info}"
+      }
+    }
   }
 }
