@@ -1,5 +1,9 @@
 # Ordin Design System
 
+![The Ordin Storybook: a Journal vouchers screen built only from Ordin components](docs/storybook.jpg)
+
+**Storybook:** [sajal-karmakar.github.io/ordin](https://sajal-karmakar.github.io/ordin/)
+
 The design system for ERP and enterprise software, in code. Design tokens and HTML/CSS components that match the Ordin Figma library, documented in Storybook. Light and dark mode come from the same components.
 
 ## What's inside
