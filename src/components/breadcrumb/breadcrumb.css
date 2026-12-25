@@ -1,0 +1,9 @@
+/* Breadcrumb: matches the Ordin Figma "Breadcrumb" (body/sm, gap 4, chevron separator). */
+.o-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--spacing-4); margin: 0; padding: 0; list-style: none;
+  font: var(--font-weight-regular) var(--body-sm-size)/var(--body-sm-line-height) var(--font-family-sans); }
+.o-breadcrumb li { display: flex; align-items: center; gap: var(--spacing-4); }
+.o-breadcrumb a { color: var(--breadcrumb-link-text-default); text-decoration: none; border-radius: 4px; }
+.o-breadcrumb a:hover { color: var(--breadcrumb-link-text-hover); }
+.o-breadcrumb a:focus-visible { outline: none; box-shadow: var(--focus-default); }
+.o-breadcrumb [aria-current] { color: var(--breadcrumb-current-text); font-weight: var(--font-weight-medium); }
+.o-breadcrumb .o-icon { width: 14px; height: 14px; color: var(--breadcrumb-separator); }

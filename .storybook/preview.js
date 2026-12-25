@@ -23,7 +23,7 @@ export default {
     layout: 'padded',
     controls: { expanded: true },
     backgrounds: { disable: true },
-    options: { storySort: { order: ['Introduction', 'Foundations', ['Colours', 'Typography', 'Spacing & radius'], 'Components'] } },
+    options: { storySort: { order: ['Introduction', 'Foundations', ['Colours', 'Typography', 'Spacing & radius'], 'Components', 'Templates'] } },
   },
   tags: ['autodocs'],
 };

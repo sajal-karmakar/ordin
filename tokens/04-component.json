@@ -764,5 +764,277 @@
         "$value": 620
       }
     }
+  },
+  "breadcrumb": {
+    "link": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.base.muted}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.base.primary}"
+        }
+      }
+    },
+    "current": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.base.primary}"
+      }
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{icon.base.muted}"
+    }
+  },
+  "tabs": {
+    "line": {
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.base.muted}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{text.base.primary}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.base.primary}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.base.disabled}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.base.muted}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.base.primary}"
+        }
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{border.brand.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      }
+    }
+  },
+  "sidebar": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.layer.sidebar}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    },
+    "rail": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.layer.sidebar}"
+      }
+    },
+    "rail-item": {
+      "background": {
+        "hover": {
+          "$type": "color",
+          "$value": "{background.state.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{background.brand.subtle}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.base.muted}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.brand.default}"
+        }
+      },
+      "label": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.base.muted}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.brand.default}"
+        }
+      }
+    },
+    "group-label": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.muted}"
+      }
+    },
+    "item": {
+      "background": {
+        "hover": {
+          "$type": "color",
+          "$value": "{background.state.hover}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{background.brand.subtle}"
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.base.primary}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{text.brand.default}"
+        },
+        "disabled": {
+          "$type": "color",
+          "$value": "{text.base.disabled}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.base.muted}"
+        },
+        "active": {
+          "$type": "color",
+          "$value": "{icon.brand.default}"
+        }
+      }
+    },
+    "tree": {
+      "line": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      },
+      "indicator": {
+        "$type": "color",
+        "$value": "{border.brand.default}"
+      }
+    },
+    "header": {
+      "title": {
+        "$type": "color",
+        "$value": "{text.base.primary}"
+      }
+    }
+  },
+  "header": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.layer.sidebar}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    },
+    "search": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.layer.page}"
+      },
+      "border": {
+        "default": {
+          "$type": "color",
+          "$value": "{border.base.default}"
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{border.base.strong}"
+        }
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.muted}"
+      },
+      "placeholder": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      },
+      "kbd": {
+        "background": {
+          "$type": "color",
+          "$value": "{background.layer.surface}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{border.base.default}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{text.base.muted}"
+        }
+      }
+    },
+    "notification": {
+      "badge": {
+        "background": {
+          "$type": "color",
+          "$value": "{background.status.error}"
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{text.status.on-error}"
+        }
+      }
+    },
+    "user": {
+      "background": {
+        "hover": {
+          "$type": "color",
+          "$value": "{background.state.hover}"
+        }
+      },
+      "name": {
+        "$type": "color",
+        "$value": "{text.base.primary}"
+      },
+      "role": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.muted}"
+      }
+    }
+  },
+  "page-header": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.layer.page}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "meta": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    }
   }
 }

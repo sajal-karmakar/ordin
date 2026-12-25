@@ -1,0 +1,9 @@
+/* Page header: matches the Ordin Figma "Page header" (padding 16/24, gap 8, title heading/h2). */
+.o-page-header { display: flex; flex-direction: column; gap: var(--spacing-8); padding: var(--spacing-16) var(--spacing-24) 0; background: var(--page-header-background); font-family: var(--font-family-sans); }
+.o-page-header--no-tabs { padding-bottom: var(--spacing-16); border-bottom: var(--border-width-1) solid var(--page-header-border); }
+.o-page-header__row { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-16); flex-wrap: wrap; }
+.o-page-header__title-group { display: flex; align-items: center; gap: var(--spacing-8); min-width: 0; }
+.o-page-header__title { margin: 0; font-size: var(--heading-h2-size); line-height: var(--heading-h2-line-height); letter-spacing: var(--heading-h2-letter-spacing); font-weight: var(--font-weight-semibold); color: var(--page-header-title); }
+.o-page-header__actions { display: flex; gap: var(--spacing-8); }
+.o-page-header__meta { margin: 0; font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--page-header-meta); }
+.o-page-header .o-tabs { margin-top: var(--spacing-8); }

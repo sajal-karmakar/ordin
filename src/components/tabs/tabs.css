@@ -1,0 +1,10 @@
+/* Tabs (line): matches the Ordin Figma "Tabs" (gap 24, 2px brand indicator, optional count). */
+.o-tabs { display: flex; gap: var(--spacing-24); border-bottom: var(--border-width-1) solid var(--tabs-line-border); font-family: var(--font-family-sans); }
+.o-tab { position: relative; display: inline-flex; align-items: center; gap: var(--spacing-6); height: 40px; padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--tabs-line-text-default); font: var(--font-weight-medium) var(--label-md-size)/var(--label-md-line-height) var(--font-family-sans); }
+.o-tab:hover { color: var(--tabs-line-text-hover); }
+.o-tab[aria-selected="true"] { color: var(--tabs-line-text-active); }
+.o-tab[aria-selected="true"]::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--tabs-line-indicator); border-radius: 2px 2px 0 0; }
+.o-tab:disabled { color: var(--tabs-line-text-disabled); cursor: not-allowed; }
+.o-tab:focus-visible { outline: none; box-shadow: var(--focus-default); border-radius: 4px; }
+.o-tab .o-badge { height: 18px; padding: 0 6px; }
