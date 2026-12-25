@@ -31,3 +31,6 @@
 .o-spinner { width: var(--size-icon-sm); height: var(--size-icon-sm); border-radius: var(--radius-pill); border: 2px solid currentColor; border-right-color: transparent; animation: o-spin .7s linear infinite; }
 @keyframes o-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .o-spinner { animation-duration: 2s; } }
+
+/* Button / Icon: a square button with one icon (32x32, padding 8). */
+.o-btn--icon { width: var(--size-control-sm); padding: 0; }

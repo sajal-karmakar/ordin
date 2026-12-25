@@ -1,0 +1,12 @@
+/* Pagination: matches the Ordin Figma "Table / Pagination" (padding 16, range left, controls right). */
+.o-pagination { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-16); flex-wrap: wrap;
+  padding: var(--spacing-16); background: var(--background-layer-surface); border-top: var(--border-width-1) solid var(--border-base-default);
+  font: var(--font-weight-regular) var(--body-sm-size)/var(--body-sm-line-height) var(--font-family-sans); }
+.o-pagination__range, .o-pagination__label { color: var(--text-base-muted); }
+.o-pagination__controls { display: flex; align-items: center; gap: var(--spacing-8); }
+.o-pagination__rows { display: flex; align-items: center; gap: var(--spacing-8); margin-right: var(--spacing-8); }
+.o-pagination__page { color: var(--text-base-primary); min-width: 80px; text-align: center; }
+.o-pagination .o-select { width: 72px; }
+.o-pagination .o-select select { padding-right: 28px; font-size: var(--body-sm-size); }
+.o-pagination .o-select > .o-icon { right: var(--spacing-8); }
+.o-table-wrap > .o-pagination { border-radius: 0 0 var(--radius-card) var(--radius-card); }
