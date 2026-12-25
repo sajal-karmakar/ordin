@@ -554,6 +554,15 @@
   --toast-error-icon: var(--icon-status-error);
   --toast-warning-icon: var(--icon-status-warning);
   --toast-info-icon: var(--icon-status-info);
+  --dialog-background: var(--background-layer-overlay);
+  --dialog-border: var(--border-base-default);
+  --dialog-footer-background: var(--background-layer-footer);
+  --dialog-footer-border: var(--border-base-default);
+  --dialog-title: var(--text-base-primary);
+  --dialog-description: var(--text-base-muted);
+  --dialog-label: var(--text-base-muted);
+  --dialog-scrim: var(--background-layer-scrim);
+  --dialog-body-max-height: 620px;
 }
 
 /* 08 Effects: shadows and focus rings (colours follow light / dark) */

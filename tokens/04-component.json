@@ -722,5 +722,47 @@
         "$value": "{icon.status.info}"
       }
     }
+  },
+  "dialog": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.layer.overlay}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    },
+    "footer": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.layer.footer}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      }
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "description": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{background.layer.scrim}"
+    },
+    "body": {
+      "max-height": {
+        "$type": "number",
+        "$value": 620
+      }
+    }
   }
 }

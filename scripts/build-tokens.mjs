@@ -17,7 +17,7 @@ function flatten(tree, path = [], out = []) {
 // "Neutral.950" -> "--neutral-950"
 const cssName = (path) => '--' + path.join('-').toLowerCase().replace(/[^a-z0-9-]+/g, '-');
 
-const PX = /^(sizing|spacing|radius|border-width|size|layout)$|(size|line-height|letter-spacing)$/;
+const PX = /^(sizing|spacing|radius|border-width|size|layout)$|(size|line-height|letter-spacing|max-height)$/;
 function cssValue(t) {
   const v = t.$value;
   if (t.$type === 'shadow') return v.map((x) => `${x.offsetX}px ${x.offsetY}px ${x.blur}px ${x.spread}px ${cssValue({ $value: x.color, path: [] })}`).join(', ');
