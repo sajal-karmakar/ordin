@@ -11,7 +11,7 @@ import { showToast } from '../toast/toast.js';
 import { Select } from '../select/select.js';
 import './app-shell.css';
 
-export default { title: 'Templates/Journal vouchers', parameters: { layout: 'fullscreen', docs: { description: { component: 'A full ERP screen built only from Ordin components: Sidebar, Header, Page header, Alert, Table and Pagination. Switch the theme to see it in dark mode.' } } } };
+export default { title: 'Templates/Journal vouchers', parameters: { layout: 'fullscreen', controls: { disable: true }, docs: { description: { component: 'A full ERP screen built only from Ordin components: Sidebar, Header, Page header, Alert, Table and Pagination. Switch the theme to see it in dark mode.' } } } };
 
 const parties = ['Zeta Fabrics', 'Theta Dye Works', 'Iota Textiles', 'Kappa Accessories', 'Lambda Packaging', 'Mu Garments', 'Nu Yarn Mills', 'Xi Trims & Labels'];
 const statuses = ['Approved', 'In review', 'Pending', 'Rejected', 'Draft'];
