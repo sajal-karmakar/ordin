@@ -1,0 +1,108 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Get started" />
+
+# Get started
+
+How to use Ordin in a project. Pick the way that fits your project, then follow the rules at the bottom.
+
+## 1. Add Ordin to your project
+
+### Option A: a plain HTML page (no build tools)
+
+Link the stylesheet and import the components straight from GitHub:
+
+```html
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sajal-karmakar/ordin@main/dist/ordin.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { Button, showToast } from 'https://cdn.jsdelivr.net/gh/sajal-karmakar/ordin@main/dist/ordin.js';
+
+    const approve = Button({ label: 'Approve', startIcon: 'check' });
+    approve.onclick = () => showToast({ type: 'success', title: 'Voucher approved' });
+    document.getElementById('app').append(approve);
+  </script>
+</body>
+</html>
+```
+
+### Option B: a project with npm and a bundler (Vite, webpack)
+
+```bash
+npm install github:sajal-karmakar/ordin
+```
+
+```js
+import 'ordin-design-system/ordin.css';
+import { Button, Input, Table } from 'ordin-design-system';
+```
+
+### Option C: tokens only
+
+If your team already has its own components, use just the CSS variables:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sajal-karmakar/ordin@main/dist/tokens.css">
+```
+
+```css
+.card {
+  background: var(--background-layer-surface);
+  border: 1px solid var(--border-base-default);
+  border-radius: var(--radius-card);
+  color: var(--text-base-primary);
+}
+```
+
+## 2. Light and dark mode
+
+Set `data-theme` on the `<html>` element. Every token and component switches on its own.
+
+```js
+document.documentElement.dataset.theme = 'dark'; // or 'light'
+```
+
+## 3. Use the components
+
+Each component is a function. It takes options and returns an element you add to the page. Every component page in this Storybook lists its options under **Docs**, and **Show code** gives the exact call.
+
+```js
+const field = Input({ label: 'Amount', prefix: 'BDT', state: 'error', helper: 'Amount exceeds PO balance' });
+form.append(field);
+
+openDialog({
+  size: 'sm', title: 'Delete JV-0142?', description: "You can't undo this.",
+  primaryLabel: 'Delete', destructive: true,
+  onPrimary: () => showToast({ type: 'success', title: 'Voucher deleted' }),
+});
+```
+
+## 4. Rules
+
+| Do | Don't |
+| --- | --- |
+| Use semantic tokens: `--text-base-primary`, `--background-layer-surface` | Use primitives like `--blue-600` or raw hex values in a product |
+| Use one primary button per area | Put two primary buttons side by side |
+| Use Alert for messages that must stay; Toast for a quick "done" | Use a Toast for an error the user has to fix |
+| Use Sheet for long forms; Dialog for short tasks and confirmations | Put a long form in a Dialog |
+| Right-align numbers in tables | Centre or left-align amounts |
+
+## 5. When something changes
+
+1. Change the variable or component in the Ordin Figma file.
+2. For tokens, run `scripts/figma-export.js` in Figma's plugin console and paste the result into `tokens/`.
+3. Run `npm run build` to rebuild `dist/`, then commit and push to `main`. GitHub rebuilds this Storybook. Projects that use `@main` pick up the change.
+
+To stop updates from reaching a project by surprise, use a fixed version instead of `@main`, for example `@v0.1.0`.
+
+## What's in the library
+
+**Forms:** Button, Input, Select, Checkbox · **Data:** Table, Pagination, Badge · **Feedback:** Alert, Toast · **Overlays:** Dialog, Sheet · **Navigation:** Sidebar, Header, Page header, Breadcrumb, Tabs
+
+See **Templates → Journal vouchers** for a full screen built from them.

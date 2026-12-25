@@ -31,9 +31,23 @@ npm install
 npm run storybook        # opens Storybook at http://localhost:6006
 npm run build-storybook  # builds the static site into storybook-static/
 npm run tokens           # rebuilds dist/tokens.css only
+npm run build            # builds dist/ordin.js and dist/ordin.css; run it before you push
 ```
 
-## Use the tokens in a page
+## Use Ordin in a project
+
+The full guide is the **Get started** page in Storybook. In short:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/sajal-karmakar/ordin@main/dist/ordin.css">
+<script type="module">
+  import { Button } from 'https://cdn.jsdelivr.net/gh/sajal-karmakar/ordin@main/dist/ordin.js';
+</script>
+```
+
+Or `npm install github:sajal-karmakar/ordin`.
+
+## Use only the tokens
 
 ```html
 <link rel="stylesheet" href="dist/tokens.css">
