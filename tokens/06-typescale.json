@@ -1,0 +1,214 @@
+{
+  "font-family": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "Geist"
+    }
+  },
+  "font-weight": {
+    "regular": {
+      "$type": "fontWeight",
+      "$value": 400
+    },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 500
+    },
+    "semibold": {
+      "$type": "fontWeight",
+      "$value": 600
+    }
+  },
+  "heading": {
+    "display": {
+      "size": {
+        "$type": "number",
+        "$value": 48
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 56
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": -0.9
+      }
+    },
+    "h1": {
+      "size": {
+        "$type": "number",
+        "$value": 24
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 32
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": -0.6
+      }
+    },
+    "h2": {
+      "size": {
+        "$type": "number",
+        "$value": 20
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 28
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": -0.3
+      }
+    },
+    "h3": {
+      "size": {
+        "$type": "number",
+        "$value": 18
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 28
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": -0.3
+      }
+    },
+    "h4": {
+      "size": {
+        "$type": "number",
+        "$value": 16
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 24
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    }
+  },
+  "body": {
+    "md": {
+      "size": {
+        "$type": "number",
+        "$value": 14
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 20
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "sm": {
+      "size": {
+        "$type": "number",
+        "$value": 13
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 18
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "xs": {
+      "size": {
+        "$type": "number",
+        "$value": 12
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 16
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    }
+  },
+  "label": {
+    "md": {
+      "size": {
+        "$type": "number",
+        "$value": 14
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 20
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "sm": {
+      "size": {
+        "$type": "number",
+        "$value": 11
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 16
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0.3
+      }
+    }
+  },
+  "button": {
+    "md": {
+      "size": {
+        "$type": "number",
+        "$value": 14
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 20
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    },
+    "sm": {
+      "size": {
+        "$type": "number",
+        "$value": 13
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 18
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    }
+  },
+  "numeric": {
+    "md": {
+      "size": {
+        "$type": "number",
+        "$value": 14
+      },
+      "line-height": {
+        "$type": "number",
+        "$value": 20
+      },
+      "letter-spacing": {
+        "$type": "number",
+        "$value": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+/* Button: matches the Ordin Figma component "Button" (height 32, padding 12, gap 6, radius control). */
+.o-btn {
+  --btn-bg: var(--button-primary-background-default);
+  --btn-bg-hover: var(--button-primary-background-hover);
+  --btn-text: var(--button-primary-text-default);
+  --btn-icon: var(--button-primary-icon-default);
+  --btn-border: transparent;
+
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--spacing-6);
+  height: var(--size-control-sm); padding: 0 var(--spacing-12);
+  border: var(--border-width-1) solid var(--btn-border); border-radius: var(--radius-control);
+  background: var(--btn-bg); color: var(--btn-text);
+  font: var(--font-weight-medium) var(--button-md-size)/var(--button-md-line-height) var(--font-family-sans);
+  white-space: nowrap; cursor: pointer; text-decoration: none;
+  transition: background-color .15s ease-out, box-shadow .15s ease-out;
+}
+.o-btn .o-icon { color: var(--btn-icon); }
+.o-btn:hover { background: var(--btn-bg-hover); }
+.o-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--effect-focus-default); border-color: var(--border-base-focus); }
+.o-btn:disabled, .o-btn[aria-disabled="true"] { opacity: var(--opacity-disabled); cursor: not-allowed; pointer-events: none; }
+
+.o-btn--secondary { --btn-bg: var(--button-secondary-background-default); --btn-bg-hover: var(--button-secondary-background-hover); --btn-text: var(--button-secondary-text-default); --btn-icon: var(--button-secondary-icon-default); }
+.o-btn--outline { --btn-bg: var(--button-outline-background-default); --btn-bg-hover: var(--button-outline-background-hover); --btn-text: var(--button-outline-text-default); --btn-icon: var(--button-outline-icon-default); --btn-border: var(--button-outline-border-default); }
+.o-btn--ghost { --btn-bg: var(--button-ghost-background-default); --btn-bg-hover: var(--button-ghost-background-hover); --btn-text: var(--button-ghost-text-default); --btn-icon: var(--button-ghost-icon-default); }
+.o-btn--destructive { --btn-bg: var(--button-destructive-background-default); --btn-bg-hover: var(--button-destructive-background-hover); --btn-text: var(--button-destructive-text-default); --btn-icon: var(--button-destructive-icon-default); }
+.o-btn--destructive-subtle { --btn-bg: var(--button-destructive-subtle-background-default); --btn-bg-hover: var(--button-destructive-subtle-background-hover); --btn-text: var(--button-destructive-subtle-text-default); --btn-icon: var(--button-destructive-subtle-icon-default); }
+.o-btn--link { --btn-bg: var(--button-link-background-default); --btn-bg-hover: var(--button-link-background-hover); --btn-text: var(--button-link-text-default); --btn-icon: var(--button-link-icon-default); padding: 0; height: auto; }
+.o-btn--link:hover { text-decoration: underline; }
+
+.o-btn--loading { pointer-events: none; }
+.o-spinner { width: var(--size-icon-sm); height: var(--size-icon-sm); border-radius: var(--radius-pill); border: 2px solid currentColor; border-right-color: transparent; animation: o-spin .7s linear infinite; }
+@keyframes o-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .o-spinner { animation-duration: 2s; } }

@@ -1,0 +1,29 @@
+/* Badge: matches the Ordin Figma component "Badge" (Variant x Tone x Size). */
+.o-badge {
+  --badge-bg: var(--badge-neutral-background-subtle);
+  --badge-fg: var(--badge-neutral-foreground-subtle);
+  --badge-border: transparent;
+  display: inline-flex; align-items: center; gap: var(--spacing-4);
+  height: 20px; padding: 0 var(--spacing-8);
+  border: var(--border-width-1) solid var(--badge-border); border-radius: var(--radius-pill);
+  background: var(--badge-bg); color: var(--badge-fg);
+  font: var(--font-weight-medium) var(--body-xs-size)/var(--body-xs-line-height) var(--font-family-sans); white-space: nowrap;
+}
+.o-badge--md { height: var(--sizing-24); padding: 0 var(--spacing-10); }
+.o-badge .o-icon { width: 12px; height: 12px; }
+.o-badge__dot { width: 6px; height: 6px; border-radius: var(--radius-pill); background: currentColor; }
+.o-badge--neutral.o-badge--subtle { --badge-bg: var(--badge-neutral-background-subtle); --badge-fg: var(--badge-neutral-foreground-subtle); }
+.o-badge--neutral.o-badge--solid { --badge-bg: var(--badge-neutral-background-solid); --badge-fg: var(--badge-neutral-foreground-solid); }
+.o-badge--neutral.o-badge--outline { --badge-bg: transparent; --badge-fg: var(--badge-neutral-foreground-subtle); --badge-border: var(--badge-neutral-border-outline); }
+.o-badge--info.o-badge--subtle { --badge-bg: var(--badge-info-background-subtle); --badge-fg: var(--badge-info-foreground-subtle); }
+.o-badge--info.o-badge--solid { --badge-bg: var(--badge-info-background-solid); --badge-fg: var(--badge-info-foreground-solid); }
+.o-badge--info.o-badge--outline { --badge-bg: transparent; --badge-fg: var(--badge-info-foreground-subtle); --badge-border: var(--badge-info-border-outline); }
+.o-badge--success.o-badge--subtle { --badge-bg: var(--badge-success-background-subtle); --badge-fg: var(--badge-success-foreground-subtle); }
+.o-badge--success.o-badge--solid { --badge-bg: var(--badge-success-background-solid); --badge-fg: var(--badge-success-foreground-solid); }
+.o-badge--success.o-badge--outline { --badge-bg: transparent; --badge-fg: var(--badge-success-foreground-subtle); --badge-border: var(--badge-success-border-outline); }
+.o-badge--warning.o-badge--subtle { --badge-bg: var(--badge-warning-background-subtle); --badge-fg: var(--badge-warning-foreground-subtle); }
+.o-badge--warning.o-badge--solid { --badge-bg: var(--badge-warning-background-solid); --badge-fg: var(--badge-warning-foreground-solid); }
+.o-badge--warning.o-badge--outline { --badge-bg: transparent; --badge-fg: var(--badge-warning-foreground-subtle); --badge-border: var(--badge-warning-border-outline); }
+.o-badge--error.o-badge--subtle { --badge-bg: var(--badge-error-background-subtle); --badge-fg: var(--badge-error-foreground-subtle); }
+.o-badge--error.o-badge--solid { --badge-bg: var(--badge-error-background-solid); --badge-fg: var(--badge-error-foreground-solid); }
+.o-badge--error.o-badge--outline { --badge-bg: transparent; --badge-fg: var(--badge-error-foreground-subtle); --badge-border: var(--badge-error-border-outline); }

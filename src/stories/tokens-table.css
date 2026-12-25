@@ -1,0 +1,15 @@
+.tk-intro { max-width: 760px; margin: 0 0 24px; color: var(--text-base-muted); }
+.tk-group { margin: 0 0 40px; }
+.tk-group h3 { margin: 0 0 4px; font-size: var(--heading-h3-size); line-height: var(--heading-h3-line-height); font-weight: var(--font-weight-medium); }
+.tk-group > p { margin: 0 0 16px; color: var(--text-base-muted); }
+.tk-table { width: 100%; border-collapse: collapse; font-size: var(--body-sm-size); }
+.tk-table th { text-align: left; font-weight: var(--font-weight-medium); font-size: var(--body-xs-size); color: var(--text-base-muted); padding: 10px 16px; border-bottom: 1px solid var(--border-base-default); }
+.tk-table td { padding: 12px 16px; border-bottom: 1px solid var(--border-base-default); vertical-align: middle; }
+.tk-name { font-weight: var(--font-weight-semibold); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+.tk-use { color: var(--text-base-muted); }
+.tk-cell { display: flex; align-items: center; gap: 12px; color: var(--text-base-muted); }
+.tk-sw { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border-base-default); flex: none; }
+.tk-dark { background: var(--background-layer-page); }
+.tk-scale { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-chip { width: 96px; font-size: 12px; color: var(--text-base-muted); }
+.tk-chip .tk-sw { width: 96px; height: 48px; margin-bottom: 6px; }

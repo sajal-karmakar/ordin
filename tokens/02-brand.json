@@ -1,0 +1,56 @@
+{
+  "Brand": {
+    "50": {
+      "$type": "color",
+      "$value": "{Blue.50}"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "{Blue.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{Blue.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{Blue.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{Blue.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{Blue.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{Blue.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{Blue.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{Blue.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{Blue.900}"
+    },
+    "950": {
+      "$type": "color",
+      "$value": "{Blue.950}"
+    },
+    "600-alpha-50": {
+      "$type": "color",
+      "$value": "{Alpha.blue-600-50}"
+    },
+    "500-alpha-50": {
+      "$type": "color",
+      "$value": "{Alpha.blue-500-50}"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Ordin Design System
+
+The design system for ERP and enterprise software. One set of tokens and components, in light and dark mode.
+
+Ordin is designed in Figma and lives here in code. Every colour, size and space in these components comes from a design token, never from a raw value.
+
+## How it is built
+
+| Tier | What it holds | Example |
+| --- | --- | --- |
+| 01 Primitive | Raw colour scales, no meaning | `--blue-600` |
+| 02 Brand | The brand scale. Point it at another scale to rebrand | `--brand-600` → `--blue-600` |
+| 03 Semantic | Colours by purpose, in Light and Dark | `--text-base-primary` |
+| 04 Component | Each component part, linked to a semantic token | `--button-primary-background-default` |
+
+Token names have three parts: **element / group / role**. `text/status/error` says what it colours and why.
+
+## Use it
+
+```html
+<link rel="stylesheet" href="dist/tokens.css">
+<html data-theme="dark"> <!-- or light -->
+```
+
+Then use the tokens in your CSS:
+
+```css
+.card { background: var(--background-layer-surface); border: 1px solid var(--border-base-default); }
+```
+
+Switch light and dark with the **Theme** button in the toolbar above.

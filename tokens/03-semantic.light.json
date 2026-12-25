@@ -1,0 +1,484 @@
+{
+  "background": {
+    "layer": {
+      "page": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Page canvas behind everything."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Cards, panels, tables and inputs that sit on the page."
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{Neutral.50}",
+        "$description": "Areas set below the surface, like table headers and wells."
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Menus, popovers, dialogs and sheets that float above."
+      },
+      "sidebar": {
+        "$type": "color",
+        "$value": "{Neutral.50}",
+        "$description": "Side navigation background."
+      },
+      "footer": {
+        "$type": "color",
+        "$value": "{Neutral.50}",
+        "$description": "Sticky footers and action bars."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{Neutral.950}",
+        "$description": "High-contrast areas, like tooltips."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{Alpha.black-50}",
+        "$description": "Dims the page behind dialogs and sheets."
+      }
+    },
+    "state": {
+      "hover": {
+        "$type": "color",
+        "$value": "{Neutral.100}",
+        "$description": "Neutral item on hover, like table rows and menu items."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{Neutral.200}",
+        "$description": "Selected neutral item, like an active row or tab."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{Neutral.100}",
+        "$description": "Low-emphasis fill for tags and neutral badges."
+      },
+      "readonly": {
+        "$type": "color",
+        "$value": "{Neutral.50}",
+        "$description": "Read-only inputs."
+      },
+      "transparent": {
+        "$type": "color",
+        "$value": "{transparent}",
+        "$description": "No fill. Keeps the token bound when an item needs none."
+      }
+    },
+    "skeleton": {
+      "$type": "color",
+      "$value": "{Neutral.100}",
+      "$description": "Loading placeholder blocks."
+    },
+    "brand": {
+      "default": {
+        "$type": "color",
+        "$value": "{Brand.600}",
+        "$description": "Primary buttons and other main actions."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{Brand.700}",
+        "$description": "Primary button on hover."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{Brand.50}",
+        "$description": "Light brand fill for selected items, info highlights and badges."
+      }
+    },
+    "status": {
+      "error": {
+        "$type": "color",
+        "$value": "{Red.600}",
+        "$description": "Destructive buttons."
+      },
+      "error-hover": {
+        "$type": "color",
+        "$value": "{Red.700}",
+        "$description": "Destructive button on hover."
+      },
+      "error-subtle": {
+        "$type": "color",
+        "$value": "{Red.50}",
+        "$description": "Error alerts and badges."
+      },
+      "error-subtle-hover": {
+        "$type": "color",
+        "$value": "{Red.100}",
+        "$description": "Error-subtle item on hover."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{Green.700}",
+        "$description": "Strong success fill, like a success toast."
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{Green.50}",
+        "$description": "Success alerts and badges."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{Amber.500}",
+        "$description": "Strong warning fill."
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{Amber.50}",
+        "$description": "Warning alerts and badges."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{Blue.600}",
+        "$description": "Strong info fill."
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "{Blue.50}",
+        "$description": "Info alerts and badges."
+      }
+    }
+  },
+  "text": {
+    "base": {
+      "primary": {
+        "$type": "color",
+        "$value": "{Neutral.950}",
+        "$description": "Headings, body text and form labels."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{Neutral.500}",
+        "$description": "Secondary text, helper text and placeholders."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{Neutral.400}",
+        "$description": "Text in disabled items."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Text on inverse backgrounds."
+      },
+      "inverse-muted": {
+        "$type": "color",
+        "$value": "{Neutral.400}",
+        "$description": "Secondary text on inverse backgrounds."
+      }
+    },
+    "brand": {
+      "default": {
+        "$type": "color",
+        "$value": "{Brand.600}",
+        "$description": "Links and brand-coloured text."
+      },
+      "on-brand": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Text on brand fills, like primary buttons."
+      }
+    },
+    "status": {
+      "error": {
+        "$type": "color",
+        "$value": "{Red.700}",
+        "$description": "Error messages and error badge text."
+      },
+      "on-error": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Text on error fills."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{Green.700}",
+        "$description": "Success messages and badge text."
+      },
+      "on-success": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Text on success fills."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{Amber.700}",
+        "$description": "Warning messages and badge text."
+      },
+      "on-warning": {
+        "$type": "color",
+        "$value": "{Neutral.950}",
+        "$description": "Text on warning fills."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{Blue.700}",
+        "$description": "Info messages and badge text."
+      },
+      "on-info": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Text on info fills."
+      }
+    }
+  },
+  "icon": {
+    "base": {
+      "primary": {
+        "$type": "color",
+        "$value": "{Neutral.700}",
+        "$description": "Default icons."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{Neutral.500}",
+        "$description": "Secondary icons, like input icons and chevrons."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Icons on inverse backgrounds."
+      }
+    },
+    "brand": {
+      "default": {
+        "$type": "color",
+        "$value": "{Brand.600}",
+        "$description": "Brand icons and active navigation icons."
+      },
+      "on-brand": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Icons on brand fills."
+      }
+    },
+    "status": {
+      "error": {
+        "$type": "color",
+        "$value": "{Red.600}",
+        "$description": "Error icons."
+      },
+      "on-error": {
+        "$type": "color",
+        "$value": "{white}",
+        "$description": "Icons on error fills."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{Green.600}",
+        "$description": "Success icons."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{Amber.600}",
+        "$description": "Warning icons."
+      },
+      "info": {
+        "$type": "color",
+        "$value": "{Blue.600}",
+        "$description": "Info icons."
+      }
+    },
+    "category": {
+      "teal": {
+        "$type": "color",
+        "$value": "{Teal.600}",
+        "$description": "Category icon colour for grouping, not for status."
+      },
+      "purple": {
+        "$type": "color",
+        "$value": "{Purple.600}",
+        "$description": "Category icon colour for grouping, not for status."
+      },
+      "pink": {
+        "$type": "color",
+        "$value": "{Pink.600}",
+        "$description": "Category icon colour for grouping, not for status."
+      }
+    }
+  },
+  "border": {
+    "base": {
+      "default": {
+        "$type": "color",
+        "$value": "{Neutral.200}",
+        "$description": "Dividers and card borders."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{Neutral.400}",
+        "$description": "Stronger dividers and borders that need emphasis."
+      },
+      "input": {
+        "$type": "color",
+        "$value": "{Neutral.300}",
+        "$description": "Input, select and checkbox borders."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{Brand.600}",
+        "$description": "Focus outline."
+      },
+      "transparent": {
+        "$type": "color",
+        "$value": "{transparent}",
+        "$description": "No border. Keeps the token bound when an item needs none."
+      }
+    },
+    "brand": {
+      "default": {
+        "$type": "color",
+        "$value": "{Brand.600}",
+        "$description": "Selected items and brand outlines."
+      }
+    },
+    "status": {
+      "error": {
+        "$type": "color",
+        "$value": "{Red.600}",
+        "$description": "Input with an error."
+      },
+      "error-subtle": {
+        "$type": "color",
+        "$value": "{Red.200}",
+        "$description": "Error alert borders."
+      },
+      "success-subtle": {
+        "$type": "color",
+        "$value": "{Green.200}",
+        "$description": "Success alert borders."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{Amber.600}",
+        "$description": "Strong warning borders."
+      },
+      "warning-subtle": {
+        "$type": "color",
+        "$value": "{Amber.200}",
+        "$description": "Warning alert borders."
+      },
+      "info-subtle": {
+        "$type": "color",
+        "$value": "{Blue.200}",
+        "$description": "Info alert borders."
+      }
+    }
+  },
+  "effect": {
+    "shadow": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{Alpha.black-5}",
+        "$description": "Soft shadow for raised cards."
+      },
+      "default": {
+        "$type": "color",
+        "$value": "{Alpha.black-10}",
+        "$description": "Shadow for menus, popovers and dialogs."
+      }
+    },
+    "focus": {
+      "default": {
+        "$type": "color",
+        "$value": "{Brand.600-alpha-50}",
+        "$description": "Focus ring glow."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{Alpha.red-600-20}",
+        "$description": "Focus ring glow on an input with an error."
+      }
+    }
+  },
+  "chart": {
+    "1": {
+      "$type": "color",
+      "$value": "{Blue.600}",
+      "$description": "Categorical chart colour. Use in order 1 to 5."
+    },
+    "2": {
+      "$type": "color",
+      "$value": "{Teal.600}",
+      "$description": "Categorical chart colour. Use in order 1 to 5."
+    },
+    "3": {
+      "$type": "color",
+      "$value": "{Purple.600}",
+      "$description": "Categorical chart colour. Use in order 1 to 5."
+    },
+    "4": {
+      "$type": "color",
+      "$value": "{Orange.500}",
+      "$description": "Categorical chart colour. Use in order 1 to 5."
+    },
+    "5": {
+      "$type": "color",
+      "$value": "{Pink.600}",
+      "$description": "Categorical chart colour. Use in order 1 to 5."
+    }
+  },
+  "radius": {
+    "checkbox": {
+      "$type": "number",
+      "$value": "{radius.4}"
+    },
+    "item": {
+      "$type": "number",
+      "$value": "{radius.6}"
+    },
+    "control": {
+      "$type": "number",
+      "$value": "{radius.8}"
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": "{radius.10}"
+    },
+    "card": {
+      "$type": "number",
+      "$value": "{radius.14}"
+    },
+    "pill": {
+      "$type": "number",
+      "$value": "{radius.full}"
+    }
+  },
+  "size": {
+    "control": {
+      "xs": {
+        "$type": "number",
+        "$value": "{sizing.24}"
+      },
+      "sm": {
+        "$type": "number",
+        "$value": "{sizing.32}"
+      }
+    },
+    "icon": {
+      "sm": {
+        "$type": "number",
+        "$value": "{sizing.16}"
+      },
+      "md": {
+        "$type": "number",
+        "$value": "{sizing.20}"
+      }
+    },
+    "selection": {
+      "$type": "number",
+      "$value": "{sizing.16}"
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": "{opacity.50}"
+    }
+  }
+}

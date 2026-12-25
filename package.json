@@ -1,0 +1,19 @@
+{
+  "name": "ordin-design-system",
+  "version": "0.1.0",
+  "description": "Ordin, a design system for ERP and enterprise software: design tokens and HTML/CSS components, documented in Storybook.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "storybook": "npm run tokens && storybook dev -p 6006",
+    "build-storybook": "npm run tokens && storybook build -o storybook-static"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "@storybook/addon-docs": "^9.1.22",
+    "@storybook/html-vite": "^9.1.22",
+    "storybook": "^9.1.22",
+    "vite": "^7.3.8"
+  }
+}

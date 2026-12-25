@@ -1,0 +1,16 @@
+/* Base styles every Ordin page uses. Colours come only from tokens. */
+@import '../../dist/tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-family-sans);
+  font-size: var(--body-md-size);
+  line-height: var(--body-md-line-height);
+  color: var(--text-base-primary);
+  background: var(--background-layer-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+.o-icon { width: var(--size-icon-sm); height: var(--size-icon-sm); flex: none; display: block; }
