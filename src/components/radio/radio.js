@@ -1,9 +1,10 @@
+import { addFieldInfo } from '../input/field-info.js';
 import '../input/input.css';
 import './radio.css';
 
 let uid = 0;
 /** Ordin Radio group. options: [{ label, description }] or strings. State: default | error | readonly | disabled. Orientation: vertical | horizontal */
-export function RadioGroup({ label = 'Payment method', options = ['Cash', 'Bank transfer', 'Cheque'], value = 'Bank transfer', orientation = 'vertical',
+export function RadioGroup({ info = '', label = 'Payment method', options = ['Cash', 'Bank transfer', 'Cheque'], value = 'Bank transfer', orientation = 'vertical',
   state = 'default', helper = '', required = false, optional = false, onChange } = {}) {
   const name = `o-radio-${++uid}`;
   const el = document.createElement('fieldset');
@@ -20,5 +21,6 @@ export function RadioGroup({ label = 'Payment method', options = ['Cash', 'Bank 
     i.addEventListener('change', () => onChange?.(i.value));
   });
   if (required) el.setAttribute('aria-required', 'true');
+  addFieldInfo(el, info);
   return el;
 }

@@ -1,9 +1,10 @@
+import { addFieldInfo } from '../input/field-info.js';
 import '../input/input.css';
 import './textarea.css';
 
 let uid = 0;
 /** Ordin Textarea. State: default | error | warning | readonly | disabled. maxLength shows a live counter. */
-export function Textarea({ label = 'Remarks', value = '', placeholder = 'Write remarks', helper = '', state = 'default', required = false, optional = false, maxLength = 0, rows = 3 } = {}) {
+export function Textarea({ info = '', label = 'Remarks', value = '', placeholder = 'Write remarks', helper = '', state = 'default', required = false, optional = false, maxLength = 0, rows = 3 } = {}) {
   const id = `o-textarea-${++uid}`;
   const helpId = helper ? `${id}-help` : '';
   const wrap = document.createElement('div');
@@ -16,5 +17,6 @@ export function Textarea({ label = 'Remarks', value = '', placeholder = 'Write r
   const counter = wrap.querySelector('.o-field__counter');
   const count = () => { if (!counter) return; const n = ta.value.length; counter.textContent = `${n}/${maxLength}`; counter.classList.toggle('is-over', n > maxLength); };
   ta.addEventListener('input', count); count();
+  addFieldInfo(wrap, info);
   return wrap;
 }

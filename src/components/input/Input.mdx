@@ -66,6 +66,15 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 <Canvas of={Stories.Required} sourceState="none" />
 <Canvas of={Stories.OptionalField} sourceState="none" />
 
+### Info icon
+
+- Add an **info icon** (`info`) after the label for a short hint people *may* need, like where a rate comes from.
+- Don’t hide rules people must follow in it: put those in the helper text, which is always visible.
+- Keep the text to one or two short sentences. It shows on hover, keyboard focus or tap.
+- The same `info` option works on Select, Combobox, Number input, Textarea, Date picker, Checkbox group, Radio group and Table columns.
+
+<Canvas of={Stories.WithInfo} sourceState="none" />
+
 ### Width
 
 - Make the field about as wide as the **value it will hold**. A wide field for a short value looks like it needs more text.

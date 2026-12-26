@@ -12,6 +12,7 @@ export default {
     state: { description: 'Validation or edit state.', control: 'select', options: ['default', 'error', 'warning', 'readonly', 'disabled'], table: { type: { summary: "'default' | 'error' | 'warning' | 'readonly' | 'disabled'" }, defaultValue: { summary: "'default'" } } },
     required: { description: 'Adds * to the label and the native required attribute.', table: { defaultValue: { summary: 'false' } } },
     optional: { description: 'Adds “(optional)” to the label.', table: { defaultValue: { summary: 'false' } } },
+    info: { description: 'Short hint shown in a tooltip from an info icon after the label (Figma “Show info”).', control: 'text', table: { defaultValue: { summary: '' } } },
     leadingIcon: { description: 'Icon name shown at the start of the field.', control: 'select', options: ['', 'search', 'info', 'calendar', 'user'], table: { defaultValue: { summary: "''" } } },
     prefix: { description: 'Short text before the value, like a currency.', table: { defaultValue: { summary: "''" } } },
     suffix: { description: 'Short text after the value, like a unit.', table: { defaultValue: { summary: "''" } } },
@@ -28,6 +29,7 @@ export const Required = { args: { label: 'Payee', placeholder: 'e.g. Rahim Texti
 export const Error = { args: { value: '4,50,000.00', state: 'error', helper: 'Amount exceeds PO balance (BDT 3,20,000)', prefix: 'BDT' } };
 export const Warning = { args: { value: '1,20,000.00', state: 'warning', helper: 'Higher than usual for this payee', prefix: 'BDT' } };
 export const ReadOnly = { name: 'Read only', args: { label: 'Department', value: 'Accounts & Finance', state: 'readonly' } };
+export const WithInfo = { name: 'With info', args: { label: 'Exchange rate', value: '121.50', info: 'Rate from the bank on the voucher date. Change it only if the bank used another rate.' } };
 export const Disabled = { args: { state: 'disabled', value: 'Locked after approval' } };
 
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */

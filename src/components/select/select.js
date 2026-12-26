@@ -1,10 +1,11 @@
+import { addFieldInfo } from '../input/field-info.js';
 import { icon } from '../icons.js';
 import '../input/input.css';
 import './select.css';
 
 let uid = 0;
 /** Ordin Select. State: default | error | readonly | disabled */
-export function Select({ label = 'Bank account', options = ['City Bank — Current', 'BRAC Bank — Savings', 'Dutch-Bangla Bank — Current'],
+export function Select({ info = '', label = 'Bank account', options = ['City Bank — Current', 'BRAC Bank — Savings', 'Dutch-Bangla Bank — Current'],
   value = '', placeholder = 'Select an option', helper = '', state = 'default', required = false } = {}) {
   const id = `o-select-${++uid}`;
   const helpId = helper ? `${id}-help` : '';
@@ -29,5 +30,6 @@ export function Select({ label = 'Bank account', options = ['City Bank — Curre
   sel.value = value;
   const sync = () => wrap.querySelector('.o-select').classList.toggle('o-select--empty', !sel.value);
   sel.addEventListener('change', sync); sync();
+  addFieldInfo(wrap, info);
   return wrap;
 }

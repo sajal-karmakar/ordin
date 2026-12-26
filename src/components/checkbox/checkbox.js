@@ -1,3 +1,4 @@
+import { addFieldInfo } from '../input/field-info.js';
 import { icon } from '../icons.js';
 import '../input/input.css';
 import './checkbox.css';
@@ -21,7 +22,7 @@ let gid = 0;
  * options: [{ label, description }] or strings. value: array of checked labels.
  * State: default | error | readonly | disabled. Orientation: vertical | horizontal.
  */
-export function CheckboxGroup({ label = 'Store category', options = ['Raw material', 'Accessories', 'Packaging'], value = [], orientation = 'vertical',
+export function CheckboxGroup({ info = '', label = 'Store category', options = ['Raw material', 'Accessories', 'Packaging'], value = [], orientation = 'vertical',
   state = 'default', helper = '', required = false, optional = false, onChange } = {}) {
   const id = `o-checkgroup-${++gid}`;
   const el = document.createElement('fieldset');
@@ -40,5 +41,6 @@ export function CheckboxGroup({ label = 'Store category', options = ['Raw materi
     box.append(c);
   });
   if (required) el.setAttribute('aria-required', 'true');
+  addFieldInfo(el, info);
   return el;
 }

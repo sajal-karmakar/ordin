@@ -21,7 +21,7 @@ export default {
   render: (args) => Table({ columns, rows, ...args }),
   tags: ['!autodocs'],
   argTypes: {
-    columns: { description: '{ key, label, type, sortable }. type: text | number | link | status | muted.', control: 'object' },
+    columns: { description: '{ key, label, type, sortable, info }. info adds a tooltip icon after the label. type: text | number | link | status | muted.', control: 'object' },
     rows: { description: 'One object per row, keyed by column key.', control: 'object' },
     selectable: { description: 'Adds a checkbox to each row and a select-all box in the header.', table: { defaultValue: { summary: 'false' } } },
     compact: { description: 'Shorter rows, for dense screens.', table: { defaultValue: { summary: 'false' } } },
@@ -43,3 +43,4 @@ export const Compact = { args: { compact: true, selectable: true } };
 
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
+export const WithInfo = { name: 'With info', render: () => Table({ columns: columns.map((c) => c.key === 'amount' ? { ...c, info: 'Net amount after VAT and AIT.' } : c), rows }) };

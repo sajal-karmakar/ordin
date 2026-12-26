@@ -1,0 +1,7 @@
+/* Show info (Figma): 16px info icon, field/icon/default, gap 4 after the label. */
+.o-field__label-row { display: flex; align-items: center; gap: var(--spacing-4); }
+.o-field__info { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 16px; height: 16px; padding: 0; border: 0; background: none; color: var(--field-icon-default); cursor: help; border-radius: var(--radius-pill); align-self: center; }
+.o-field__info .o-icon, .o-field__info svg { width: 16px; height: 16px; }
+.o-field__info:hover { color: var(--icon-base-primary); }
+.o-field__info:focus-visible { outline: 2px solid var(--border-brand-default); outline-offset: 2px; }
+.o-table th .o-field__info { display: inline-flex; vertical-align: -3px; margin-left: var(--spacing-4); }

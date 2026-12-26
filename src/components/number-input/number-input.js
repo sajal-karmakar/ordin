@@ -1,3 +1,4 @@
+import { addFieldInfo } from '../input/field-info.js';
 import { icon } from '../icons.js';
 import '../input/input.css';
 import './number-input.css';
@@ -10,7 +11,7 @@ const parse = (s) => { const n = parseFloat(String(s).replace(/,/g, '')); return
  * Ordin Number input for amounts and quantities. Groups digits the Bangladeshi way (4,50,000.00) when you leave the field.
  * currencies: ['BDT', 'USD'] shows a prefix menu; prefix: 'BDT' shows a fixed prefix; suffix: 'kg'.
  */
-export function NumberInput({ label = 'Amount', value = '', placeholder = '0.00', decimals = 2, currencies = [], currency = 'BDT', prefix = '', suffix = '',
+export function NumberInput({ info = '', label = 'Amount', value = '', placeholder = '0.00', decimals = 2, currencies = [], currency = 'BDT', prefix = '', suffix = '',
   helper = '', state = 'default', required = false, min, max } = {}) {
   const id = `o-number-${++uid}`;
   const helpId = helper ? `${id}-help` : '';
@@ -50,5 +51,6 @@ export function NumberInput({ label = 'Amount', value = '', placeholder = '0.00'
     const n = (Number.isFinite(parse(input.value)) ? parse(input.value) : 0) + (e.key === 'ArrowUp' ? 1 : -1);
     input.value = String(max !== undefined ? Math.min(max, min !== undefined ? Math.max(min, n) : n) : min !== undefined ? Math.max(min, n) : n);
   });
+  addFieldInfo(wrap, info);
   return wrap;
 }

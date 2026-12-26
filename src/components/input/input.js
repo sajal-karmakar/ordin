@@ -1,9 +1,10 @@
+import { addFieldInfo } from './field-info.js';
 import { icon } from '../icons.js';
 import './input.css';
 
 let uid = 0;
 /** Ordin Input. State: default | error | warning | readonly | disabled */
-export function Input({ label = 'Label', value = '', placeholder = 'Placeholder', helper = '', state = 'default',
+export function Input({ info = '', label = 'Label', value = '', placeholder = 'Placeholder', helper = '', state = 'default',
   required = false, optional = false, leadingIcon = '', prefix = '', suffix = '', type = 'text' } = {}) {
   const id = `o-input-${++uid}`;
   const wrap = document.createElement('div');
@@ -19,5 +20,6 @@ export function Input({ label = 'Label', value = '', placeholder = 'Placeholder'
     </div>
     ${helper ? `<span class="o-field__helper" id="${helpId}">${helper}</span>` : ''}`;
   wrap.querySelector('input').value = value;
+  addFieldInfo(wrap, info);
   return wrap;
 }

@@ -46,3 +46,4 @@ export { ScrollArea } from './components/scroll-area/scroll-area.js';
 export { Command, openCommand, bindCommandShortcut } from './components/command/command.js';
 export { NotificationPanel, NotificationItem } from './components/notification-panel/notification-panel.js';
 export { Lightbox, openLightbox } from './components/lightbox/lightbox.js';
+export { infoButton, addFieldInfo } from './components/input/field-info.js';

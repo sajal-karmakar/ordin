@@ -1,3 +1,4 @@
+import { addFieldInfo } from '../input/field-info.js';
 import { icon } from '../icons.js';
 import { OptionList } from '../option-list/option-list.js';
 import '../input/input.css';
@@ -8,7 +9,7 @@ let uid = 0;
  * Ordin Combobox: a field you type in to filter a long list, then pick one.
  * State: default | error | readonly | disabled. addNewLabel adds an "Add new" row (onAddNew gets the typed text).
  */
-export function Combobox({ label = 'Party', options = ['Zeta Fabrics', 'Theta Dye Works', 'Iota Textiles', 'Kappa Accessories', 'Lambda Packaging', 'Mu Trims', 'Nu Labels'],
+export function Combobox({ info = '', label = 'Party', options = ['Zeta Fabrics', 'Theta Dye Works', 'Iota Textiles', 'Kappa Accessories', 'Lambda Packaging', 'Mu Trims', 'Nu Labels'],
   value = '', placeholder = 'Search…', helper = '', state = 'default', required = false, addNewLabel = '', onChange, onAddNew } = {}) {
   const id = `o-combo-${++uid}`;
   const wrap = document.createElement('div');
@@ -57,5 +58,6 @@ export function Combobox({ label = 'Party', options = ['Zeta Fabrics', 'Theta Dy
   });
   wrap.querySelector('.o-combobox__toggle').addEventListener('mousedown', (e) => { e.preventDefault(); if (list.hidden) { input.focus(); open(); } else close(); });
   control.addEventListener('mousedown', (e) => { if (e.target === control) { e.preventDefault(); input.focus(); } });
+  addFieldInfo(wrap, info);
   return wrap;
 }

@@ -1,3 +1,4 @@
+import { addFieldInfo } from '../input/field-info.js';
 import { icon } from '../icons.js';
 import '../input/input.css';
 import '../button/button.css';
@@ -69,7 +70,7 @@ export function Calendar({ type = 'single', value = null, month = null, min = nu
  * Ordin Date picker: a DD/MM/YYYY field with a calendar button. People can type the date or pick it.
  * State: default | error | warning | readonly | disabled.
  */
-export function DatePicker({ label = 'Date', value = null, placeholder = 'DD/MM/YYYY', helper = '', state = 'default', required = false, min = null, max = null, today, onChange } = {}) {
+export function DatePicker({ info = '', label = 'Date', value = null, placeholder = 'DD/MM/YYYY', helper = '', state = 'default', required = false, min = null, max = null, today, onChange } = {}) {
   const id = `o-date-${++uid}`;
   const wrap = document.createElement('div');
   wrap.className = `o-field o-date-picker${state !== 'default' ? ` o-field--${state}` : ''}`;
@@ -100,5 +101,6 @@ export function DatePicker({ label = 'Date', value = null, placeholder = 'DD/MM/
     help.hidden = !bad && !helper; help.textContent = bad ? (d ? rangeMsg() : 'Use DD/MM/YYYY, for example 05/11/2026') : helper;
     if (!bad) set(d);
   });
+  addFieldInfo(wrap, info);
   return wrap;
 }
