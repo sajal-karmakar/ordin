@@ -19,7 +19,19 @@ const rows = [
 export default {
   title: 'Components/Data/Table',
   render: (args) => Table({ columns, rows, ...args }),
-  args: { selectable: false, compact: false, actions: false, footer: false },
+  tags: ['!autodocs'],
+  argTypes: {
+    columns: { description: '{ key, label, type, sortable }. type: text | number | link | status | muted.', control: 'object' },
+    rows: { description: 'One object per row, keyed by column key.', control: 'object' },
+    selectable: { description: 'Adds a checkbox to each row and a select-all box in the header.', table: { defaultValue: { summary: 'false' } } },
+    compact: { description: 'Shorter rows, for dense screens.', table: { defaultValue: { summary: 'false' } } },
+    actions: { description: 'Adds Edit, Copy and Delete icon buttons at the end of each row.', table: { defaultValue: { summary: 'false' } } },
+    footer: { description: 'Adds a total row for number columns.', table: { defaultValue: { summary: 'false' } } },
+    caption: { description: 'Name of the table for screen readers.', table: { defaultValue: { summary: "'Journal vouchers'" } } },
+    onSelectionChange: { description: 'Called with the ticked rows when they change.', control: false },
+    onAction: { description: "Called with ('edit' | 'copy' | 'delete', row) for the row buttons.", control: false },
+  },
+  args: { selectable: false, compact: false, actions: false, footer: false, caption: 'Journal vouchers' },
   parameters: { docs: { description: { component: 'Shows records in rows and columns. Numbers are right-aligned with tabular digits. Click a column title to sort. Use Compact for dense screens.' } } },
 };
 
@@ -28,3 +40,6 @@ export const Selectable = { args: { selectable: true } };
 export const WithActions = { name: 'With actions', args: { actions: true } };
 export const WithTotal = { name: 'With total', args: { footer: true } };
 export const Compact = { args: { compact: true, selectable: true } };
+
+/* ---------- Docs-page examples (hidden from the sidebar) ---------- */
+const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };

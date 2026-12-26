@@ -1,0 +1,158 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './table.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Table
+
+<p className="o-doc-lede">Shows many records in rows and columns, so people can scan, compare, sort and select them. The main way to list vouchers, bookings and parties.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- To list **many records of the same kind**: vouchers, bookings, parties, ledger entries.
+- When people need to **compare values** across records, or **sort** by a column.
+- When people act on **several records at once** (select, then approve or export).
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>The details of one record</td><td>Description list</td></tr>
+<tr><td>A few items with pictures or rich content</td><td>Cards</td></tr>
+<tr><td>A history of events</td><td>Timeline</td></tr>
+<tr><td>Layout of a page</td><td>CSS grid, never a table</td></tr>
+</tbody>
+</table>
+</div>
+
+### Columns
+
+- Put the **identifying column first**, usually the record number as a link: “VCH-2001”. It opens the record.
+- Order the rest by **importance**, left to right. Keep amounts and status near the end where people expect them.
+- Use the right **column type**:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Type</th><th>Use for</th><th>Shown as</th></tr></thead>
+<tbody>
+<tr><td>link</td><td>The record’s number or name</td><td>A link to the record</td></tr>
+<tr><td>text</td><td>Names and short text</td><td>Left-aligned</td></tr>
+<tr><td>muted</td><td>Secondary values, like dates</td><td>Lighter text</td></tr>
+<tr><td>number</td><td>Amounts and quantities</td><td>Right-aligned, tabular digits, lakh/crore commas</td></tr>
+<tr><td>status</td><td>A record’s status</td><td>A Badge</td></tr>
+</tbody>
+</table>
+</div>
+
+- Put the **unit in the column title**, not in every cell: “Amount (BDT)”.
+- Keep titles short. Make the most useful columns **sortable**.
+
+### Sorting
+
+- Click a column title to sort; click again to reverse. The arrow shows the direction.
+- Dates written **DD/MM/YYYY** sort by date, and numbers by value.
+- Start sorted by what people look at most, usually **newest first**.
+
+### Selecting rows
+
+- Turn on `selectable` when people act on **several records** at once. A bar with the actions (Approve, Export) should appear above the table while rows are selected.
+- The header box selects or clears all rows; it shows a dash when only some are selected.
+- Selection stays when people sort.
+
+<Canvas of={Stories.Selectable} sourceState="none" />
+
+### Row actions
+
+- Use row actions (`actions`) for **quick, common** actions on one row: Edit, Copy, Delete.
+- For more than three actions, use a ⋯ Menu instead.
+- Delete asks for confirmation in an Alert dialog.
+
+<Canvas of={Stories.WithActions} sourceState="none" />
+
+### Totals
+
+- Turn on `footer` to add a **total row** for number columns, like the sum of amounts.
+
+<Canvas of={Stories.WithTotal} sourceState="none" />
+
+### Density and length
+
+- Use **compact** on dense screens where people scan many rows, like ledgers.
+- For long lists, add **Pagination** under the table.
+- When there are no rows, show an **Empty state** in place of the table body: “No vouchers yet”, or “No vouchers match ‘Zeta’” after a search.
+- While rows are loading, show **Skeleton** rows.
+
+<Canvas of={Stories.Compact} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Header row</span><span><b>2</b> Sortable column title</span><span><b>3</b> Select-all box</span><span><b>4</b> Row</span><span><b>5</b> Row box</span><span><b>6</b> Link cell</span><span><b>7</b> Status badge</span><span><b>8</b> Number cell</span><span><b>9</b> Row actions</span><span><b>10</b> Total row</span>
+</div>
+
+```js
+import { Table } from 'ordin';
+
+const table = Table({
+  caption: 'Journal vouchers',
+  columns: [
+    { key: 'code', label: 'Voucher code', type: 'link', sortable: true },
+    { key: 'date', label: 'Date', type: 'muted', sortable: true },
+    { key: 'party', label: 'Party', sortable: true },
+    { key: 'status', label: 'Status', type: 'status' },
+    { key: 'amount', label: 'Amount (BDT)', type: 'number', sortable: true },
+  ],
+  rows: vouchers,
+  selectable: true,
+  actions: true,
+  onSelectionChange: (rows) => showBulkBar(rows),
+  onAction: (action, row) => { if (action === 'edit') openVoucher(row); },
+});
+page.append(table);
+```
+
+## API reference
+
+Change a prop to see the table update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Table()` returns a scrolling wrapper with the `<table>` inside. `onSelectionChange(rows)` gets the ticked rows; `onAction(action, row)` gets `'edit'`, `'copy'` or `'delete'` and the row.
+
+## Accessibility
+
+- A real `<table>` with a caption (hidden, read by screen readers) and column headers (`scope="col"`).
+- Sortable columns are buttons inside the headers, with `aria-sort` telling screen readers the current order. Focus stays on the column after sorting.
+- Row boxes are labelled with the record, like “Select VCH-2001”; the header box is “Select all rows”.
+- Row action buttons are labelled with the action and the record: “Delete VCH-2004”.
+- Status is a Badge with words, not only colour.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Header</td><td>`--table-header-background`, `--table-header-text`, `--table-header-icon`, `--table-sort-icon-active`</td></tr>
+<tr><td>Row</td><td>`--table-row-background-default`, `-hover`, `-selected`</td></tr>
+<tr><td>Cell text</td><td>`--table-cell-text-default`, `--table-cell-text-muted`, `--table-cell-link-text`, `--table-cell-icon-default`</td></tr>
+<tr><td>Borders</td><td>`--table-border-default`</td></tr>
+<tr><td>Total row</td><td>`--table-footer-background`, `--table-footer-text`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Pagination:** under long tables.
+- **Badge:** for status cells.
+- **Empty state** and **Skeleton:** for empty and loading tables.
+- **Menu:** for more than three row actions.
