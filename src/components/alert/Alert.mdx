@@ -1,0 +1,154 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './alert.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Alert
+
+<p className="o-doc-lede">A message on the page about this screen or task. It stays until the problem is fixed or people close it.</p>
+
+<Canvas of={Stories.Warning} />
+
+## Usage guidelines
+
+### When to use
+
+- To explain a **problem that stops the task**, like a voucher that can’t be posted.
+- To **warn** about something people should check before they continue: unmatched entries, an approval waiting.
+- To give **context** that applies to the whole screen: a closed accounting period, read-only data.
+- To confirm a **result people need to see after the page changes**, like “Voucher approved” at the top of the voucher they were sent back to.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A quick “done” message after an action, like “Saved”</td><td>Toast: it disappears on its own</td></tr>
+<tr><td>A problem with one field</td><td>The field’s own error message</td></tr>
+<tr><td>People must decide before continuing, like confirming a delete</td><td>Alert dialog</td></tr>
+<tr><td>A list of updates people check over time</td><td>Notification panel</td></tr>
+<tr><td>Help text that is always there</td><td>Helper text or a description</td></tr>
+</tbody>
+</table>
+</div>
+
+### Choosing a tone
+
+The tone tells people how serious the message is before they read it. Pick it by meaning, not by colour.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Tone</th><th>Use it for</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Neutral</td><td>Facts about the screen, with no action needed</td><td>Accounting period is closed</td></tr>
+<tr><td>Info</td><td>Useful information or a heads-up</td><td>Bank statement imported</td></tr>
+<tr><td>Success</td><td>A result that worked, shown on the next screen</td><td>Voucher approved</td></tr>
+<tr><td>Warning</td><td>Something to check; people can still continue</td><td>3 vouchers are waiting for approval</td></tr>
+<tr><td>Error</td><td>Something failed or blocks the task</td><td>Could not post the voucher</td></tr>
+</tbody>
+</table>
+</div>
+
+<DD doStory={Stories.DoRightTone} dont={Stories.DontWrongTone}
+  doText="Match the tone to the message."
+  dontText="Don’t use red for information. People learn to ignore real errors." />
+
+<Canvas of={Stories.AllTones} sourceState="none" />
+
+### Content
+
+- **Title:** say what happened or what’s true, in one short sentence: “Could not post the voucher.”
+- **Description:** say **why** and **what to do next**: “The amount exceeds the PO balance (BDT 3,20,000). Lower the amount or raise a new PO.”
+- Use specific names and numbers (the voucher, the amount, the date) so people don’t have to search.
+- Be calm and plain. Don’t blame people, don’t use “Oops”, and don’t use technical codes on their own.
+
+<DD doStory={Stories.DoSpecific} dont={Stories.DontVague}
+  doText="Say what went wrong and how to fix it."
+  dontText="Don’t leave people guessing." />
+
+### Action
+
+- Add **one action** when there’s a clear next step: “Review now”, “Retry”, “View entries”.
+- Keep the label to one or two words, starting with a verb.
+- If there’s no next step, leave the action out. The text should be enough.
+
+### Placement
+
+- Put the alert **where it applies**: at the top of the page or section for page-wide messages, or right above the form or table it’s about.
+- Show **one alert per area**. If there are several problems, combine them into one alert that lists or counts them.
+- Don’t move the page content around after people start working. Show alerts when the page loads or right after an action.
+
+<DD doStory={Stories.DoOne} dont={Stories.DontStacked}
+  doText="Combine related messages into one alert."
+  dontText="Don’t stack a separate alert for each item." />
+
+### Closing
+
+- Let people **close** info, success and neutral alerts once they’ve read them.
+- **Don’t let people close** an error or warning that is still true. It goes away when the problem is fixed.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Container (tone colour)</span><span><b>2</b> Icon</span><span><b>3</b> Title</span><span><b>4</b> Description (optional)</span><span><b>5</b> Action (optional)</span><span><b>6</b> Close (optional)</span>
+</div>
+
+```js
+import { Alert } from 'ordin';
+
+const alert = Alert({
+  tone: 'error',
+  title: 'Could not post the voucher',
+  description: 'The amount exceeds the PO balance (BDT 3,20,000).',
+  actionLabel: 'Edit amount',
+  closable: false,
+});
+alert.querySelector('.o-alert__actions button').addEventListener('click', () => focusAmount());
+page.prepend(alert);
+```
+
+## API reference
+
+Change a prop to see the alert update.
+
+<Canvas of={Stories.Info} sourceState="none" />
+<Controls of={Stories.Info} />
+
+`Alert()` returns a `<div class="o-alert">`. The action is a normal Ordin Button inside `.o-alert__actions`; add your own click handler. The close button removes the alert from the page.
+
+## Accessibility
+
+- **Error** and **warning** alerts use `role="alert"`, so screen readers announce them straight away. Other tones use `role="status"`, which is announced politely.
+- Only add an alert with `role="alert"` when something has really changed, so screen readers aren’t interrupted for nothing.
+- The tone is shown by the **icon and the text**, not only colour.
+- The close button is labelled “Close” and works with the keyboard.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Background</td><td>`--alert-neutral-background`, `--alert-info-background`, `--alert-success-background`, `--alert-warning-background`, `--alert-error-background`</td></tr>
+<tr><td>Border</td><td>`--alert-{tone}-border`</td></tr>
+<tr><td>Icon</td><td>`--alert-{tone}-icon`</td></tr>
+<tr><td>Title / description</td><td>`--alert-title`, `--alert-description`</td></tr>
+<tr><td>Padding / gap / radius</td><td>`--spacing-12`, `--spacing-16`, `--spacing-8`, `--radius-control`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Toast:** for short messages that disappear on their own.
+- **Alert dialog:** when people must confirm or decide.
+- **Notification panel:** for a list of updates over time.
