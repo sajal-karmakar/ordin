@@ -1,0 +1,158 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './date-picker.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Date picker
+
+<p className="o-doc-lede">A date field where people can either type the date as DD/MM/YYYY or pick it from a calendar.</p>
+
+<Canvas of={Stories.Open} />
+
+## Usage guidelines
+
+### When to use
+
+- For **dates close to today** that people may want to see on a calendar: a voucher date, a delivery date, a sample due date.
+- When it helps to see the **day of the week** or how far a date is from today.
+- When dates must stay **within a range**, like an open accounting period.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A date people know by heart, far from today, like a date of birth</td><td>Date picker, but expect people to type it; the calendar is slow for years away</td></tr>
+<tr><td>Only a month or a year, like a reporting period</td><td>Select</td></tr>
+<tr><td>A fixed set of periods, like “This month” or “Last quarter”</td><td>Select or Tabs</td></tr>
+<tr><td>A start and end date (range)</td><td>Two Date pickers (From / To), or the Calendar in range mode</td></tr>
+</tbody>
+</table>
+</div>
+
+### Typing and picking
+
+- People can **type** the date or **pick** it. Both must always work. Fast typists shouldn’t be forced into the calendar.
+- The format is **DD/MM/YYYY**, the order used in Bangladesh. The placeholder shows it, so people know what to type.
+- The calendar opens from the **calendar button**, on the selected date (or today).
+- **Today** is marked with a dot. The footer has **Today** and **Clear** shortcuts.
+
+<Canvas of={Stories.Filled} sourceState="none" />
+
+### Label and helper text
+
+- Use a label that says **which date**: “Voucher date”, “Delivery date”, not just “Date”.
+- If only some dates are allowed, **say which in the helper text**: “Must be in the open period (1–31 Dec 2026).” The calendar greys out the other dates, but people who type need to know too.
+
+<DD doStory={Stories.DoPeriodHelper} dont={Stories.DontNoHint}
+  doText="Tell people which dates are allowed."
+  dontText="Don’t leave people to find the limits by trial and error." />
+
+### Default value
+
+- Pre-fill **today** when it’s the usual answer, like a voucher date.
+- Leave it **empty** when there’s no likely date, like a delivery date.
+
+### Validation
+
+When people leave the field, it checks what they typed:
+
+- **Wrong format** (“5 Nov”): “Use DD/MM/YYYY, for example 05/11/2026.”
+- **Outside the allowed dates**: “This date is outside the allowed range.” This message replaces the helper text while it shows.
+- **Required and empty** on submit: show your own message, like “Enter a voucher date.”
+- The typed text stays in the field, so people can fix it.
+
+<Canvas of={Stories.WrongFormat} sourceState="none" />
+<Canvas of={Stories.OutOfRange} sourceState="none" />
+<Canvas of={Stories.Error} sourceState="none" />
+
+### Date ranges
+
+- For a start and end date, use **two Date pickers** side by side, labelled “From” and “To”.
+- Set the **To** picker’s `min` to the From date, so people can’t pick an end before the start.
+- The **Calendar** also has a range mode (`type: 'range'`) for filters and reports, shown below.
+
+<Canvas of={Stories.CalendarRange} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** for dates that are fixed, like the date on a posted voucher. The date can be focused and copied; the calendar button is off.
+- Use **disabled** only when the field will become available later, and say what unlocks it.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Date field</span><span><b>3</b> Calendar button</span><span><b>4</b> Helper or message</span><span><b>5</b> Calendar: month header and arrows</span><span><b>6</b> Days (today, selected, disabled)</span><span><b>7</b> Footer: Today / Clear</span>
+</div>
+
+- **Field:** the Input field, 32px tall, with the calendar button at the end.
+- **Calendar:** floats under the field, on `--calendar-background` with `--shadow-md`.
+
+```js
+import { DatePicker, formatDate } from 'ordin';
+
+const voucherDate = DatePicker({
+  label: 'Voucher date',
+  value: new Date(),
+  min: period.start,
+  max: period.end,
+  helper: `Must be in the open period (${formatDate(period.start)}–${formatDate(period.end)})`,
+  onChange: (date) => setVoucherDate(date),
+});
+form.append(voucherDate);
+```
+
+## API reference
+
+Change a prop to see the field update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`DatePicker()` returns a wrapper `<div class="o-field o-date-picker">`. Use `onChange` to get a `Date` (or `null` when cleared). `formatDate(date)` turns a Date into DD/MM/YYYY and `parseDate(text)` does the opposite. `Calendar()` is the calendar on its own, with `type: 'single' | 'range'`.
+
+## Accessibility
+
+- The field is a text input with `inputmode="numeric"`, so phones show a number keyboard.
+- The calendar button is labelled “Choose date” and announces when the calendar is open (`aria-expanded`).
+- The calendar is a dialog. Focus moves to the selected day (or today) when it opens.
+- Keyboard in the calendar:
+  - **← →** move by a day, **↑ ↓** by a week.
+  - **Page Up / Page Down** move by a month.
+  - **Enter** or **Space** picks the day, **Esc** closes and returns focus to the button.
+- Dates outside `min` / `max` can’t be picked.
+- Errors set `aria-invalid="true"` and show a text message.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Field</td><td>`--field-*` (same as Input)</td></tr>
+<tr><td>Calendar panel</td><td>`--calendar-background`, `--calendar-border`, `--shadow-md`, `--radius-overlay`</td></tr>
+<tr><td>Header / weekdays</td><td>`--calendar-header-text`, `--calendar-weekday`, `--calendar-divider`</td></tr>
+<tr><td>Day</td><td>`--calendar-day-text-default`, `--calendar-day-background-hover`</td></tr>
+<tr><td>Selected / range</td><td>`--calendar-day-background-selected`, `--calendar-day-text-selected`, `--calendar-day-background-in-range`</td></tr>
+<tr><td>Today / outside / disabled</td><td>`--calendar-day-today-dot`, `--calendar-day-text-outside`, `--calendar-day-text-disabled`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Input:** the field the Date picker is built on.
+- **Select:** to pick a month, year or a named period.
+- **Calendar:** the calendar on its own, single or range.
