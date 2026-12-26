@@ -1,4 +1,4 @@
-/* Radio and Radio group: match the Ordin Figma "Radio" (16px round box) and "Radio group" (label, gap 8). */
+/* Radio and Radio group: match the Ordin Figma "Radio" (16px round box) and "Radio group" (label, gap 8; horizontal gap 24). */
 .o-radio { display: inline-flex; align-items: flex-start; gap: var(--spacing-8); cursor: pointer; font-family: var(--font-family-sans); }
 .o-radio__control { position: relative; display: flex; align-items: center; height: 20px; flex: none; }
 .o-radio input { position: absolute; inset: 0; width: var(--size-selection); height: 20px; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
@@ -15,9 +15,9 @@
 .o-radio__desc { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--selection-description-default); }
 
 .o-radio-group { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-8); font-family: var(--font-family-sans); }
-.o-radio-group legend { padding: 0; margin-bottom: var(--spacing-8); font: var(--font-weight-medium) var(--label-md-size)/var(--label-md-line-height) var(--font-family-sans); color: var(--field-label-default); }
+.o-radio-group legend { padding: 0; margin-bottom: var(--spacing-8); display: flex; gap: var(--spacing-4); align-items: baseline; font: var(--font-weight-medium) var(--label-md-size)/var(--label-md-line-height) var(--font-family-sans); color: var(--field-label-default); }
 .o-radio-group__options { display: flex; flex-direction: column; gap: var(--spacing-8); }
-.o-radio-group--horizontal .o-radio-group__options { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-16); }
+.o-radio-group--horizontal .o-radio-group__options { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-24); }
 .o-radio-group--error .o-radio__box { border-color: var(--selection-border-error); }
 .o-radio-group--error .o-field__helper { color: var(--field-helper-error); }
 .o-radio-group--readonly .o-radio { cursor: default; }

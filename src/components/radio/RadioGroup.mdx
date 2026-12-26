@@ -1,0 +1,161 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './radio.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Radio group
+
+<p className="o-doc-lede">A set of options where people pick exactly one. All options stay visible, so people can compare them before choosing.</p>
+
+<Canvas of={Stories.WithDescriptions} />
+
+## Usage guidelines
+
+### When to use
+
+- When people must pick **exactly one** option, and the options **exclude each other**: a payment method, an approval route, a shipment term.
+- When there are **2 to 5 options** and people benefit from **seeing them all** at once.
+- When each option needs a **short explanation** to help people choose.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>More than about 5 options</td><td>Select (or Combobox for long lists)</td></tr>
+<tr><td>People can pick more than one</td><td>Checkbox group</td></tr>
+<tr><td>A single yes / no choice saved with a form</td><td>Checkbox</td></tr>
+<tr><td>A setting that applies straight away</td><td>Switch</td></tr>
+<tr><td>Switching between views of the same content</td><td>Tabs</td></tr>
+</tbody>
+</table>
+</div>
+
+<DD doStory={Stories.DoRadio} dont={Stories.DontSelectShort}
+  doText="Show a few options so people see the choice at a glance."
+  dontText="Don’t hide three options behind a Select." />
+
+<DD doStory={Stories.DoCheckboxYesNo} dont={Stories.DontRadioYesNo}
+  doText="Use one checkbox for a simple on / off choice."
+  dontText="Don’t make two radios for yes and no." />
+
+### Label
+
+- Every group needs a **group label** that says what the choice is about: “Payment method”, “Approval route”.
+- Keep it short and in sentence case, without a colon.
+- Mark the group **required** with \* or **optional** with “(optional)”, following the same rule as the rest of the form.
+
+### Options
+
+- Write each option as a **short noun or phrase** in sentence case: “Bank transfer”, not “Pay by bank transfer.”
+- Use a **description** under an option when the difference isn’t obvious from the name.
+- Order options **logically**: most common first, or by size, time or cost. Don’t sort alphabetically if a natural order exists.
+- Options must **not overlap**. If two could both be true, it’s a Checkbox group.
+- If the list may not cover every case, add **“Other”** as the last option and show an Input when it’s picked.
+
+### Layout
+
+- **Stack options vertically.** A vertical list is easier to scan and works for long labels and descriptions.
+- Use a **row** only for 2–3 very short options, like “Bulk / Sample”.
+- Options sit 8px apart in a stack and 24px apart in a row.
+
+<DD doStory={Stories.DoVerticalLong} dont={Stories.DontHorizontalLong}
+  doText="Stack longer options."
+  dontText="Don’t put long options in a row." />
+
+### Default selection
+
+- **Pre-select** the most common or safest option when there is one. It saves a click and shows the expected answer: “Standard” approval route.
+- **Leave it empty** when there’s no safe guess or the choice needs a deliberate decision, like a reason for rejection. Then mark the group required and show an error if it’s skipped.
+- Once an option is picked, people can’t clear it back to empty. If “none” is a valid answer, add it as an option.
+
+<Canvas of={Stories.NoDefault} sourceState="none" />
+
+### Validation
+
+- Show an **error** when a required group has no option picked on submit: “Choose a payment method.”
+- Put one message **under the group**. It clears as soon as an option is picked.
+
+<Canvas of={Stories.Error} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** to show a choice that can’t change any more, like the route on an approved booking. It can still be focused and read.
+- Use **disabled** only when the group will become available later, and say what unlocks it.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Group label</span><span><b>2</b> Required / optional mark</span><span><b>3</b> Radio circle</span><span><b>4</b> Option label</span><span><b>5</b> Description (optional)</span><span><b>6</b> Helper or message</span>
+</div>
+
+- **Radio circle:** `--size-selection`, 8px from the label. The label is part of the click area.
+
+```js
+import { RadioGroup } from 'ordin';
+
+const route = RadioGroup({
+  label: 'Approval route',
+  value: 'Standard',
+  options: [
+    { label: 'Standard', description: 'Merchandising, then Accounts, then Management.' },
+    { label: 'Fast track', description: 'Management only. Use for urgent samples.' },
+  ],
+  onChange: (v) => setRoute(v),
+});
+form.append(route);
+```
+
+## API reference
+
+Change a prop to see the group update.
+
+<Canvas of={Stories.Vertical} sourceState="none" />
+<Controls of={Stories.Vertical} />
+
+`RadioGroup()` returns a `<fieldset class="o-radio-group">` with native radio inputs. Read the choice with `el.querySelector('input:checked')?.value`, or use `onChange`.
+
+## Accessibility
+
+- A `<fieldset>` and `<legend>` group the options, so the group label is read with each one: “Payment method, Bank transfer, radio button, 2 of 3”.
+- The group is **one Tab stop**. **↑ ↓** or **← →** move the selection between options.
+- Helper and error text are linked with `aria-describedby`. Required groups set `aria-required="true"`.
+- Read only sets `aria-readonly="true"` on each option and stays in the tab order.
+- Errors set `aria-invalid="true"` and show a text message, so they don’t rely on colour alone.
+
+## Design tokens
+
+Radio shares the selection tokens with Checkbox.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Circle background</td><td>`--selection-background-default`, `-checked`, `-checked-hover`, `-readonly`</td></tr>
+<tr><td>Circle border</td><td>`--selection-border-default`, `-hover`, `-checked`, `-focus`, `-error`, `-readonly`</td></tr>
+<tr><td>Dot</td><td>`--selection-icon-checked`, `--selection-icon-readonly`</td></tr>
+<tr><td>Labels</td><td>`--field-label-default` (group), `--selection-label-default`, `--selection-description-default`</td></tr>
+<tr><td>Helper</td><td>`--field-helper-default`, `--field-helper-error`</td></tr>
+<tr><td>Size / spacing</td><td>`--size-selection`, `--spacing-8`, `--spacing-24`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Checkbox group:** to pick more than one.
+- **Select:** for more than about 5 options.
+- **Switch:** for settings that apply straight away.
+- **Tabs:** to switch between views.
