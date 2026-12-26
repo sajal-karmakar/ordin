@@ -1,0 +1,8 @@
+/* Alert dialog: matches the Ordin Figma "Alert dialog" (400 wide, icon 40 in a circle, destructive / warning / info). */
+.o-alert-dialog { --dialog-width: 400px; }
+.o-alert-dialog .o-dialog__header { padding: var(--spacing-24); gap: var(--spacing-16); }
+.o-alert-dialog__icon { width: 40px; height: 40px; flex: none; border-radius: var(--radius-pill); display: grid; place-items: center;
+  background: var(--alert-dialog-destructive-icon-background); color: var(--alert-dialog-destructive-icon); }
+.o-alert-dialog__icon .o-icon { width: 20px; height: 20px; }
+.o-alert-dialog--warning .o-alert-dialog__icon { background: var(--alert-dialog-warning-icon-background); color: var(--alert-dialog-warning-icon); }
+.o-alert-dialog--info .o-alert-dialog__icon { background: var(--alert-dialog-info-icon-background); color: var(--alert-dialog-info-icon); }

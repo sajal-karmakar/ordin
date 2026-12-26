@@ -1248,5 +1248,131 @@
       "$type": "color",
       "$value": "{border.base.default}"
     }
+  },
+  "alert-dialog": {
+    "destructive": {
+      "icon-background": {
+        "$type": "color",
+        "$value": "{background.status.error-subtle}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.error}"
+      }
+    },
+    "warning": {
+      "icon-background": {
+        "$type": "color",
+        "$value": "{background.status.warning-subtle}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.warning}"
+      }
+    },
+    "info": {
+      "icon-background": {
+        "$type": "color",
+        "$value": "{background.status.info-subtle}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.status.info}"
+      }
+    }
+  },
+  "option-list": {
+    "add-new": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.brand.default}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.brand.default}"
+      },
+      "background": {
+        "hover": {
+          "$type": "color",
+          "$value": "{background.state.hover}"
+        }
+      }
+    }
+  },
+  "list": {
+    "background": {
+      "default": {
+        "$type": "color",
+        "$value": "{background.layer.overlay}"
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      }
+    },
+    "item": {
+      "background": {
+        "hover": {
+          "$type": "color",
+          "$value": "{background.state.hover}"
+        },
+        "destructive-hover": {
+          "$type": "color",
+          "$value": "{background.status.error-subtle}"
+        }
+      },
+      "text": {
+        "default": {
+          "$type": "color",
+          "$value": "{text.base.primary}"
+        },
+        "destructive": {
+          "$type": "color",
+          "$value": "{text.status.error}"
+        },
+        "description": {
+          "$type": "color",
+          "$value": "{text.base.muted}"
+        },
+        "shortcut": {
+          "$type": "color",
+          "$value": "{text.base.muted}"
+        }
+      },
+      "icon": {
+        "default": {
+          "$type": "color",
+          "$value": "{icon.base.muted}"
+        },
+        "destructive": {
+          "$type": "color",
+          "$value": "{icon.status.error}"
+        },
+        "selected": {
+          "$type": "color",
+          "$value": "{icon.base.primary}"
+        }
+      }
+    },
+    "label": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      }
+    },
+    "divider": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      }
+    },
+    "empty": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      }
+    }
   }
 }

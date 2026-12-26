@@ -1,0 +1,15 @@
+/* Timeline: matches the Ordin Figma "Timeline / Item" (24 indicator, 1px line, gap 12, created / updated / approved / rejected). */
+.o-timeline { margin: 0; padding: 0; list-style: none; font-family: var(--font-family-sans); max-width: 480px; }
+.o-tl-item { display: flex; gap: var(--spacing-12); }
+.o-tl-item__track { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-4); }
+.o-tl-item__dot { width: 24px; height: 24px; flex: none; border-radius: var(--radius-pill); display: grid; place-items: center; }
+.o-tl-item__dot .o-icon { width: 14px; height: 14px; }
+.o-tl-item__line { flex: 1; width: 1px; background: var(--border-base-default); }
+.o-tl-item:last-child .o-tl-item__line { display: none; }
+.o-tl-item__text { display: flex; flex-direction: column; gap: var(--spacing-2); padding: 2px 0 var(--spacing-20); }
+.o-tl-item__title { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); font-weight: var(--font-weight-semibold); color: var(--text-base-primary); }
+.o-tl-item__meta { font-size: var(--body-xs-size); line-height: var(--body-xs-line-height); color: var(--text-base-muted); }
+.o-tl-item--created .o-tl-item__dot { background: var(--background-layer-surface); border: var(--border-width-1) solid var(--border-base-strong); color: var(--icon-base-muted); }
+.o-tl-item--updated .o-tl-item__dot { background: var(--background-brand-subtle); color: var(--icon-brand-default); }
+.o-tl-item--approved .o-tl-item__dot { background: var(--background-status-success-subtle); color: var(--icon-status-success); }
+.o-tl-item--rejected .o-tl-item__dot { background: var(--background-status-error-subtle); color: var(--icon-status-error); }

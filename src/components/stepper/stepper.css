@@ -1,0 +1,24 @@
+/* Stepper: matches the Ordin Figma "Stepper / Step" (24 indicator, 2px line, label body/sm-bold, helper body/xs). */
+.o-stepper { display: flex; margin: 0; padding: 0; list-style: none; font-family: var(--font-family-sans); }
+.o-stepper--vertical { flex-direction: column; }
+.o-step { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-8); }
+.o-stepper--vertical .o-step { flex-direction: row; gap: var(--spacing-12); }
+.o-step__track { display: flex; align-items: center; gap: var(--spacing-8); }
+.o-stepper--vertical .o-step__track { flex-direction: column; gap: var(--spacing-4); }
+.o-step__dot { width: 24px; height: 24px; flex: none; border-radius: var(--radius-pill); display: grid; place-items: center; font: var(--font-weight-medium) var(--body-xs-size)/1 var(--font-family-sans);
+  border: var(--border-width-1) solid var(--border-base-strong); color: var(--text-base-muted); background: var(--background-layer-surface); }
+.o-step__dot .o-icon { width: 14px; height: 14px; }
+.o-step__line { flex: 1; height: 2px; border-radius: 1px; background: var(--border-base-default); }
+.o-stepper--vertical .o-step__line { width: 2px; height: auto; min-height: 16px; }
+.o-step:last-child .o-step__line { display: none; }
+.o-step__text { display: flex; flex-direction: column; gap: var(--spacing-2); padding-right: var(--spacing-8); }
+.o-stepper--vertical .o-step__text { padding-bottom: var(--spacing-16); }
+.o-step__label { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); font-weight: var(--font-weight-semibold); color: var(--text-base-primary); }
+.o-step__helper { font-size: var(--body-xs-size); line-height: var(--body-xs-line-height); color: var(--text-base-muted); }
+.o-step--complete .o-step__dot { background: var(--background-brand-default); border-color: var(--background-brand-default); color: var(--text-brand-on-brand); }
+.o-step--complete .o-step__line { background: var(--border-brand-default); }
+.o-step--current .o-step__dot { border: 2px solid var(--border-brand-default); color: var(--text-brand-default); }
+.o-step--current .o-step__dot::before { content: ''; width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--background-brand-default); }
+.o-step--upcoming .o-step__label { color: var(--text-base-muted); font-weight: var(--font-weight-medium); }
+.o-step--error .o-step__dot { background: var(--background-status-error); border-color: var(--background-status-error); color: var(--text-status-on-error); }
+.o-step--error .o-step__helper { color: var(--text-status-error); }

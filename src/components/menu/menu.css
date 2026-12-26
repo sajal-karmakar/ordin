@@ -1,0 +1,22 @@
+/* Menu and Option list: match the Ordin Figma "Menu" and "Option list" (padding 4, items 32 with padding 6/8, radius overlay, shadow md). */
+.o-menu, .o-options { min-width: 200px; max-width: 320px; padding: var(--spacing-4); margin: 0; list-style: none; background: var(--list-background-default);
+  border: var(--border-width-1) solid var(--list-border-default); border-radius: var(--radius-overlay); box-shadow: var(--shadow-md); font-family: var(--font-family-sans); }
+.o-menu--floating, .o-options--floating { position: absolute; z-index: 1050; }
+.o-menu__item, .o-option { display: flex; align-items: center; gap: var(--spacing-8); min-height: 32px; padding: 6px var(--spacing-8); border-radius: var(--radius-item); cursor: pointer; outline: none;
+  color: var(--list-item-text-default); font-size: var(--body-md-size); line-height: var(--body-md-line-height); }
+.o-menu__item .o-icon, .o-option .o-icon { color: var(--list-item-icon-default); }
+.o-menu__item:hover, .o-menu__item:focus-visible, .o-option:hover, .o-option.is-active { background: var(--list-item-background-hover); }
+.o-menu__item--destructive { color: var(--list-item-text-destructive); }
+.o-menu__item--destructive .o-icon { color: var(--list-item-icon-destructive); }
+.o-menu__item--destructive:hover, .o-menu__item--destructive:focus-visible { background: var(--list-item-background-destructive-hover); }
+.o-menu__item[aria-disabled="true"], .o-option[aria-disabled="true"] { opacity: var(--opacity-disabled); cursor: not-allowed; background: none; }
+.o-menu__label { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-2); }
+.o-menu__desc { font-size: var(--body-xs-size); line-height: var(--body-xs-line-height); color: var(--list-item-text-description); }
+.o-menu__shortcut { font-size: var(--body-xs-size); color: var(--list-item-text-shortcut); }
+.o-menu__group { padding: 6px var(--spacing-8); font: var(--font-weight-semibold) var(--body-xs-size)/var(--body-xs-line-height) var(--font-family-sans); color: var(--list-label-default); }
+.o-menu__divider { height: 1px; margin: var(--spacing-4) 0; background: var(--list-divider-default); }
+.o-option__check { width: 16px; height: 16px; flex: none; color: var(--list-item-icon-selected); }
+.o-option[aria-selected="false"] .o-option__check { visibility: hidden; }
+.o-options__empty { padding: var(--spacing-8); color: var(--list-empty-default); font-size: var(--body-sm-size); }
+.o-option--add { color: var(--option-list-add-new-text); } .o-option--add .o-icon { color: var(--option-list-add-new-icon); }
+.o-option--add:hover, .o-option--add.is-active { background: var(--option-list-add-new-background-hover); }

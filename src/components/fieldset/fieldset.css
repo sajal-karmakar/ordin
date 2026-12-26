@@ -1,0 +1,7 @@
+/* Fieldset: matches the Ordin Figma "Fieldset" (legend title + description, gap 12). */
+.o-fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-12); font-family: var(--font-family-sans); }
+.o-fieldset__legend { padding: 0; display: flex; flex-direction: column; gap: var(--spacing-2); }
+.o-fieldset__title { font: var(--font-weight-medium) var(--label-md-size)/var(--label-md-line-height) var(--font-family-sans); color: var(--text-base-primary); }
+.o-fieldset__desc { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--text-base-muted); }
+.o-fieldset__content { display: grid; grid-template-columns: repeat(var(--fs-cols, 1), minmax(0, 1fr)); gap: var(--spacing-16); }
+.o-fieldset__content .o-field { width: auto; }

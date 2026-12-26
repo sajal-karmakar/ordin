@@ -659,6 +659,29 @@
   --description-list-value: var(--text-base-primary);
   --description-list-link: var(--text-brand-default);
   --description-list-divider: var(--border-base-default);
+  --alert-dialog-destructive-icon-background: var(--background-status-error-subtle);
+  --alert-dialog-destructive-icon: var(--icon-status-error);
+  --alert-dialog-warning-icon-background: var(--background-status-warning-subtle);
+  --alert-dialog-warning-icon: var(--icon-status-warning);
+  --alert-dialog-info-icon-background: var(--background-status-info-subtle);
+  --alert-dialog-info-icon: var(--icon-status-info);
+  --option-list-add-new-text: var(--text-brand-default);
+  --option-list-add-new-icon: var(--icon-brand-default);
+  --option-list-add-new-background-hover: var(--background-state-hover);
+  --list-background-default: var(--background-layer-overlay);
+  --list-border-default: var(--border-base-default);
+  --list-item-background-hover: var(--background-state-hover);
+  --list-item-background-destructive-hover: var(--background-status-error-subtle);
+  --list-item-text-default: var(--text-base-primary);
+  --list-item-text-destructive: var(--text-status-error);
+  --list-item-text-description: var(--text-base-muted);
+  --list-item-text-shortcut: var(--text-base-muted);
+  --list-item-icon-default: var(--icon-base-muted);
+  --list-item-icon-destructive: var(--icon-status-error);
+  --list-item-icon-selected: var(--icon-base-primary);
+  --list-label-default: var(--text-base-muted);
+  --list-divider-default: var(--border-base-default);
+  --list-empty-default: var(--text-base-muted);
 }
 
 /* 08 Effects: shadows and focus rings (colours follow light / dark) */
