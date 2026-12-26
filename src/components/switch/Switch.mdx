@@ -1,0 +1,151 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './switch.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Switch
+
+<p className="o-doc-lede">A control that turns one setting on or off. The change takes effect straight away, with no Save button.</p>
+
+<Canvas of={Stories.WithDescription} />
+
+## Usage guidelines
+
+### When to use
+
+- For **settings that apply at once**: notifications, auto-post, showing or hiding a panel.
+- When the choice is truly **on or off**, and “off” is the opposite of “on”.
+- In **settings pages and lists**, where each row is one setting.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>The choice is saved later with a form (a Save or Submit button)</td><td>Checkbox</td></tr>
+<tr><td>Picking several options from a list</td><td>Checkbox group</td></tr>
+<tr><td>Two choices that aren’t on / off, like “Bulk” or “Sample”</td><td>Radio group</td></tr>
+<tr><td>Agreeing to terms or confirming something</td><td>Checkbox</td></tr>
+<tr><td>Starting an action, like “Post now”</td><td>Button</td></tr>
+</tbody>
+</table>
+</div>
+
+<DD doStory={Stories.DoCheckboxInForm} dont={Stories.DontSwitchInForm}
+  doText="In a form that is saved later, use a Checkbox."
+  dontText="Don’t use a Switch when nothing happens until people click Save." />
+
+### Label
+
+- The label **names the setting**, not the action: “Auto-post”, “Email on approval”. The switch itself shows whether it’s on.
+- Keep it to **one to three words**, in sentence case.
+- Add a **description** to explain what “on” does: “Post approved vouchers to the ledger straight away.”
+- Don’t change the label when the switch flips. “Auto-post” stays “Auto-post” whether it’s on or off.
+
+<DD doStory={Stories.DoNounLabel} dont={Stories.DontActionLabel}
+  doText="Name the setting."
+  dontText="Don’t describe how to use the switch." />
+
+### Behaviour
+
+- Flipping a switch **saves the change at once**. Don’t ask people to confirm or save afterwards.
+- If saving takes a moment, show the new state straight away and **confirm with a Toast**. If saving fails, flip the switch back and say what went wrong.
+- If turning a setting **on or off has a big effect** (it can’t be undone, or affects other people), ask for confirmation in an Alert dialog first, or use a Button instead.
+- A switch shows its **current state**, never a pending one.
+
+<Canvas of={Stories.InstantFeedback} sourceState="none" />
+
+### Layout
+
+- In **settings lists**, put the label on the **left** and the switch on the right, with each setting on its own row. People read the setting name first, and the switches line up.
+- In other places, keep the label on the **right** of the switch (the default).
+- Group related settings under a heading, like “Notifications”.
+
+<Canvas of={Stories.SettingsList} sourceState="none" />
+
+### Default state
+
+- Set the default to what **most people want**, and what is safest. Settings that send emails or post data are usually **off** until people turn them on.
+
+### Read only and disabled
+
+- Use **read only** to show a setting people can see but not change, like one set by an admin. Say who can change it in the description.
+- Use **disabled** only when the setting will become available, like a “Daily summary” switch that needs “Email” turned on first. Say what unlocks it.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Track</span><span><b>2</b> Thumb</span><span><b>3</b> Label</span><span><b>4</b> Description (optional)</span>
+</div>
+
+- **Track:** pill shape. Brand colour when on, grey when off.
+- **Thumb:** moves to the right when on.
+- The label is part of the click area, 8px from the switch.
+
+```js
+import { Switch } from 'ordin';
+
+const autoPost = Switch({
+  label: 'Auto-post',
+  description: 'Post approved vouchers to the ledger straight away.',
+  checked: settings.autoPost,
+  onChange: async (on) => {
+    try { await saveSetting('autoPost', on); showToast({ type: 'success', title: on ? 'Auto-post is on' : 'Auto-post is off' }); }
+    catch { autoPost.querySelector('input').checked = !on; showToast({ type: 'error', title: 'Couldn’t save the setting' }); }
+  },
+});
+settingsPanel.append(autoPost);
+```
+
+## API reference
+
+Change a prop to see the switch update.
+
+<Canvas of={Stories.Off} sourceState="none" />
+<Controls of={Stories.Off} />
+
+`Switch()` returns a `<label class="o-switch">` with a native checkbox that has `role="switch"`. Read `el.querySelector('input').checked`, or use `onChange`.
+
+## Accessibility
+
+- Uses a native checkbox with `role="switch"`, so screen readers announce it as a switch that is “on” or “off”.
+- **Tab** to focus, **Space** to flip.
+- The label wraps the input, so the label is announced and clicking it flips the switch.
+- The state is shown by the **thumb position** as well as colour, so it doesn’t rely on colour alone.
+- Read only sets `aria-readonly="true"` and stays in the tab order.
+- When the change has an effect elsewhere on the page, announce the result (for example with a Toast).
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Track (off)</td><td>`--switch-track-off`, `--switch-track-off-hover`</td></tr>
+<tr><td>Track (on)</td><td>`--selection-background-checked`, `--selection-background-checked-hover`</td></tr>
+<tr><td>Thumb</td><td>`--switch-thumb-default`, `--shadow-sm`</td></tr>
+<tr><td>Read only</td><td>`--selection-border-readonly`</td></tr>
+<tr><td>Label / description</td><td>`--selection-label-default`, `--selection-description-default`</td></tr>
+<tr><td>Shape / focus</td><td>`--radius-pill`, `--focus-default`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Checkbox:** for choices saved with a form.
+- **Radio group:** for two choices that aren’t on / off.
+- **Toast:** to confirm a setting was saved.
+- **Alert dialog:** to confirm a setting with a big effect.
