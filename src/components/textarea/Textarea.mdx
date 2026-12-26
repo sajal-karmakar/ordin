@@ -1,0 +1,148 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './textarea.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Textarea
+
+<p className="o-doc-lede">A text field for writing more than one line, like remarks, a narration or a reason for rejection.</p>
+
+<Canvas of={Stories.WithCounter} />
+
+## Usage guidelines
+
+### When to use
+
+- When the answer may be **longer than a few words** or run over **several lines**: remarks, notes, a narration, feedback.
+- When people need to **explain** something in their own words, like why a voucher was rejected.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A short, single-line answer (a name, a reference, an amount)</td><td>Input</td></tr>
+<tr><td>The answer is one of a known set</td><td>Select, Combobox or Radio group</td></tr>
+<tr><td>Formatted text with bold, lists or links</td><td>A rich-text editor (not part of Ordin yet)</td></tr>
+<tr><td>Attaching a document</td><td>File upload</td></tr>
+</tbody>
+</table>
+</div>
+
+<DD doStory={Stories.DoTextarea} dont={Stories.DontInputLong}
+  doText="Use a Textarea when people need room to explain."
+  dontText="Don’t squeeze long text into a one-line Input." />
+
+### Label, placeholder and helper text
+
+- Use a **visible label** that names what to write: “Remarks”, “Rejection reason”.
+- Use the placeholder for a **short hint** of what to write: “Explain what needs to change”. It disappears when people type, so don’t put rules there.
+- Use **helper text** for anything people must know before they write, such as who will see it: “Shown on the voucher print.”
+- Mark the field **(optional)** when it isn’t required. Most remarks fields are optional.
+
+### Height
+
+- Set the height (`rows`) to fit the **text you expect**. Short remarks: 3 rows. Longer explanations: 5–6 rows.
+- A field that is too small makes people think only a little text is wanted, and hides what they wrote. Ordin keeps a minimum height of about three lines, so a Textarea never looks like an Input.
+- People can **drag to resize** the field taller. Longer text scrolls inside it.
+
+### Character limit
+
+- Add a limit (`maxLength`) only when there’s a **real reason**, like space on a print or another system’s limit.
+- Show the **counter** (“54/120”) so people can see how much room is left. Mention why in the helper text.
+- People **can type past the limit**. The counter turns red so they can see it and shorten the text themselves. Nothing gets cut off while typing or pasting.
+- When the text is over the limit on submit, show an **error** that says how many characters to remove.
+
+<DD doStory={Stories.DoHelpfulLimit} dont={Stories.DontSilentLimit}
+  doText="Show the counter and explain the limit."
+  dontText="Don’t cut people off with a hidden limit." />
+
+<Canvas of={Stories.OverLimit} sourceState="none" />
+
+### Validation
+
+- Use **error** when the field is required and empty, or the text is over the limit. The form can’t be saved until it’s fixed: “Add a reason for the rejection.”
+- Use **warning** for something people should know but can ignore: “Remarks are visible to the buyer.”
+- Keep the text people wrote when showing an error. Never clear the field.
+
+<Canvas of={Stories.Error} sourceState="none" />
+<Canvas of={Stories.WarningState} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** to show text that can’t be changed any more, like remarks on an approved voucher. It can be focused, read and copied.
+- Use **disabled** only when the field will become available later, and say what unlocks it.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Required / optional mark</span><span><b>3</b> Field</span><span><b>4</b> Text or placeholder</span><span><b>5</b> Helper or message</span><span><b>6</b> Counter (optional)</span>
+</div>
+
+- **Field:** 12px side padding, `--radius-control` corners. Height comes from `rows`.
+- **Helper and counter** share one line under the field: helper on the left, counter on the right.
+
+```js
+import { Textarea } from 'ordin';
+
+const narration = Textarea({
+  label: 'Narration',
+  maxLength: 120,
+  helper: 'Shown on the voucher print.',
+});
+const field = narration.querySelector('textarea');
+field.addEventListener('blur', () => saveDraft({ narration: field.value }));
+form.append(narration);
+```
+
+## API reference
+
+Change a prop to see the field update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Textarea()` returns a wrapper `<div class="o-field">` with the label, a native `<textarea>`, and the helper and counter. Read the text from `el.querySelector('textarea').value`.
+
+## Accessibility
+
+- The label is a real `<label>` tied to the textarea, and helper or error text is linked with `aria-describedby`.
+- The counter uses `aria-live="polite"`, so screen readers hear the count without being interrupted on every key.
+- Errors set `aria-invalid="true"` and show a text message, so they don’t rely on colour alone.
+- **Enter** adds a new line; it never submits the form. **Tab** moves to the next field.
+- Read-only fields stay in the tab order; disabled ones don’t.
+
+## Design tokens
+
+Textarea shares the field tokens with Input.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Field background</td><td>`--field-background-default`, `--field-background-readonly`</td></tr>
+<tr><td>Field border</td><td>`--field-border-default`, `-hover`, `-focus`, `-error`, `-warning`, `-readonly`</td></tr>
+<tr><td>Text / placeholder</td><td>`--field-text-default`, `--field-text-placeholder`</td></tr>
+<tr><td>Helper / counter</td><td>`--field-helper-default`, `--field-helper-error`</td></tr>
+<tr><td>Padding / radius</td><td>`--spacing-12`, `--spacing-8`, `--radius-control`</td></tr>
+<tr><td>Focus ring</td><td>`--focus-default`, `--focus-error`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Input:** for one line of text.
+- **File upload:** to attach a document instead of typing.
