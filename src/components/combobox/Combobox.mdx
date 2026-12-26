@@ -1,0 +1,156 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './combobox.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Combobox
+
+<p className="o-doc-lede">A field people type in to filter a long list, then pick one option. It works like a Select with search built in.</p>
+
+<Canvas of={Stories.Filled} />
+
+## Usage guidelines
+
+### When to use
+
+- When people pick **one option from a long list**, roughly **more than 15**: parties, suppliers, buyers, GL accounts, styles.
+- When people **know what they’re looking for** and can type part of its name faster than they can scroll.
+- When the list **grows over time**, and you may want people to add a new entry without leaving the form.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A short list (up to about 15)</td><td>Select: one click, no typing</td></tr>
+<tr><td>2–3 options</td><td>Radio group</td></tr>
+<tr><td>People can pick more than one</td><td>Checkbox group, or a multi-select list</td></tr>
+<tr><td>Searching to find records on a page, not to fill a field</td><td>Input with a search icon, or Command</td></tr>
+<tr><td>Any text is allowed and the list is only a suggestion</td><td>Input</td></tr>
+</tbody>
+</table>
+</div>
+
+### How it behaves
+
+- The list **opens on focus** and filters as people type. Matching is by **any part of the text** and ignores capital letters: “rahim” finds “Rahim Textiles Ltd.”.
+- **↑ ↓** move through the list, **Enter** picks the highlighted option, **Esc** closes the list and keeps the last value.
+- If people leave the field after typing something that isn’t in the list, it **goes back to the last valid value**. A Combobox only accepts options from the list.
+- When nothing matches, the list says **“No matches for …”** so people know to try another spelling.
+
+<Canvas of={Stories.Filtering} sourceState="none" />
+
+### Label and placeholder
+
+- Use a **visible label** that names the thing: “Party”, “Supplier”, “GL account”.
+- Use the placeholder to say what people can search by: “Search parties…”, “Search by name or code…”.
+
+### Options
+
+- Write options the way people **remember and say them**: the company name, not an internal code. Matching works on the text, so people can only find what they can name.
+- If codes matter, **put the name first** and the code after: “Karim Dyeing Mills — PRT-00232”. People can search by either.
+- Make similar options **distinct**: “Rahim Textiles Ltd. — Dhaka” and “Rahim Textiles Ltd. — Gazipur”.
+- Sort the list in a **logical order**, usually alphabetical, so the list makes sense before people type.
+
+<DD doStory={Stories.DoNames} dont={Stories.DontCodes}
+  doText="Use names people recognise, and add detail to tell similar ones apart."
+  dontText="Don’t list only codes. People can’t search for what they don’t know." />
+
+### Adding a new option
+
+- Add an **“Add new” row** (`addNewLabel`) only when people are allowed to create that record, like a new party.
+- Repeat what they typed in the row: “Add “Rupsha” as a party”, so it’s clear what will be created.
+- After adding, select the new option and confirm with a Toast.
+- If adding needs more details, open a Dialog or Sheet with the name already filled in.
+
+<Canvas of={Stories.NoMatchAddNew} sourceState="none" />
+
+### Validation
+
+- Show an **error** when a required Combobox is empty on submit: “Choose a party”.
+- The message replaces the helper text and clears once an option is picked.
+
+<Canvas of={Stories.Error} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** when the choice can’t change any more, like the party on an approved booking. It can still be focused and copied, but the list doesn’t open.
+- Use **disabled** only when the field will become available later, and say what unlocks it.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Text field</span><span><b>3</b> Chevron button</span><span><b>4</b> Option list</span><span><b>5</b> Selected option (check)</span><span><b>6</b> Add new row (optional)</span><span><b>7</b> Helper or message</span>
+</div>
+
+- **Field:** the same 32px Input field, with a chevron that opens and closes the list.
+- **Option list:** the Ordin Option list, floating under the field. It scrolls when there are many matches.
+
+```js
+import { Combobox } from 'ordin';
+
+const party = Combobox({
+  label: 'Party',
+  options: parties,
+  placeholder: 'Search parties…',
+  addNewLabel: 'Add “{query}” as a party',
+  onChange: (name) => setParty(name),
+  onAddNew: (name) => openNewPartySheet(name),
+});
+form.append(party);
+```
+
+## API reference
+
+Change a prop to see the field update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Combobox()` returns a wrapper `<div class="o-field o-combobox">`. Read the value from `el.querySelector('input').value`, or use `onChange`.
+
+## Accessibility
+
+- The field has `role="combobox"`, `aria-expanded` and `aria-controls`, so screen readers know it opens a list.
+- The highlighted option is announced with `aria-activedescendant` while focus stays in the field, as the ARIA combobox pattern expects.
+- Keyboard: **Tab** to focus (the list opens), type to filter, **↑ ↓** to move, **Enter** to pick, **Esc** to close.
+- The chevron button is skipped by **Tab**, because the keyboard already opens the list.
+- Errors set `aria-invalid="true"` and show a text message.
+
+## Design tokens
+
+Combobox uses the Input field tokens for the field and the Option list tokens for the list.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Field</td><td>`--field-*` (same as Input)</td></tr>
+<tr><td>Chevron</td><td>`--combobox-caret`</td></tr>
+<tr><td>Option list</td><td>`--list-background-default`, `--list-border-default`, `--shadow-md`, `--radius-overlay`</td></tr>
+<tr><td>Option row</td><td>`--list-item-text-default`, `--list-item-background-hover`, `--list-item-icon-selected`</td></tr>
+<tr><td>Add new row</td><td>`--option-list-add-new-text`, `--option-list-add-new-icon`, `--option-list-add-new-background-hover`</td></tr>
+<tr><td>Gap between field and list</td><td>`--spacing-4`</td></tr>
+<tr><td>Disabled</td><td>`--opacity-disabled`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Select:** for short lists.
+- **Option list:** the list inside a Combobox.
+- **Command:** to search and run actions across the app.
+- **Input:** for free text.
