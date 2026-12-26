@@ -1,0 +1,190 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './input.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Input
+
+<p className="o-doc-lede">A single-line text field with a label. People use it to type short, free-form data: a name, an amount, a reference number or a search term.</p>
+
+<Canvas of={Stories.Filled} />
+
+## Usage guidelines
+
+### When to use
+
+- For **short, free-form data** that can’t be picked from a list: names, references, notes of a few words.
+- For **numbers and amounts**, with a prefix or suffix for the currency or unit.
+- For **search**, with a search icon at the start.
+- For data people **know by heart** and can type faster than they can find it in a list, like a phone number.
+
+### When not to use
+
+- **For longer text** that may run over one line: use Textarea.
+- **When the answer is one of a fixed set of options:** use Select or Combobox (many options), Radio (2–5 options), or Checkbox / Switch (yes or no). Free text invites typos and makes data harder to report on.
+- **For dates:** use Date picker.
+- **For quantities people step up and down:** use Number input.
+- **For files:** use File upload.
+
+### Label
+
+- Every field needs a **visible label** above it. It tells people what to type and is what screen readers announce.
+- Keep it **short and in sentence case**: “Payee”, “Buyer reference”. No colon at the end.
+- Name the thing, not the instruction: “Email”, not “Enter your email”.
+- Put the unit in the suffix, not the label: label “Fabric weight”, suffix “GSM”.
+
+<DD doStory={Stories.DoLabel} dont={Stories.DontPlaceholderLabel}
+  doText="Use a visible label, and placeholder only for an example."
+  dontText="Don’t use the placeholder as the label. It disappears as soon as people type." />
+
+### Placeholder
+
+- Placeholder is **optional**. Use it only to show an example of the format: “e.g. PO-2291”.
+- Never put important information in the placeholder. It disappears while typing and has low contrast.
+- Leave it empty if the label is clear enough on its own.
+
+### Helper text
+
+- Use helper text under the field for **rules or formats** people need before they type: “Must match the PO number”, “Shown on the booking PDF”.
+- Keep it to one short sentence.
+- When the field has an error or warning, the message **replaces** the helper text in the same place.
+
+### Required and optional fields
+
+- Mark required fields with **\*** after the label. On long forms, add a line at the top: “Fields marked \* are required.”
+- If almost every field is required, mark the few optional ones with **“(optional)”** instead, and don’t use \* on that form.
+- Use **one style per form**, never both.
+
+<Canvas of={Stories.Required} sourceState="none" />
+<Canvas of={Stories.OptionalField} sourceState="none" />
+
+### Width
+
+- Make the field about as wide as the **value it will hold**. A wide field for a short value looks like it needs more text.
+- In forms, line fields up to the layout grid. Fields in the same row share one height.
+
+<DD doStory={Stories.DoWidth} dont={Stories.DontWidth}
+  doText="Size the field to the expected value."
+  dontText="Don’t stretch a short value across the whole form." />
+
+### Prefix, suffix and icons
+
+- Use a **prefix** for currency (BDT, USD) and a **suffix** for units (GSM, %, kg). People then type just the number.
+- Use a **leading icon** only when it helps people recognise the field fast, mostly search.
+- Don’t use icons as decoration in ordinary form fields.
+
+<Canvas of={Stories.WithSuffix} sourceState="none" />
+<Canvas of={Stories.WithSearchIcon} sourceState="none" />
+
+### Validation
+
+- **Validate when people leave the field** (on blur) or **when they submit**, not on every key press. Don’t show an error before they’ve had a chance to finish.
+- Once a field shows an error, re-check it as they type, and **clear the error** as soon as the value is right.
+- On submit, move focus to the first field with an error.
+- Use **error** when the value is wrong or a required field is empty. The form can’t be saved until it’s fixed.
+- Use **warning** when the value is allowed but unusual: “Higher than usual for this payee”. People can still save.
+
+### Error messages
+
+- Say **what’s wrong and how to fix it**: “Must be less than the PO balance of BDT 3,20,000”.
+- Be specific and calm. Don’t blame the person, and don’t use “Invalid” or “Error” alone.
+- Keep the value they typed, so they can fix it rather than start again.
+
+<DD doStory={Stories.DoHelpfulError} dont={Stories.DontVagueError}
+  doText="Tell people how to fix it."
+  dontText="Don’t just say it’s wrong." />
+
+<Canvas of={Stories.Warning} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** for values people need to see and copy but not change, like a voucher number after posting. Read-only fields can be focused and are read by screen readers.
+- Use **disabled** only when a field doesn’t apply right now and will become available, like a field that unlocks after choosing a type. Disabled fields can’t be focused and are hard to read.
+- When a field is locked for a reason, prefer read only and say why in the helper text.
+
+<DD doStory={Stories.DoReadOnly} dont={Stories.DontDisabled}
+  doText="Use read only for values people need to review."
+  dontText="Don’t disable a value people still need to read." />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Required / optional mark</span><span><b>3</b> Field</span><span><b>4</b> Leading icon or prefix (optional)</span><span><b>5</b> Value or placeholder</span><span><b>6</b> Suffix or status icon (optional)</span><span><b>7</b> Helper or message</span>
+</div>
+
+- **Field:** 32px tall, 12px side padding, `--radius-control` corners.
+- **Label:** 4px above the field. **Helper text:** 4px below it.
+- Long values scroll inside the field; the field never grows.
+
+```js
+import { Input } from 'ordin';
+
+const amount = Input({ label: 'Amount', prefix: 'BDT', required: true, helper: 'Up to the PO balance' });
+const field = amount.querySelector('input');
+field.addEventListener('blur', () => checkAmount(field.value));
+form.append(amount);
+```
+
+## Examples
+
+### States
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Canvas of={Stories.Error} sourceState="none" />
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## API reference
+
+Change a prop to see the field update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Input()` returns a wrapper `<div class="o-field">` with the label, the field and the helper text. Get the native input with `el.querySelector('input')` to read `value` or add events. To change state later, rebuild the field, or toggle the classes `o-field--error` / `o-field--warning` and the helper text.
+
+## Accessibility
+
+- The label is a real `<label>` tied to the input with `for`/`id`, so clicking it focuses the field and screen readers announce it.
+- Helper and error text are linked with `aria-describedby`, so they are read when the field gets focus.
+- Errors set `aria-invalid="true"`. The message is text, not just a red border, so it doesn’t rely on colour alone.
+- The \* mark is hidden from screen readers; the native `required` attribute tells them instead.
+- Read-only fields stay in the tab order; disabled fields don’t.
+- Focus shows a visible ring (`--effect-focus-default`, or `--effect-focus-error` when there is an error).
+- Use the right `type` (`email`, `tel`, `url`) so phones show the right keyboard.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Field background</td><td>`--field-background-default`, `--field-background-readonly`</td></tr>
+<tr><td>Field border</td><td>`--field-border-default`, `-hover`, `-focus`, `-error`, `-warning`, `-readonly`</td></tr>
+<tr><td>Value / placeholder</td><td>`--field-text-default`, `--field-text-placeholder`</td></tr>
+<tr><td>Prefix / suffix</td><td>`--field-text-affix`</td></tr>
+<tr><td>Icon</td><td>`--field-icon-default`</td></tr>
+<tr><td>Label</td><td>`--field-label-default`, `--field-label-optional`</td></tr>
+<tr><td>Helper text</td><td>`--field-helper-default`, `-error`, `-warning`</td></tr>
+<tr><td>Height</td><td>`--size-control-sm` (32px)</td></tr>
+<tr><td>Radius</td><td>`--radius-control`</td></tr>
+<tr><td>Focus ring</td><td>`--effect-focus-default`, `--effect-focus-error`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Textarea:** for text longer than one line.
+- **Number input:** for quantities with step buttons.
+- **Select / Combobox:** to pick from a list.
+- **Date picker:** for dates.
+- **Fieldset:** to group related fields with a heading.

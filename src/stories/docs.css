@@ -17,3 +17,6 @@
 .o-dd .docs-story>div:first-child{padding:24px !important}
 @media (max-width:720px){.o-dd{grid-template-columns:1fr}}
 .o-dd>div>div:first-of-type{margin:12px 0 0 !important}
+.o-dd>div{display:flex;flex-direction:column}
+.o-dd>div>div:first-of-type{flex:1}
+.o-dd>div>div:first-of-type>div:first-child{height:100%}
