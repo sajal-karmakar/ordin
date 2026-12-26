@@ -449,7 +449,8 @@ function Se({ type: e = "success", title: s = "Voucher posted", description: t =
   const i = D({ label: "", variant: "ghost", startIcon: "x" });
   return i.classList.add("o-btn--icon"), i.setAttribute("aria-label", "Close"), i.querySelector("span")?.remove(), i.addEventListener("click", () => a?.()), r.append(i), r;
 }
-function xt({ duration: e = 5e3, ...s } = {}) {
+function xt({ duration: e, ...s } = {}) {
+  e === void 0 && (e = s.type === "error" || s.actionLabel ? 0 : 5e3);
   let t = document.querySelector(".o-toaster");
   t || (t = document.createElement("section"), t.className = "o-toaster", t.setAttribute("aria-label", "Notifications"), document.body.append(t));
   let n;

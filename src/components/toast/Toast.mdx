@@ -79,9 +79,10 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 
 ### Timing
 
-- Toasts close after **5 seconds** by default, and **pause while the pointer is over them**.
+- Plain toasts close after **5 seconds**, and **pause while the pointer is over them**.
+- **Errors** and toasts with an **action** (Undo, Retry) **stay open** until people close them or use the action. Five seconds isn’t enough for everyone, especially keyboard and screen-reader users.
 - **Loading** toasts stay until you close them, then show the result.
-- For an **error with Retry**, or any toast with an action people need, keep it open until they close it: `showToast({ ..., duration: 0 })`. Five seconds isn’t enough for everyone, especially screen-reader users.
+- To change this, pass `duration` in milliseconds (`0` keeps it open).
 - Show **one toast per action**. Several toasts stack in the same corner.
 
 ### Placement
@@ -106,8 +107,8 @@ await post();
 close();
 showToast({ type: 'success', title: 'Voucher posted' });
 
-// An error people need to act on: keep it open
-showToast({ type: 'error', title: 'Could not post the voucher', description: 'Check your connection and try again.', actionLabel: 'Retry', onAction: post, duration: 0 });
+// An error with Retry stays open until people close it or retry
+showToast({ type: 'error', title: 'Could not post the voucher', description: 'Check your connection and try again.', actionLabel: 'Retry', onAction: post });
 ```
 
 ## Examples
@@ -126,13 +127,13 @@ Change a prop to see the toast update. In apps, call `showToast()` instead of bu
 <Canvas of={Stories.Success} sourceState="none" />
 <Controls of={Stories.Success} />
 
-`showToast(options)` takes the props above plus `duration` (ms, default `5000`; `0` keeps it open). It returns a `close()` function. `Toast()` builds a single toast without showing it, for mockups and docs.
+`showToast(options)` takes the props above plus `duration` (ms; default `5000`, or `0` — stays open — for errors and toasts with an action). It returns a `close()` function. `Toast()` builds a single toast without showing it, for mockups and docs.
 
 ## Accessibility
 
 - Toasts appear in a region labelled “Notifications”.
 - **Error** toasts use `role="alert"` and are announced straight away. Others use `role="status"` and are announced politely.
-- Keyboard users can reach the action and close buttons with **Tab**. For toasts with an action they need, use `duration: 0` so it doesn’t vanish first.
+- Keyboard users can reach the action and close buttons with **Tab**. Toasts with an action stay open, so they don’t vanish first.
 - The type is shown by the icon and the words, not only colour.
 
 ## Design tokens

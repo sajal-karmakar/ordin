@@ -29,9 +29,11 @@ export function Toast({ type = 'success', title = 'Voucher posted', description 
 
 /**
  * showToast(options): shows a toast in the bottom-right corner. It closes by itself after `duration` ms
- * (loading toasts stay until closed), pauses while the pointer is over it, and returns a close function.
+ * (default 5000; errors, toasts with an action, and loading toasts stay until closed), pauses while the pointer is over it, and returns a close function.
  */
-export function showToast({ duration = 5000, ...options } = {}) {
+export function showToast({ duration, ...options } = {}) {
+  // Toasts people need to act on (errors, or any with an action) stay until closed; others close after 5 s.
+  if (duration === undefined) duration = options.type === 'error' || options.actionLabel ? 0 : 5000;
   let region = document.querySelector('.o-toaster');
   if (!region) {
     region = document.createElement('section');
