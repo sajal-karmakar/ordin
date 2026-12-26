@@ -1,0 +1,129 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './chart.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Chart
+
+<p className="o-doc-lede">Bar, line, area and donut charts for dashboards and reports. Amounts show in taka with Bangladeshi grouping, and colours follow light and dark mode.</p>
+
+<Canvas of={Stories.BarGrouped} />
+
+## Usage guidelines
+
+### When to use
+
+- On **dashboards and reports**, to show a pattern faster than a table can: trends, comparisons, shares.
+- When people care about the **shape** of the numbers (going up, which is biggest) more than exact values.
+
+### When not to use
+
+- When people need **exact values** or to look up one record: use a Table.
+- For **one number**: use a Stat card.
+- For **two or three values**: just write them.
+
+### Choosing a chart
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>To show</th><th>Use</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Amounts compared across categories or months</td><td>Bar (simple)</td><td>Income by month</td></tr>
+<tr><td>Two or three series side by side</td><td>Bar (grouped)</td><td>Income and expense by month</td></tr>
+<tr><td>Parts that add up to a total, per month</td><td>Bar (stacked)</td><td>Cost by type each month</td></tr>
+<tr><td>A trend over time</td><td>Line</td><td>Income and expense over the year</td></tr>
+<tr><td>A total over time, filled</td><td>Area (simple or stacked)</td><td>Income over the year</td></tr>
+<tr><td>Shares of one total, at one moment</td><td>Donut</td><td>Cost by type this month</td></tr>
+</tbody>
+</table>
+</div>
+
+<Canvas of={Stories.Line} sourceState="none" />
+<Canvas of={Stories.BarStacked} sourceState="none" />
+<Canvas of={Stories.DonutRight} sourceState="none" />
+
+### Colour
+
+- Series use **chart/1 to chart/5**, in order. They change for dark mode, so never pick colours by hand.
+- Use **at most 5 series** (or donut slices). Group the rest as “Other”.
+- Use the same colour for the same thing across a dashboard: if Income is chart/1 in one chart, keep it chart/1 everywhere.
+- Don’t use colour alone to say good or bad; say it in the title or a Stat badge.
+
+### Labels and values
+
+- Give every chart a **title** that says what it shows: “Income and expense, 2026”.
+- Show a **legend** when there is more than one series.
+- Axes use the **short form** (৳ 88L, ৳ 1.2Cr); tooltips show the full amount (৳ 88,00,000).
+- Start bar charts at **zero**, so bar lengths are honest.
+- Keep the time axis in order, left to right, oldest first.
+
+### Tooltips
+
+- Hovering shows a tooltip with all series for that month. Don’t hide information that only appears in the tooltip; the important point should be visible in the chart or title.
+
+<Canvas of={Stories.Parts} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Title</span><span><b>2</b> Legend</span><span><b>3</b> Y axis (short amounts)</span><span><b>4</b> Grid lines</span><span><b>5</b> Bars / line / area</span><span><b>6</b> X axis</span><span><b>7</b> Tooltip</span>
+</div>
+
+```js
+import { BarChart, DonutChart } from 'ordin';
+
+card.append(BarChart({
+  type: 'grouped',
+  title: 'Income and expense',
+  labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  series: [{ name: 'Income', values: [...] }, { name: 'Expense', values: [...] }],
+}));
+card.append(DonutChart({ title: 'Cost by type', data: [{ name: 'Fabric', value: 4200000 }, ...] }));
+```
+
+## API reference
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Function</th><th>Options</th></tr></thead>
+<tbody>
+<tr><td>`BarChart()`</td><td>`type` (simple / grouped / stacked), `labels`, `series: [{ name, values }]`, `title`, `height`, `format`, `axisFormat`</td></tr>
+<tr><td>`LineChart()`</td><td>`labels`, `series`, `title`, `height`, `format`, `axisFormat`</td></tr>
+<tr><td>`AreaChart()`</td><td>`type` (simple / stacked), and the same as Line</td></tr>
+<tr><td>`DonutChart()`</td><td>`data: [{ name, value }]`, `title`, `legend` (right / bottom), `format`</td></tr>
+<tr><td>`formatBDT(n)`, `shortBDT(n)`</td><td>Full and short taka formats, for your own labels</td></tr>
+<tr><td>`Legend()`, `LegendItem()`, `ChartTooltip()`</td><td>The parts on their own, for mockups</td></tr>
+</tbody>
+</table>
+</div>
+
+Pass your own `format` / `axisFormat` for values that aren’t taka, like kg or percentages.
+
+## Accessibility
+
+- Each chart is an image with a label that names the series and the range: “Income and expense: Income, Expense by Jul to Dec”.
+- Each chart also has a **hidden data table** with every value, so screen-reader users get the numbers, not just the picture.
+- The tooltip appears on hover only; the data table covers keyboard and screen-reader users.
+- Series differ by position and legend, not by colour alone.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Series colours</td><td>`--chart-1` to `--chart-5`</td></tr>
+<tr><td>Axes / grid</td><td>`--chart-axis-label`, `--chart-axis-line`, `--chart-grid`</td></tr>
+<tr><td>Legend</td><td>`--chart-legend-text`</td></tr>
+<tr><td>Tooltip</td><td>`--chart-tooltip-background`, `--chart-tooltip-border`, `--chart-tooltip-title`, `--chart-tooltip-name`, `--chart-tooltip-value`</td></tr>
+<tr><td>Donut</td><td>`--chart-donut-center-value`, `--chart-donut-center-label`, `--chart-donut-gap`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Card:** charts usually sit in a card on a dashboard.
+- **Table:** for exact values.
+- **Number input:** uses the same taka formatting.

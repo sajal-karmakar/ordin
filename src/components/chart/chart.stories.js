@@ -1,6 +1,6 @@
 import { BarChart, LineChart, AreaChart, DonutChart, Legend, ChartTooltip } from './chart.js';
 export default {
-  title: 'Components/Data/Chart',
+  title: 'Components/Data/Chart', tags: ['!autodocs'],
   parameters: { controls: { disable: true }, docs: { description: { component: 'Bar for comparing amounts, Line for trends, Area for totals over time, Donut for parts of a whole (5 slices or fewer). Colours come from chart/1–5, which change for dark mode. Each chart has a hidden data table so screen readers get the numbers. Values show as ৳ with Bangladeshi grouping.' } } },
 };
 export const BarSimple = { name: 'Bar / Simple', render: () => BarChart({ title: 'Income by month' }) };
