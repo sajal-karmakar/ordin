@@ -17,7 +17,20 @@ const form = () => {
 export default {
   title: 'Components/Dialog',
   render: ({ withForm, ...args }) => Dialog({ ...args, body: withForm ? form() : '' }),
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'] } },
+  tags: ['!autodocs'],
+  argTypes: {
+    size: { description: 'Width: sm 400px, md 560px, lg 800px, xl 1120px.', control: 'inline-radio', options: ['sm', 'md', 'lg', 'xl'], table: { defaultValue: { summary: "'md'" } } },
+    label: { description: 'Small text above the title, like a step.', table: { defaultValue: { summary: "''" } } },
+    title: { description: 'What the dialog is for. Reuse the label of the button that opened it.', table: { defaultValue: { summary: "'Dialog title'" } } },
+    description: { description: 'One line under the title with context.', table: { defaultValue: { summary: "''" } } },
+    withForm: { description: 'Docs only: show a sample form as the body. In code, pass `body` (a DOM node or HTML).', table: { type: { summary: 'boolean' } } },
+    primaryLabel: { description: 'The main button, on the right.', table: { defaultValue: { summary: "'Save'" } } },
+    cancelLabel: { description: 'The outline button that closes the dialog. Empty hides it.', table: { defaultValue: { summary: "'Cancel'" } } },
+    tertiaryLabel: { description: 'Optional ghost button on the left, like Back.', table: { defaultValue: { summary: "''" } } },
+    destructive: { description: 'Makes the primary button red, for deleting.', table: { defaultValue: { summary: 'false' } } },
+    footer: { description: 'Show the button row.', table: { defaultValue: { summary: 'true' } } },
+    closable: { description: 'Show the × button in the header.', table: { defaultValue: { summary: 'true' } } },
+  },
   args: { size: 'md', label: '', title: 'New payment voucher', description: 'The voucher is saved as a draft until you submit it.', withForm: true,
     primaryLabel: 'Save draft', cancelLabel: 'Cancel', tertiaryLabel: '', destructive: false, footer: true, closable: true },
   parameters: { docs: { description: { component: 'A window over the page for one focused task, like a short form or a confirmation. It uses the browser\'s own <dialog>: focus moves inside, Esc closes it, and the page behind is locked. Use Sheet for longer forms.' } } },
@@ -43,3 +56,10 @@ export const Try = {
     return row;
   },
 };
+
+/* ---------- Docs-page examples (hidden from the sidebar) ---------- */
+const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
+export const DoTitle = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Approve PV-0142?', description: 'BDT 4,50,000 will be sent to Sheikh Brothers Ltd for payment.', primaryLabel: 'Approve', cancelLabel: 'Cancel' }) };
+export const DontTitle = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Are you sure?', description: 'Do you want to continue?', primaryLabel: 'OK', cancelLabel: 'Cancel' }) };
+export const DoSmallForm = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Rename voucher', body: (() => { const i = Input({ label: 'Voucher name', value: 'October fabric payment' }); i.style.width = '100%'; return i; })(), primaryLabel: 'Rename' }) };
+export const Destructive = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Delete JV-0142?', description: 'This removes the voucher and its 3 lines. You can’t undo this.', primaryLabel: 'Delete voucher', destructive: true }) };

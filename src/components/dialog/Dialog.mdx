@@ -1,0 +1,169 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './dialog.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Dialog
+
+<p className="o-doc-lede">A window over the page for one short, focused task, like a small form or a confirmation. The page behind is locked until people finish or cancel.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- For a **short task** that belongs to the current page: rename a voucher, add a payee, change a status.
+- To **confirm a decision** with consequences: approve, submit, discard changes.
+- When people should **finish or cancel** before going back to the page.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A long form, or people need to look at the page while filling it</td><td>Sheet (side panel), or a full page</td></tr>
+<tr><td>Confirming a delete or another action that can’t be undone</td><td>Alert dialog</td></tr>
+<tr><td>A quick result, like “Saved”</td><td>Toast</td></tr>
+<tr><td>A message about the page that doesn’t need a decision</td><td>Alert</td></tr>
+<tr><td>A few actions on an item</td><td>Menu</td></tr>
+<tr><td>Viewing images full size</td><td>Lightbox</td></tr>
+</tbody>
+</table>
+</div>
+
+### Keep it focused
+
+- **One task per dialog.** If the task has many steps or sections, use a Sheet or a page.
+- **Never open a dialog from a dialog.** If a task inside a dialog needs its own confirmation, the task belongs on a page or Sheet.
+- Open a dialog **only when people ask for it**, by clicking a button or link. Don’t open one on page load.
+
+### Title and description
+
+- The title says **what the dialog does**, as a short verb phrase: “New payment voucher”, “Approve PV-0142?”.
+- When a button opened it, **reuse the button’s words**. The “Rename” button opens “Rename voucher”.
+- Use the description for the **one fact** people need to decide: the amount, the payee, what will happen.
+- For confirmations, ask a specific question. Never “Are you sure?”.
+
+<DD doStory={Stories.DoTitle} dont={Stories.DontTitle}
+  doText="Name the action and the record."
+  dontText="Don’t ask “Are you sure?” with an “OK” button." />
+
+### Buttons
+
+- The **primary** button sits on the right and says exactly what will happen: “Approve”, “Save draft”, “Delete voucher”. Never “OK” or “Yes”.
+- **Cancel** sits to its left. It closes the dialog without changing anything.
+- An optional **tertiary** button (ghost) sits on the far left, for things like “Back” in a two-step dialog.
+- Use **destructive** for the primary button only when it deletes or can’t be undone. For those, prefer Alert dialog.
+
+<Canvas of={Stories.Destructive} sourceState="none" />
+
+### Size
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Size</th><th>Width</th><th>Use for</th></tr></thead>
+<tbody>
+<tr><td>sm</td><td>400px</td><td>Confirmations and one or two fields</td></tr>
+<tr><td>md</td><td>560px</td><td>Short forms (the default)</td></tr>
+<tr><td>lg</td><td>800px</td><td>Forms in two columns, or a small table</td></tr>
+<tr><td>xl</td><td>1120px</td><td>Wide content, like a preview. Consider a page first.</td></tr>
+</tbody>
+</table>
+</div>
+
+- On small screens the dialog shrinks to fit, with 16px around it.
+- If the content is taller than the screen, the **body scrolls**; the header and buttons stay in place. If it needs a lot of scrolling, use a Sheet or a page.
+
+<Canvas of={Stories.DoSmallForm} sourceState="none" />
+
+### Forms in a dialog
+
+- Keep forms **short**: up to about five fields.
+- Stretch fields to the full width of the dialog.
+- If saving fails or a field is wrong, **keep the dialog open** and show the error next to the field, so nothing typed is lost.
+
+### Closing
+
+- People can close with **Cancel**, the **× button**, or **Esc**.
+- If people have typed something, ask before throwing it away: “Discard changes?”.
+- After closing, focus goes back to the button that opened the dialog.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Scrim</span><span><b>2</b> Header: label, title, description</span><span><b>3</b> Close (×)</span><span><b>4</b> Body</span><span><b>5</b> Footer: tertiary, cancel, primary</span>
+</div>
+
+```js
+import { openDialog, Input, showToast } from 'ordin';
+
+openDialog({
+  title: 'Rename voucher',
+  size: 'sm',
+  body: Input({ label: 'Voucher name', value: voucher.name }),
+  primaryLabel: 'Rename',
+  onPrimary: () => { renameVoucher(); showToast({ type: 'success', title: 'Voucher renamed' }); },
+});
+```
+
+## Examples
+
+### Try it
+
+<Canvas of={Stories.Try} sourceState="none" />
+
+### Small confirmation
+
+<Canvas of={Stories.Small} sourceState="none" />
+
+### With a step label
+
+<Canvas of={Stories.WithLabel} sourceState="none" />
+
+## API reference
+
+Change a prop to see the dialog update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`openDialog(options)` opens a modal dialog and returns a `close()` function. It takes the props above plus `body`, `onPrimary` and `onClose`. `Dialog()` draws one in place, for mockups and docs.
+
+## Accessibility
+
+- Built on the browser’s own `<dialog>` with `showModal()`, so it is a real modal: focus moves inside, the page behind can’t be reached with Tab or a screen reader, and **Esc** closes it.
+- The dialog is labelled by its title (`aria-labelledby`) and described by its description (`aria-describedby`).
+- When it closes, focus returns to the button that opened it.
+- The × button is labelled “Close”.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Panel</td><td>`--dialog-background`, `--dialog-border`, `--shadow-lg`, `--radius-overlay`</td></tr>
+<tr><td>Scrim</td><td>`--dialog-scrim`</td></tr>
+<tr><td>Text</td><td>`--dialog-label`, `--dialog-title`, `--dialog-description`</td></tr>
+<tr><td>Footer</td><td>`--dialog-footer-background`, `--dialog-footer-border`</td></tr>
+<tr><td>Size</td><td>`--dialog-width`, `--dialog-body-max-height`</td></tr>
+<tr><td>Spacing</td><td>`--spacing-24`, `--spacing-16`, `--spacing-8`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Alert dialog:** to confirm a delete or another action that can’t be undone.
+- **Sheet:** a side panel for longer forms.
+- **Lightbox:** to view images full size.
