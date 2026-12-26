@@ -1,7 +1,13 @@
 import { Stepper } from './stepper.js';
 export default {
-  title: 'Components/Navigation/Stepper', render: (args) => Stepper(args), argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
-  args: { orientation: 'horizontal' },
+  title: 'Components/Navigation/Stepper', render: (args) => Stepper(args),
+  tags: ['!autodocs'],
+  argTypes: {
+    steps: { description: 'The steps: { label, helper, state }. state: complete | current | upcoming | error.', control: 'object' },
+    orientation: { description: 'Steps in a row, or stacked.', control: 'inline-radio', options: ['horizontal', 'vertical'], table: { defaultValue: { summary: "'horizontal'" } } },
+    label: { description: 'Name of the steps for screen readers.', table: { defaultValue: { summary: "'Approval progress'" } } },
+  },
+  args: { orientation: 'horizontal', label: 'Approval progress' },
   parameters: { docs: { description: { component: 'Shows where a record is in a fixed set of steps, like its approvals. Use Timeline for the history of what happened.' } } },
 };
 export const Horizontal = {};

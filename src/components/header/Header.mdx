@@ -1,0 +1,95 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './header.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Header
+
+<p className="o-doc-lede">The bar across the top of every screen, next to the Sidebar. It holds the global search, notifications and the signed-in person.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- Once, at the **top of every page** of the app, as part of the app shell with the Sidebar.
+
+### What goes in it
+
+- **Search** in the middle: finds records across the app. **Ctrl K** (⌘ K on Mac) jumps to it from anywhere.
+- **Notifications** (bell) on the right, with the unread count. It opens the Notification panel.
+- **The signed-in person** on the far right: initials, name and role. It opens a menu with Profile, Settings and Sign out.
+
+### What doesn’t go in it
+
+- **Page actions** like “New voucher”: they belong in the Page header.
+- **Module navigation**: that’s the Sidebar.
+- Too many icons. Keep the header calm; every screen shows it.
+
+### Search
+
+- Say what people can find in the placeholder: “Search vouchers, ledgers, parties…”.
+- Show results grouped by type, with the most likely match first (use Command).
+
+### Notifications
+
+- Show the **unread count**, up to 99 (then “99+”). Hide the badge when there are none.
+- Only count things people need to act on or know about.
+
+<Canvas of={Stories.NoNotifications} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Search with Ctrl K hint</span><span><b>2</b> Notifications (bell + count)</span><span><b>3</b> User: avatar, name, role, chevron</span>
+</div>
+
+```js
+import { Header } from 'ordin';
+
+shell.prepend(Header({
+  placeholder: 'Search vouchers, ledgers, parties…',
+  notifications: unread,
+  name: user.name,
+  role: user.role,
+}));
+```
+
+## API reference
+
+Change a prop to see the header update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Header()` returns a `<header>`. Wire the search field, the bell and the user button to your app: for example open Command on search, the Notification panel on the bell, and a Menu on the user button.
+
+## Accessibility
+
+- It is a `<header>` landmark.
+- The search field has a label (“Search”), and **Ctrl K / ⌘ K** focuses it.
+- The bell is labelled with the count: “Notifications, 12 unread”. The visible badge is hidden from screen readers so the number isn’t read twice.
+- The user button announces that it opens a menu (`aria-haspopup="menu"`).
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Bar</td><td>`--header-background`, `--header-border`</td></tr>
+<tr><td>Search</td><td>`--header-search-background`, `--header-search-border-default`, `-hover`, `--header-search-icon`, `--header-search-placeholder`</td></tr>
+<tr><td>Notification badge</td><td>`--header-notification-badge-background`, `--header-notification-badge-text`</td></tr>
+<tr><td>User</td><td>`--header-user-name`, `--header-user-role`, `--header-user-icon`, `--header-user-background-hover`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Sidebar:** the navigation next to the header.
+- **Command:** opens from search.
+- **Notification panel:** opens from the bell.
+- **Menu:** for the user’s options.

@@ -1,0 +1,120 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './stepper.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Stepper
+
+<p className="o-doc-lede">Shows where a record is in a fixed set of steps, like a booking going through three approvals. Each step shows whether it is done, current, waiting, or rejected.</p>
+
+<Canvas of={Stories.Horizontal} />
+
+## Usage guidelines
+
+### When to use
+
+- To show **approval progress** on a record: Merchandising → Accounts → Management.
+- For a **process with fixed steps** in a set order, like a multi-step form or an import.
+- When people need to know **who has it now** and **what is left**.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Sections people can visit in any order</td><td>Tabs</td></tr>
+<tr><td>A list of past events, with dates</td><td>Timeline</td></tr>
+<tr><td>How much of a task is done, as a percentage</td><td>Progress bar</td></tr>
+<tr><td>Where a page sits in the app</td><td>Breadcrumb</td></tr>
+</tbody>
+</table>
+</div>
+
+### Step states
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>State</th><th>Shows</th><th>Use it for</th></tr></thead>
+<tbody>
+<tr><td>Complete</td><td>A tick</td><td>Steps that are done: “Approved by Rahim · 12 Jul”</td></tr>
+<tr><td>Current</td><td>A filled circle</td><td>The step it’s waiting on now: “Waiting for Karim”</td></tr>
+<tr><td>Upcoming</td><td>The step number</td><td>Steps not started yet</td></tr>
+<tr><td>Error</td><td>A red ×</td><td>A step that rejected or failed: “Rejected by Karim · quantity mismatch”</td></tr>
+</tbody>
+</table>
+</div>
+
+- Only **one step is current** at a time.
+- When a step has an **error**, say why in its helper text, and show what to do next on the page.
+
+<Canvas of={Stories.Rejected} sourceState="none" />
+
+### Labels and helper text
+
+- **Label:** the step’s name, short: “Approval 2 · Accounts”.
+- **Helper:** who and when, or what’s happening: “Approved by Rahim · 12 Jul”, “Waiting for Karim”.
+- Keep labels the same on every record of the same type.
+
+### Orientation
+
+- **Horizontal** (default) for 3–5 steps across the top of a record.
+- **Vertical** for narrow spaces like a Sheet, or when helper text is long.
+
+<Canvas of={Stories.Vertical} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Step circle</span><span><b>2</b> Connector line</span><span><b>3</b> Label</span><span><b>4</b> Helper</span>
+</div>
+
+```js
+import { Stepper } from 'ordin';
+
+page.append(Stepper({
+  label: 'Approval progress',
+  steps: [
+    { label: 'Approval 1 · Merchandising', helper: 'Approved by Rahim · 12 Jul', state: 'complete' },
+    { label: 'Approval 2 · Accounts', helper: 'Waiting for Karim', state: 'current' },
+    { label: 'Approval 3 · Management', helper: 'Not started', state: 'upcoming' },
+  ],
+}));
+```
+
+## API reference
+
+Change a prop to see the stepper update.
+
+<Canvas of={Stories.Horizontal} sourceState="none" />
+<Controls of={Stories.Horizontal} />
+
+`Stepper()` returns an ordered list. It shows progress; it doesn’t move between steps by itself.
+
+## Accessibility
+
+- The steps are an ordered list (`<ol>`) with a label, so screen readers say how many steps there are.
+- The current step has `aria-current="step"`.
+- Each step’s state is also read out in words (“Done”, “Current step”, “Not started”, “Rejected”), so it doesn’t rely on the icon or colour.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Complete / current circle</td><td>`--background-brand-default`, `--text-brand-on-brand`, `--border-brand-default`</td></tr>
+<tr><td>Upcoming circle</td><td>`--background-layer-surface`, `--border-base-strong`, `--text-base-muted`</td></tr>
+<tr><td>Error circle</td><td>`--background-status-error`, `--text-status-on-error`, `--text-status-error`</td></tr>
+<tr><td>Connector line</td><td>`--border-base-default`, `--border-brand-default`</td></tr>
+<tr><td>Label / helper</td><td>`--text-base-primary`, `--text-base-muted`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Timeline:** for a history of events.
+- **Progress bar:** for percentage done.
+- **Tabs:** for sections in any order.

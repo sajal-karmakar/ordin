@@ -1,0 +1,98 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './pagination.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Pagination
+
+<p className="o-doc-lede">Sits under a table and splits a long list into pages. It shows which rows are on screen, lets people change how many rows they see, and moves between pages.</p>
+
+<Canvas of={Stories.WithTable} />
+
+## Usage guidelines
+
+### When to use
+
+- Under a **Table** with more rows than fit comfortably: vouchers, bookings, parties.
+- When people need to know **how many** records there are and **where they are** in the list.
+
+### When not to use
+
+- **Short lists** (under about 20 rows): show them all.
+- **Feeds** people scroll through casually, like an activity log: load more as they scroll, or show “Show more”.
+- Don’t use pagination to hide records people need to compare at once. Add filters instead.
+
+### What it shows
+
+- **Range:** “11–20 of 42 bookings”, using the right noun for the records.
+- **Rows per page:** 10, 20 or 50. Start at a size that fits the screen without scrolling too much.
+- **Page:** “Page 2 of 5”, with **Previous** and **Next** buttons. Previous is off on the first page, and Next on the last.
+
+### Behaviour
+
+- Changing **rows per page** goes back to **page 1**, so people don’t land on an empty page.
+- After a page change, keep the table’s **sort and filters**.
+- When filters change, go back to page 1 and update the total.
+- Keep the scroll position at the top of the table when the page changes, so people start reading from the first row.
+
+### Placement
+
+- Put pagination **directly under the table**, full width, so it’s clearly about that table.
+- Use one pagination per table.
+
+<Canvas of={Stories.First} sourceState="none" />
+<Canvas of={Stories.Last} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Range</span><span><b>2</b> Rows per page</span><span><b>3</b> Page of pages</span><span><b>4</b> Previous / Next</span>
+</div>
+
+```js
+import { Pagination, Table } from 'ordin';
+
+const pager = Pagination({
+  total: vouchers.length,
+  perPage: 10,
+  noun: 'vouchers',
+  onChange: ({ page, perPage }) => showRows(vouchers.slice((page - 1) * perPage, page * perPage)),
+});
+tableWrap.append(pager);
+```
+
+## API reference
+
+Change a prop to see the pagination update.
+
+<Canvas of={Stories.Middle} sourceState="none" />
+<Controls of={Stories.Middle} />
+
+`Pagination()` returns a `<nav>`. It doesn’t load rows itself: load or slice them in `onChange`.
+
+## Accessibility
+
+- It is a `<nav>` landmark labelled “Pagination”.
+- The range text uses `aria-live="polite"`, so screen readers hear “21–30 of 42 bookings” after a page change.
+- Previous and Next are labelled “Previous page” and “Next page”. When one turns off at the first or last page, focus moves to the other button, so keyboard users never lose their place.
+- “Rows per page” is a native Select with a label.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Bar</td><td>`--background-layer-surface`, `--border-base-default`, `--radius-card`</td></tr>
+<tr><td>Text</td><td>`--text-base-primary` (range), `--text-base-muted` (labels)</td></tr>
+<tr><td>Buttons and select</td><td>Button (outline) and Select tokens</td></tr>
+<tr><td>Spacing</td><td>`--spacing-8`, `--spacing-16`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Table:** the list that pagination splits into pages.
+- **Select:** the “Rows per page” menu.

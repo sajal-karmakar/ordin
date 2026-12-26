@@ -4,7 +4,16 @@ import { Table } from '../table/table.js';
 export default {
   title: 'Components/Navigation/Pagination',
   render: (args) => Pagination(args),
-  args: { total: 42, page: 2, perPage: 10, noun: 'bookings' },
+  tags: ['!autodocs'],
+  argTypes: {
+    total: { description: 'Total number of rows across all pages.', table: { defaultValue: { summary: '42' } } },
+    page: { description: 'The page shown, starting at 1.', table: { defaultValue: { summary: '1' } } },
+    perPage: { description: 'Rows on each page.', table: { defaultValue: { summary: '10' } } },
+    perPageOptions: { description: 'Choices in the “Rows per page” menu.', control: 'object', table: { defaultValue: { summary: '[10, 20, 50]' } } },
+    noun: { description: 'What the rows are, for the range text: “11–20 of 42 bookings”.', table: { defaultValue: { summary: "'bookings'" } } },
+    onChange: { description: 'Called with { page, perPage } when either changes. Load the rows here.', control: false },
+  },
+  args: { total: 42, page: 2, perPage: 10, noun: 'bookings', perPageOptions: [10, 20, 50] },
   parameters: { docs: { description: { component: 'Sits under a Table. Shows which rows are on screen, lets people change rows per page, and moves between pages. Previous is turned off on the first page and Next on the last.' } } },
 };
 
