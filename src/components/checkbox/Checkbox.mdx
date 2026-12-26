@@ -1,0 +1,159 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './checkbox.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Checkbox
+
+<p className="o-doc-lede">A box people tick to turn one option on, or to pick any number of options from a list, including none or all.</p>
+
+<Canvas of={Stories.WithDescription} />
+
+## Usage guidelines
+
+### When to use
+
+- To pick **any number of options** from a list: departments to notify, booking types to include.
+- For a **single yes / no choice** inside a form that is saved later: “Include VAT”, “Email the PDF to the buyer”.
+- To **agree or confirm** before submitting: “I confirm the amounts are correct”.
+- To **select rows** in a Table, with a “select all” box in the header.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Only one option can be picked</td><td>Radio group (or Select for longer lists)</td></tr>
+<tr><td>The change takes effect immediately, with no Save</td><td>Switch</td></tr>
+<tr><td>Picking many from a long list (more than about 10)</td><td>A list with search, so people don’t scroll a wall of boxes</td></tr>
+<tr><td>Running an action</td><td>Button</td></tr>
+</tbody>
+</table>
+</div>
+
+<DD doStory={Stories.DoSwitchInstant} dont={Stories.DontCheckboxInstant}
+  doText="Use a Switch for settings that apply straight away."
+  dontText="Don’t use a checkbox when nothing needs to be saved." />
+
+### Groups
+
+- Put related checkboxes in a **Fieldset** with a short title, so people (and screen readers) know what the list is about: “Notify me when”.
+- Add a description if it helps, like “Pick any.” or “Pick at least one.”
+- **Stack checkboxes vertically**. A vertical list is faster to scan. Use a row only for two or three very short labels.
+- Put options in a logical order: most common first, or alphabetical.
+- Keep 12px between checkboxes in a list.
+
+<Canvas of={Stories.Group} sourceState="none" />
+
+<DD doStory={Stories.DoVertical} dont={Stories.DontHorizontalLong}
+  doText="Stack options so each one is easy to find."
+  dontText="Don’t put long labels in a row. People lose which box belongs to which label." />
+
+### Default state
+
+- Leave checkboxes **unchecked by default**.
+- Pre-check one only when it’s what almost everyone wants and it’s safe, like “Email me a copy”.
+- **Never pre-check** agreement, consent, or anything that costs money or shares data.
+
+### Labels
+
+- Write labels as **short, positive statements** of what happens when the box is ticked: “Include VAT”, not “Don’t exclude VAT”.
+- Keep them short, ideally a few words. Put extra detail in the **description** under the label.
+- Use sentence case and no full stop.
+- Long labels **wrap** under the first line and stay top-aligned with the box. Never cut them with “…”.
+- The label is part of the click area, so people can click the text, not just the box.
+
+<DD doStory={Stories.DoPositive} dont={Stories.DontNegative}
+  doText="Say what ticking the box will do."
+  dontText="Don’t use negative or double-negative labels." />
+
+### Select all (indeterminate)
+
+- Use a parent checkbox to select or clear a whole group, like the header box in a Table.
+- Ticking the parent ticks all children. Clearing it clears all.
+- When only **some** children are ticked, the parent shows a **dash** (indeterminate). The dash is a display state; clicking it ticks all.
+
+<Canvas of={Stories.SelectAll} sourceState="none" />
+
+### Validation
+
+- Show an **error** when a required box isn’t ticked on submit, such as a confirmation. Put a message under it that says what’s needed: “Confirm the amounts to submit the voucher.”
+- For a group, put the message under the group, not under each box: “Pick at least one department.”
+
+<Canvas of={Stories.Error} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** to show a choice that was made and can’t change, like options on an approved booking. It can still be focused and read, but can’t be ticked or cleared.
+- Use **disabled** only when the option will become available later, and say what unlocks it.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Box</span><span><b>2</b> Check or dash</span><span><b>3</b> Label</span><span><b>4</b> Description (optional)</span><span><b>5</b> Group title (Fieldset)</span>
+</div>
+
+- **Box:** `--size-selection`, `--radius-checkbox` corners, 8px from the label.
+- The whole label area is clickable, not only the box.
+
+```js
+import { Checkbox } from 'ordin';
+
+const vat = Checkbox({ label: 'Include VAT', description: 'Adds 15% VAT to the total amount.' });
+vat.querySelector('input').addEventListener('change', (e) => setVat(e.target.checked));
+form.append(vat);
+```
+
+## API reference
+
+Change a prop to see the checkbox update.
+
+<Canvas of={Stories.Unchecked} sourceState="none" />
+<Controls of={Stories.Unchecked} />
+
+`Checkbox()` returns a `<label class="o-check">` with a native `<input type="checkbox">` inside. Read `el.querySelector('input').checked` and listen for `change`. Set `input.indeterminate = true` for the partly-checked state.
+
+## Accessibility
+
+- Uses a native checkbox: **Tab** to focus, **Space** to tick or clear.
+- The label wraps the input, so screen readers announce the label and clicking it toggles the box.
+- Indeterminate uses the native `indeterminate` property, announced as “mixed” or “partly checked”.
+- Read only sets `aria-readonly="true"` and stays in the tab order.
+- Errors set `aria-invalid="true"`. Add a text message too, so the error doesn’t rely on colour.
+- A checkbox with no visible label (like in a Table row) gets an `aria-label`. Give it a specific one, like “Select voucher JV-0142”.
+- Group checkboxes in a Fieldset so the group title is read with each option.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Box background</td><td>`--selection-background-default`, `-checked`, `-checked-hover`, `-error`, `-readonly`</td></tr>
+<tr><td>Box border</td><td>`--selection-border-default`, `-hover`, `-checked`, `-focus`, `-error`, `-readonly`</td></tr>
+<tr><td>Check / dash</td><td>`--selection-icon-checked`, `--selection-icon-readonly`</td></tr>
+<tr><td>Label / description</td><td>`--selection-label-default`, `--selection-description-default`</td></tr>
+<tr><td>Size / radius</td><td>`--size-selection`, `--radius-checkbox`</td></tr>
+<tr><td>Focus ring</td><td>`--effect-focus-default`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Radio group:** to pick only one.
+- **Switch:** for settings that apply straight away.
+- **Fieldset:** to group checkboxes with a title.
+- **Table:** row selection with select all.
