@@ -46,3 +46,4 @@
 @media (prefers-reduced-motion: reduce) { .o-sidebar { transition: none; } }
 .o-sidebar__logo .o-sidebar__name { color: inherit; font-weight: inherit; }
 .o-sidebar__logo .o-sidebar__name > span { color: var(--text-base-muted); font-weight: var(--font-weight-regular); }
+.o-sidebar__logo .o-sidebar__mark { color: var(--text-brand-on-brand); font-weight: var(--font-weight-semibold); }
