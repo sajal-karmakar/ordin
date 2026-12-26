@@ -2,7 +2,7 @@ import { Combobox } from './combobox.js';
 import { showToast } from '../toast/toast.js';
 const pad = (el) => { const w = document.createElement('div'); w.style.paddingBottom = '200px'; w.append(el); return w; };
 export default {
-  title: 'Components/Combobox', render: (args) => pad(Combobox(args)),
+  title: 'Components/Inputs/Combobox', render: (args) => pad(Combobox(args)),
   tags: ['!autodocs'],
   argTypes: {
     label: { description: 'Text above the field. Always required.', table: { defaultValue: { summary: "'Party'" } } },
@@ -30,7 +30,7 @@ export const ReadOnly = { name: 'Read only', args: { state: 'readonly', value: '
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const typed = (el, text) => { setTimeout(() => { const i = el.querySelector('input'); i.value = text; i.dispatchEvent(new Event('input')); }, 50); return el; };
 const parties = ['Rahim Textiles Ltd. — Dhaka', 'Rahim Textiles Ltd. — Gazipur', 'Karim Dyeing Mills', 'Sonali Accessories', 'Meghna Packaging', 'Padma Trims', 'Jamuna Labels'];
-export const NoMatchAddNew = { ...docOnly, name: 'No match, add new', render: () => pad(typed(Combobox({ label: 'Party', options: parties, placeholder: 'Search parties…', addNewLabel: 'Add “{query}” as a party' }), 'Rupsha')) };
-export const Filtering = { ...docOnly, name: 'Filtering', render: () => pad(typed(Combobox({ label: 'Party', options: parties, placeholder: 'Search parties…' }), 'rahim')) };
-export const DoNames = { ...docOnly, render: () => pad(typed(Combobox({ label: 'Party', options: parties, placeholder: 'Search parties…' }), 'rah')) };
-export const DontCodes = { ...docOnly, render: () => pad(typed(Combobox({ label: 'Party', options: ['PRT-00231', 'PRT-00232', 'PRT-00417', 'PRT-00508', 'PRT-00611'], placeholder: 'Search…' }), 'PRT')) };
+export const NoMatchAddNew = { ...docOnly, tags: ['!dev'], name: 'No match, add new', render: () => pad(typed(Combobox({ label: 'Party', options: parties, placeholder: 'Search parties…', addNewLabel: 'Add “{query}” as a party' }), 'Rupsha')) };
+export const Filtering = { ...docOnly, tags: ['!dev'], name: 'Filtering', render: () => pad(typed(Combobox({ label: 'Party', options: parties, placeholder: 'Search parties…' }), 'rahim')) };
+export const DoNames = { ...docOnly, tags: ['!dev'], render: () => pad(typed(Combobox({ label: 'Party', options: parties, placeholder: 'Search parties…' }), 'rah')) };
+export const DontCodes = { ...docOnly, tags: ['!dev'], render: () => pad(typed(Combobox({ label: 'Party', options: ['PRT-00231', 'PRT-00232', 'PRT-00417', 'PRT-00508', 'PRT-00611'], placeholder: 'Search…' }), 'PRT')) };

@@ -1,6 +1,6 @@
 import { Stepper } from './stepper.js';
 export default {
-  title: 'Components/Stepper', render: (args) => Stepper(args), argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
+  title: 'Components/Navigation/Stepper', render: (args) => Stepper(args), argTypes: { orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] } },
   args: { orientation: 'horizontal' },
   parameters: { docs: { description: { component: 'Shows where a record is in a fixed set of steps, like its approvals. Use Timeline for the history of what happened.' } } },
 };

@@ -1,6 +1,6 @@
 import { EmptyState } from './empty-state.js';
 export default {
-  title: 'Components/Empty state', render: (args) => EmptyState(args),
+  title: 'Components/Content/Empty state', render: (args) => EmptyState(args),
   argTypes: { type: { control: 'inline-radio', options: ['no-data', 'no-results', 'error'] }, size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   args: { type: 'no-data', size: 'md', title: 'No vouchers yet', description: 'Vouchers you create will appear here.', actionLabel: 'New voucher', actionIcon: 'plus', linkLabel: '' },
   parameters: { docs: { description: { component: 'Shown when a list or table has nothing in it. Say what is missing and give the next step.' } } },

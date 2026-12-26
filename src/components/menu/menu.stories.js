@@ -2,7 +2,7 @@ import { Menu, attachMenu } from './menu.js';
 import { Button } from '../button/button.js';
 import { showToast } from '../toast/toast.js';
 export default {
-  title: 'Components/Menu', render: () => Menu(),
+  title: 'Components/Pickers/Menu', render: () => Menu(),
   parameters: { controls: { disable: true }, docs: { description: { component: 'A list of actions that opens from a button, like "More actions". Arrow keys move, Enter picks, Esc closes. Put destructive actions last, after a divider.' } } },
 };
 export const Default = {};

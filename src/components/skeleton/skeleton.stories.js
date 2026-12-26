@@ -1,6 +1,6 @@
 import { Skeleton } from './skeleton.js';
 export default {
-  title: 'Components/Skeleton', render: (args) => Skeleton(args), argTypes: { shape: { control: 'inline-radio', options: ['line', 'title', 'circle', 'block'] } },
+  title: 'Components/Feedback/Skeleton', render: (args) => Skeleton(args), argTypes: { shape: { control: 'inline-radio', options: ['line', 'title', 'circle', 'block'] } },
   args: { shape: 'line', width: '240px' }, parameters: { docs: { description: { component: 'A grey placeholder shaped like the content that is loading. Use it when you know the layout; use Spinner when you don\'t.' } } },
 };
 export const Line = {};

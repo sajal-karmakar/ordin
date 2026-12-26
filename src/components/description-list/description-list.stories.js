@@ -1,6 +1,6 @@
 import { DescriptionList } from './description-list.js';
 export default {
-  title: 'Components/Description list', render: (args) => DescriptionList(args),
+  title: 'Components/Content/Description list', render: (args) => DescriptionList(args),
   argTypes: { columns: { control: 'inline-radio', options: [1, 2, 3, 4] }, orientation: { control: 'inline-radio', options: ['horizontal', 'vertical'] }, size: { control: 'inline-radio', options: ['md', 'sm'] } },
   args: { columns: 1, orientation: 'horizontal', size: 'md' },
   parameters: { docs: { description: { component: 'Shows a record\'s details as label and value pairs, for preview pages and side panels. Amounts use tabular digits.' } } },

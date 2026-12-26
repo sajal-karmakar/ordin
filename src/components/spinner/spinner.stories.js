@@ -1,6 +1,6 @@
 import { Spinner } from './spinner.js';
 export default {
-  title: 'Components/Spinner', render: (args) => Spinner(args),
+  title: 'Components/Feedback/Spinner', render: (args) => Spinner(args),
   argTypes: { size: { control: 'inline-radio', options: ['xs', 'sm', 'md', 'lg'] }, tone: { control: 'inline-radio', options: ['brand', 'neutral', 'on-color'] } },
   args: { size: 'md', tone: 'brand', label: 'Loading' }, parameters: { docs: { description: { component: 'Shows that something is loading, for a short wait. For long tasks with known progress, use Progress bar.' } } },
 };

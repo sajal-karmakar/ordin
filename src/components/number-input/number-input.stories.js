@@ -1,7 +1,7 @@
 import { NumberInput } from './number-input.js';
 import { Input } from '../input/input.js';
 export default {
-  title: 'Components/Number input', render: (args) => NumberInput(args),
+  title: 'Components/Inputs/Number input', render: (args) => NumberInput(args),
   tags: ['!autodocs'],
   argTypes: {
     label: { description: 'Text above the field. Always required.', table: { defaultValue: { summary: "'Amount'" } } },
@@ -29,11 +29,11 @@ export const ReadOnly = { name: 'Read only', args: { value: '320000', state: 're
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const col = (...kids) => { const c = document.createElement('div'); c.style.cssText = 'display:grid;gap:16px;width:100%;max-width:320px'; c.append(...kids); return c; };
-export const WithRange = { ...docOnly, name: 'With range', render: () => col(NumberInput({ label: 'Discount', currencies: [], suffix: '%', decimals: 0, value: '5', min: 0, max: 20, helper: 'Between 0 and 20%.' })) };
-export const Warning = { ...docOnly, render: () => col(NumberInput({ label: 'Amount', currencies: [], prefix: 'BDT', value: '120000', state: 'warning', helper: 'Higher than usual for this payee.' })) };
-export const DoGrouped = { ...docOnly, render: () => col(NumberInput({ label: 'Amount', currencies: [], prefix: 'BDT', value: '450000' })) };
-export const DontUngrouped = { ...docOnly, render: () => col(Input({ label: 'Amount', prefix: 'BDT', value: '450000', placeholder: '' })) };
-export const DoUnitInSuffix = { ...docOnly, render: () => col(NumberInput({ label: 'Fabric weight', currencies: [], suffix: 'GSM', decimals: 0, value: '180' })) };
-export const DontUnitInLabel = { ...docOnly, render: () => col(NumberInput({ label: 'Fabric weight (in GSM)', currencies: [], decimals: 0, value: '180' })) };
-export const DoTextForIds = { ...docOnly, render: () => col(Input({ label: 'Phone', type: 'tel', value: '01711 234567', placeholder: '' })) };
-export const DontNumberForIds = { ...docOnly, render: () => col(NumberInput({ label: 'Phone', currencies: [], decimals: 0, value: '01711234567' })) };
+export const WithRange = { ...docOnly, tags: ['!dev'], name: 'With range', render: () => col(NumberInput({ label: 'Discount', currencies: [], suffix: '%', decimals: 0, value: '5', min: 0, max: 20, helper: 'Between 0 and 20%.' })) };
+export const Warning = { ...docOnly, tags: ['!dev'], render: () => col(NumberInput({ label: 'Amount', currencies: [], prefix: 'BDT', value: '120000', state: 'warning', helper: 'Higher than usual for this payee.' })) };
+export const DoGrouped = { ...docOnly, tags: ['!dev'], render: () => col(NumberInput({ label: 'Amount', currencies: [], prefix: 'BDT', value: '450000' })) };
+export const DontUngrouped = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Amount', prefix: 'BDT', value: '450000', placeholder: '' })) };
+export const DoUnitInSuffix = { ...docOnly, tags: ['!dev'], render: () => col(NumberInput({ label: 'Fabric weight', currencies: [], suffix: 'GSM', decimals: 0, value: '180' })) };
+export const DontUnitInLabel = { ...docOnly, tags: ['!dev'], render: () => col(NumberInput({ label: 'Fabric weight (in GSM)', currencies: [], decimals: 0, value: '180' })) };
+export const DoTextForIds = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Phone', type: 'tel', value: '01711 234567', placeholder: '' })) };
+export const DontNumberForIds = { ...docOnly, tags: ['!dev'], render: () => col(NumberInput({ label: 'Phone', currencies: [], decimals: 0, value: '01711234567' })) };

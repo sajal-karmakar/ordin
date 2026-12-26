@@ -15,7 +15,7 @@ const form = () => {
 };
 
 export default {
-  title: 'Components/Dialog',
+  title: 'Components/Surfaces/Dialog',
   render: ({ withForm, ...args }) => Dialog({ ...args, body: withForm ? form() : '' }),
   tags: ['!autodocs'],
   argTypes: {
@@ -59,7 +59,7 @@ export const Try = {
 
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
-export const DoTitle = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Approve PV-0142?', description: 'BDT 4,50,000 will be sent to Sheikh Brothers Ltd for payment.', primaryLabel: 'Approve', cancelLabel: 'Cancel' }) };
-export const DontTitle = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Are you sure?', description: 'Do you want to continue?', primaryLabel: 'OK', cancelLabel: 'Cancel' }) };
-export const DoSmallForm = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Rename voucher', body: (() => { const i = Input({ label: 'Voucher name', value: 'October fabric payment' }); i.style.width = '100%'; return i; })(), primaryLabel: 'Rename' }) };
-export const Destructive = { ...docOnly, render: () => Dialog({ size: 'sm', title: 'Delete JV-0142?', description: 'This removes the voucher and its 3 lines. You can’t undo this.', primaryLabel: 'Delete voucher', destructive: true }) };
+export const DoTitle = { ...docOnly, tags: ['!dev'], render: () => Dialog({ size: 'sm', title: 'Approve PV-0142?', description: 'BDT 4,50,000 will be sent to Sheikh Brothers Ltd for payment.', primaryLabel: 'Approve', cancelLabel: 'Cancel' }) };
+export const DontTitle = { ...docOnly, tags: ['!dev'], render: () => Dialog({ size: 'sm', title: 'Are you sure?', description: 'Do you want to continue?', primaryLabel: 'OK', cancelLabel: 'Cancel' }) };
+export const DoSmallForm = { ...docOnly, tags: ['!dev'], render: () => Dialog({ size: 'sm', title: 'Rename voucher', body: (() => { const i = Input({ label: 'Voucher name', value: 'October fabric payment' }); i.style.width = '100%'; return i; })(), primaryLabel: 'Rename' }) };
+export const Destructive = { ...docOnly, tags: ['!dev'], render: () => Dialog({ size: 'sm', title: 'Delete JV-0142?', description: 'This removes the voucher and its 3 lines. You can’t undo this.', primaryLabel: 'Delete voucher', destructive: true }) };

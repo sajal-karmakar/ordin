@@ -2,7 +2,7 @@ import { AlertDialog, openAlertDialog } from './alert-dialog.js';
 import { Button } from '../button/button.js';
 import { showToast } from '../toast/toast.js';
 export default {
-  title: 'Components/Alert dialog', render: (args) => AlertDialog(args), argTypes: { tone: { control: 'inline-radio', options: ['destructive', 'warning', 'info'] } },
+  title: 'Components/Surfaces/Alert dialog', render: (args) => AlertDialog(args), argTypes: { tone: { control: 'inline-radio', options: ['destructive', 'warning', 'info'] } },
   args: { tone: 'destructive', title: 'Delete JV-0142?', description: 'This removes the voucher and its 3 lines. You can\'t undo this.', actionLabel: 'Delete', cancelLabel: 'Cancel' },
   parameters: { docs: { description: { component: 'Asks people to confirm an action that is hard to undo. It has no close button, so people must choose. Focus starts on Cancel, so pressing Enter never deletes by accident.' } } },
 };

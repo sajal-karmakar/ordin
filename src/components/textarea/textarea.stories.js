@@ -1,7 +1,7 @@
 import { Textarea } from './textarea.js';
 import { Input } from '../input/input.js';
 export default {
-  title: 'Components/Textarea', render: (args) => Textarea(args),
+  title: 'Components/Inputs/Textarea', render: (args) => Textarea(args),
   tags: ['!autodocs'],
   argTypes: {
     label: { description: 'Text above the field. Always required.', table: { defaultValue: { summary: "'Remarks'" } } },
@@ -25,9 +25,9 @@ export const Disabled = { args: { state: 'disabled' } };
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const col = (el, w = 420) => { const c = document.createElement('div'); c.style.cssText = `width:100%;max-width:${w}px`; c.append(el); return c; };
-export const OverLimit = { ...docOnly, name: 'Over the limit', render: () => col(Textarea({ label: 'Narration', optional: false, maxLength: 60, state: 'error', helper: 'Keep it to 60 characters. Remove 2.', value: 'Payment to Sheikh Brothers for October fabric delivery, lot 4.' })) };
-export const WarningState = { ...docOnly, name: 'Warning', render: () => col(Textarea({ label: 'Remarks', optional: true, state: 'warning', helper: 'Remarks are visible to the buyer.', value: 'Shade is slightly off from the lab dip.' })) };
-export const DoTextarea = { ...docOnly, render: () => col(Textarea({ label: 'Rejection reason', optional: false, rows: 3, placeholder: 'Explain what needs to change' })) };
-export const DontInputLong = { ...docOnly, render: () => col(Input({ label: 'Rejection reason', placeholder: 'Explain what needs to change', value: 'The amount does not match the PO and the bank details are missing for this' })) };
-export const DoHelpfulLimit = { ...docOnly, render: () => col(Textarea({ label: 'Narration', optional: false, maxLength: 120, helper: 'Shown on the voucher print.', value: 'Payment to Sheikh Brothers.', placeholder: '' })) };
-export const DontSilentLimit = { ...docOnly, render: () => { const t = Textarea({ label: 'Narration', optional: false, value: 'Payment to Sheikh Brothers.' }); t.querySelector('textarea').maxLength = 120; return col(t); } };
+export const OverLimit = { ...docOnly, tags: ['!dev'], name: 'Over the limit', render: () => col(Textarea({ label: 'Narration', optional: false, maxLength: 60, state: 'error', helper: 'Keep it to 60 characters. Remove 2.', value: 'Payment to Sheikh Brothers for October fabric delivery, lot 4.' })) };
+export const WarningState = { ...docOnly, tags: ['!dev'], name: 'Warning', render: () => col(Textarea({ label: 'Remarks', optional: true, state: 'warning', helper: 'Remarks are visible to the buyer.', value: 'Shade is slightly off from the lab dip.' })) };
+export const DoTextarea = { ...docOnly, tags: ['!dev'], render: () => col(Textarea({ label: 'Rejection reason', optional: false, rows: 3, placeholder: 'Explain what needs to change' })) };
+export const DontInputLong = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Rejection reason', placeholder: 'Explain what needs to change', value: 'The amount does not match the PO and the bank details are missing for this' })) };
+export const DoHelpfulLimit = { ...docOnly, tags: ['!dev'], render: () => col(Textarea({ label: 'Narration', optional: false, maxLength: 120, helper: 'Shown on the voucher print.', value: 'Payment to Sheikh Brothers.', placeholder: '' })) };
+export const DontSilentLimit = { ...docOnly, tags: ['!dev'], render: () => { const t = Textarea({ label: 'Narration', optional: false, value: 'Payment to Sheikh Brothers.' }); t.querySelector('textarea').maxLength = 120; return col(t); } };

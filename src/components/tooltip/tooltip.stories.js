@@ -1,7 +1,7 @@
 import { Tooltip, addTooltip } from './tooltip.js';
 import { Button } from '../button/button.js';
 export default {
-  title: 'Components/Tooltip', render: (args) => { const w = document.createElement('div'); w.style.padding = '24px'; w.append(Tooltip(args)); return w; },
+  title: 'Components/Surfaces/Tooltip', render: (args) => { const w = document.createElement('div'); w.style.padding = '24px'; w.append(Tooltip(args)); return w; },
   argTypes: { side: { control: 'inline-radio', options: ['top', 'bottom', 'left', 'right'] } },
   args: { text: 'Edit voucher', shortcut: '', side: 'top' },
   parameters: { docs: { description: { component: 'A short label that appears on hover or keyboard focus. Use it to name icon buttons. Esc hides it. Never put anything people must click inside a tooltip.' } } },

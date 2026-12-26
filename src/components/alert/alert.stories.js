@@ -1,7 +1,7 @@
 import { Alert } from './alert.js';
 
 export default {
-  title: 'Components/Alert',
+  title: 'Components/Feedback/Alert',
   render: (args) => Alert(args),
   tags: ['!autodocs'],
   argTypes: {
@@ -37,9 +37,9 @@ export const AllTones = {
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const stack = (...kids) => { const w = document.createElement('div'); w.style.cssText = 'display:grid;gap:12px;width:100%'; w.append(...kids); return w; };
-export const DoSpecific = { ...docOnly, render: () => Alert({ tone: 'error', title: 'Could not post the voucher', description: 'The amount exceeds the PO balance (BDT 3,20,000). Lower the amount or raise a new PO.', closable: false }) };
-export const DontVague = { ...docOnly, render: () => Alert({ tone: 'error', title: 'An error occurred', description: 'Please try again.', closable: false }) };
-export const DoOne = { ...docOnly, render: () => Alert({ tone: 'warning', title: '3 vouchers need your attention', description: 'Two are waiting for approval and one has a missing bank detail.', actionLabel: 'Review', closable: false }) };
-export const DontStacked = { ...docOnly, render: () => stack(Alert({ tone: 'warning', title: 'PV-0142 is waiting for approval', description: '', closable: false }), Alert({ tone: 'warning', title: 'PV-0143 is waiting for approval', description: '', closable: false }), Alert({ tone: 'error', title: 'PV-0144 has no bank detail', description: '', closable: false })) };
-export const DoRightTone = { ...docOnly, render: () => Alert({ tone: 'info', title: 'Exchange rates update at 10 AM', description: 'Vouchers in USD use the rate at the time of posting.', closable: false }) };
-export const DontWrongTone = { ...docOnly, render: () => Alert({ tone: 'error', title: 'Exchange rates update at 10 AM', description: 'Vouchers in USD use the rate at the time of posting.', closable: false }) };
+export const DoSpecific = { ...docOnly, tags: ['!dev'], render: () => Alert({ tone: 'error', title: 'Could not post the voucher', description: 'The amount exceeds the PO balance (BDT 3,20,000). Lower the amount or raise a new PO.', closable: false }) };
+export const DontVague = { ...docOnly, tags: ['!dev'], render: () => Alert({ tone: 'error', title: 'An error occurred', description: 'Please try again.', closable: false }) };
+export const DoOne = { ...docOnly, tags: ['!dev'], render: () => Alert({ tone: 'warning', title: '3 vouchers need your attention', description: 'Two are waiting for approval and one has a missing bank detail.', actionLabel: 'Review', closable: false }) };
+export const DontStacked = { ...docOnly, tags: ['!dev'], render: () => stack(Alert({ tone: 'warning', title: 'PV-0142 is waiting for approval', description: '', closable: false }), Alert({ tone: 'warning', title: 'PV-0143 is waiting for approval', description: '', closable: false }), Alert({ tone: 'error', title: 'PV-0144 has no bank detail', description: '', closable: false })) };
+export const DoRightTone = { ...docOnly, tags: ['!dev'], render: () => Alert({ tone: 'info', title: 'Exchange rates update at 10 AM', description: 'Vouchers in USD use the rate at the time of posting.', closable: false }) };
+export const DontWrongTone = { ...docOnly, tags: ['!dev'], render: () => Alert({ tone: 'error', title: 'Exchange rates update at 10 AM', description: 'Vouchers in USD use the rate at the time of posting.', closable: false }) };

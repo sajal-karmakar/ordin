@@ -40,7 +40,7 @@ export default {
     layout: 'padded',
     controls: { expanded: true },
     backgrounds: { disable: true },
-    options: { storySort: { order: ['Introduction', 'Get started', 'Foundations', ['Colours', 'Typography', 'Spacing & radius'], 'Components', 'Templates'] } },
+    options: { storySort: { order: ['Introduction', 'Get started', 'Foundations', ['Colours', 'Typography', 'Spacing & radius'], 'Components', ['Inputs', ['Button', 'Checkbox', 'Checkbox group', 'Combobox', 'Fieldset', 'Input', 'Number input', 'Radio group', 'Switch', 'Textarea'], 'Pickers', ['File upload', 'Menu', 'Option list', 'Select'], 'Date & time', ['Date picker'], 'Navigation', ['Breadcrumb', 'Header', 'Pagination', 'Sidebar', 'Stepper', 'Tabs'], 'Content', ['Avatar', 'Badge', 'Card', 'Description list', 'Empty state', 'Image thumbnail', 'Kbd', 'Timeline'], 'Data', ['Chart', 'Table'], 'Surfaces', ['Alert dialog', 'Command', 'Dialog', 'Lightbox', 'Notification panel', 'Sheet', 'Tooltip'], 'Feedback', ['Alert', 'Progress bar', 'Skeleton', 'Spinner', 'Toast'], 'Layout', ['Page header'], 'Utilities', ['Scroll area']], 'Templates'] } },
   },
   tags: ['autodocs'],
 };

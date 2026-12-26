@@ -2,7 +2,7 @@ import { RadioGroup } from './radio.js';
 import { Select } from '../select/select.js';
 import { Checkbox } from '../checkbox/checkbox.js';
 export default {
-  title: 'Components/Radio group', render: (args) => RadioGroup(args),
+  title: 'Components/Inputs/Radio group', render: (args) => RadioGroup(args),
   tags: ['!autodocs'],
   argTypes: {
     label: { description: 'Group title, shown as the legend.', table: { defaultValue: { summary: "'Payment method'" } } },
@@ -26,10 +26,10 @@ export const Disabled = { args: { state: 'disabled' } };
 
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
-export const DoRadio = { ...docOnly, render: () => RadioGroup({ label: 'Delivery', options: ['Air', 'Sea', 'Road'], value: 'Sea' }) };
-export const DontSelectShort = { ...docOnly, render: () => Select({ label: 'Delivery', options: ['Air', 'Sea', 'Road'], value: 'Sea' }) };
-export const DoCheckboxYesNo = { ...docOnly, render: () => Checkbox({ label: 'Include VAT' }) };
-export const DontRadioYesNo = { ...docOnly, render: () => RadioGroup({ label: 'VAT', options: ['Include VAT', 'Don’t include VAT'], value: 'Don’t include VAT', orientation: 'horizontal' }) };
-export const DoVerticalLong = { ...docOnly, render: () => RadioGroup({ label: 'Shipment term', options: ['FOB — buyer pays freight', 'CIF — we pay freight and insurance', 'EXW — buyer collects from factory'], value: 'FOB — buyer pays freight' }) };
-export const DontHorizontalLong = { ...docOnly, render: () => RadioGroup({ label: 'Shipment term', orientation: 'horizontal', options: ['FOB — buyer pays freight', 'CIF — we pay freight and insurance', 'EXW — buyer collects from factory'], value: 'FOB — buyer pays freight' }) };
-export const NoDefault = { ...docOnly, name: 'No default', render: () => RadioGroup({ label: 'Reason for rejection', required: true, value: '', options: ['Wrong amount', 'Missing documents', 'Duplicate voucher', 'Other'] }) };
+export const DoRadio = { ...docOnly, tags: ['!dev'], render: () => RadioGroup({ label: 'Delivery', options: ['Air', 'Sea', 'Road'], value: 'Sea' }) };
+export const DontSelectShort = { ...docOnly, tags: ['!dev'], render: () => Select({ label: 'Delivery', options: ['Air', 'Sea', 'Road'], value: 'Sea' }) };
+export const DoCheckboxYesNo = { ...docOnly, tags: ['!dev'], render: () => Checkbox({ label: 'Include VAT' }) };
+export const DontRadioYesNo = { ...docOnly, tags: ['!dev'], render: () => RadioGroup({ label: 'VAT', options: ['Include VAT', 'Don’t include VAT'], value: 'Don’t include VAT', orientation: 'horizontal' }) };
+export const DoVerticalLong = { ...docOnly, tags: ['!dev'], render: () => RadioGroup({ label: 'Shipment term', options: ['FOB — buyer pays freight', 'CIF — we pay freight and insurance', 'EXW — buyer collects from factory'], value: 'FOB — buyer pays freight' }) };
+export const DontHorizontalLong = { ...docOnly, tags: ['!dev'], render: () => RadioGroup({ label: 'Shipment term', orientation: 'horizontal', options: ['FOB — buyer pays freight', 'CIF — we pay freight and insurance', 'EXW — buyer collects from factory'], value: 'FOB — buyer pays freight' }) };
+export const NoDefault = { ...docOnly, tags: ['!dev'], name: 'No default', render: () => RadioGroup({ label: 'Reason for rejection', required: true, value: '', options: ['Wrong amount', 'Missing documents', 'Duplicate voucher', 'Other'] }) };

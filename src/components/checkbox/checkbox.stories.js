@@ -2,7 +2,7 @@ import { Switch } from '../switch/switch.js';
 import { Checkbox, CheckboxGroup } from './checkbox.js';
 
 export default {
-  title: 'Components/Checkbox',
+  title: 'Components/Inputs/Checkbox',
   render: (args) => Checkbox(args),
   tags: ['!autodocs'],
   argTypes: {
@@ -26,10 +26,10 @@ export const Disabled = { args: { state: 'disabled' } };
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const stack = (dir, ...kids) => { const c = document.createElement('div'); c.style.cssText = `display:flex;flex-direction:${dir};gap:${dir === 'row' ? 24 : 12}px;flex-wrap:wrap`; c.append(...kids); return c; };
-export const Group = { ...docOnly, name: 'Group', render: () => CheckboxGroup({ label: 'Notify me when', options: ['A voucher is submitted', 'A voucher is approved', 'A payment fails'], value: ['A voucher is submitted', 'A voucher is approved'], helper: 'Pick any.' }) };
-export const GroupError = { ...docOnly, name: 'Group error', render: () => CheckboxGroup({ label: 'Departments', options: ['Accounts & Finance', 'Merchandising', 'Store'], state: 'error', required: true, helper: 'Pick at least one department.' }) };
-export const SingleError = { ...docOnly, name: 'Single error', render: () => CheckboxGroup({ label: 'Confirmation', options: ['I confirm the amounts are correct'], state: 'error', required: true, helper: 'Confirm the amounts to submit the voucher.' }) };
-export const SelectAll = { ...docOnly, name: 'Select all', render: () => {
+export const Group = { ...docOnly, tags: ['!dev'], name: 'Group', render: () => CheckboxGroup({ label: 'Notify me when', options: ['A voucher is submitted', 'A voucher is approved', 'A payment fails'], value: ['A voucher is submitted', 'A voucher is approved'], helper: 'Pick any.' }) };
+export const GroupError = { ...docOnly, tags: ['!dev'], name: 'Group error', render: () => CheckboxGroup({ label: 'Departments', options: ['Accounts & Finance', 'Merchandising', 'Store'], state: 'error', required: true, helper: 'Pick at least one department.' }) };
+export const SingleError = { ...docOnly, tags: ['!dev'], name: 'Single error', render: () => CheckboxGroup({ label: 'Confirmation', options: ['I confirm the amounts are correct'], state: 'error', required: true, helper: 'Confirm the amounts to submit the voucher.' }) };
+export const SelectAll = { ...docOnly, tags: ['!dev'], name: 'Select all', render: () => {
   const all = Checkbox({ label: 'All departments', checked: 'indeterminate' });
   const kids = ['Accounts & Finance', 'Merchandising', 'Store'].map((l, i) => Checkbox({ label: l, checked: i < 2 }));
   const inner = stack('column', ...kids); inner.style.paddingLeft = '28px';
@@ -38,9 +38,9 @@ export const SelectAll = { ...docOnly, name: 'Select all', render: () => {
   kids.forEach((k) => k.querySelector('input').addEventListener('change', sync));
   return stack('column', all, inner);
 } };
-export const DoVertical = { ...docOnly, render: () => CheckboxGroup({ label: 'Booking types', options: ['Fabric', 'Trims', 'Packaging'], value: [] }) };
-export const DontHorizontalLong = { ...docOnly, render: () => CheckboxGroup({ label: 'Booking types', orientation: 'horizontal', options: ['Fabric booking', 'Trims and accessories booking', 'Packaging booking'], value: [] }) };
-export const DoPositive = { ...docOnly, render: () => Checkbox({ label: 'Email the PDF to the buyer' }) };
-export const DontNegative = { ...docOnly, render: () => Checkbox({ label: 'Don’t skip emailing the PDF' }) };
-export const DoSwitchInstant = { ...docOnly, render: () => Switch({ label: 'Dark mode', checked: true }) };
-export const DontCheckboxInstant = { ...docOnly, render: () => Checkbox({ label: 'Dark mode', checked: true }) };
+export const DoVertical = { ...docOnly, tags: ['!dev'], render: () => CheckboxGroup({ label: 'Booking types', options: ['Fabric', 'Trims', 'Packaging'], value: [] }) };
+export const DontHorizontalLong = { ...docOnly, tags: ['!dev'], render: () => CheckboxGroup({ label: 'Booking types', orientation: 'horizontal', options: ['Fabric booking', 'Trims and accessories booking', 'Packaging booking'], value: [] }) };
+export const DoPositive = { ...docOnly, tags: ['!dev'], render: () => Checkbox({ label: 'Email the PDF to the buyer' }) };
+export const DontNegative = { ...docOnly, tags: ['!dev'], render: () => Checkbox({ label: 'Don’t skip emailing the PDF' }) };
+export const DoSwitchInstant = { ...docOnly, tags: ['!dev'], render: () => Switch({ label: 'Dark mode', checked: true }) };
+export const DontCheckboxInstant = { ...docOnly, tags: ['!dev'], render: () => Checkbox({ label: 'Dark mode', checked: true }) };

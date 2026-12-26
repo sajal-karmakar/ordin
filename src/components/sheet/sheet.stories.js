@@ -16,7 +16,7 @@ const form = () => {
 };
 
 export default {
-  title: 'Components/Sheet',
+  title: 'Components/Surfaces/Sheet',
   render: ({ withForm, ...args }) => Sheet({ ...args, body: withForm ? form() : '' }),
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   args: { size: 'sm', title: 'New fabric booking', description: 'Fill in the booking details.', withForm: true, primaryLabel: 'Save', cancelLabel: 'Cancel', tertiaryLabel: '', footer: true, closable: true },

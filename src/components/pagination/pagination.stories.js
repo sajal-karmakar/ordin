@@ -2,7 +2,7 @@ import { Pagination } from './pagination.js';
 import { Table } from '../table/table.js';
 
 export default {
-  title: 'Components/Pagination',
+  title: 'Components/Navigation/Pagination',
   render: (args) => Pagination(args),
   args: { total: 42, page: 2, perPage: 10, noun: 'bookings' },
   parameters: { docs: { description: { component: 'Sits under a Table. Shows which rows are on screen, lets people change rows per page, and moves between pages. Previous is turned off on the first page and Next on the last.' } } },

@@ -1,7 +1,7 @@
 import { CheckboxGroup } from './checkbox.js';
 
 export default {
-  title: 'Components/Checkbox group',
+  title: 'Components/Inputs/Checkbox group',
   render: (args) => CheckboxGroup(args),
   argTypes: {
     label: { description: 'Group title, shown as the legend.' },

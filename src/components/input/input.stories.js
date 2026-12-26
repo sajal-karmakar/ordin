@@ -1,7 +1,7 @@
 import { Input } from './input.js';
 
 export default {
-  title: 'Components/Input',
+  title: 'Components/Inputs/Input',
   render: (args) => Input(args),
   tags: ['!autodocs'],
   argTypes: {
@@ -33,13 +33,13 @@ export const Disabled = { args: { state: 'disabled', value: 'Locked after approv
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const col = (...kids) => { const c = document.createElement('div'); c.style.cssText = 'display:grid;gap:16px;width:100%;max-width:360px'; c.append(...kids); return c; };
-export const WithSuffix = { ...docOnly, name: 'With suffix', render: () => col(Input({ label: 'Fabric weight', value: '180', suffix: 'GSM', placeholder: '' }), Input({ label: 'Discount', value: '5', suffix: '%', placeholder: '' })) };
-export const OptionalField = { ...docOnly, name: 'Optional field', render: () => col(Input({ label: 'Buyer reference', optional: true, placeholder: 'e.g. PO-2291', helper: 'Shown on the booking PDF.' })) };
-export const DoLabel = { ...docOnly, render: () => col(Input({ label: 'Payee', placeholder: 'e.g. Rahim Textiles Ltd.' })) };
-export const DontPlaceholderLabel = { ...docOnly, render: () => { const f = Input({ label: '', placeholder: 'Payee' }); f.querySelector('label').remove(); return col(f); } };
-export const DoHelpfulError = { ...docOnly, render: () => col(Input({ label: 'Amount', prefix: 'BDT', value: '4,50,000.00', state: 'error', helper: 'Must be less than the PO balance of BDT 3,20,000' })) };
-export const DontVagueError = { ...docOnly, render: () => col(Input({ label: 'Amount', prefix: 'BDT', value: '4,50,000.00', state: 'error', helper: 'Invalid input' })) };
-export const DoWidth = { ...docOnly, render: () => { const c = col(Input({ label: 'Postcode', value: '1205', placeholder: '' })); c.firstChild.style.maxWidth = '140px'; return c; } };
-export const DontWidth = { ...docOnly, render: () => { const c = col(Input({ label: 'Postcode', value: '1205', placeholder: '' })); c.style.maxWidth = 'none'; return c; } };
-export const DoReadOnly = { ...docOnly, render: () => col(Input({ label: 'Voucher no.', value: 'JV-2026-0142', state: 'readonly', placeholder: '' })) };
-export const DontDisabled = { ...docOnly, render: () => col(Input({ label: 'Voucher no.', value: 'JV-2026-0142', state: 'disabled', placeholder: '' })) };
+export const WithSuffix = { ...docOnly, tags: ['!dev'], name: 'With suffix', render: () => col(Input({ label: 'Fabric weight', value: '180', suffix: 'GSM', placeholder: '' }), Input({ label: 'Discount', value: '5', suffix: '%', placeholder: '' })) };
+export const OptionalField = { ...docOnly, tags: ['!dev'], name: 'Optional field', render: () => col(Input({ label: 'Buyer reference', optional: true, placeholder: 'e.g. PO-2291', helper: 'Shown on the booking PDF.' })) };
+export const DoLabel = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Payee', placeholder: 'e.g. Rahim Textiles Ltd.' })) };
+export const DontPlaceholderLabel = { ...docOnly, tags: ['!dev'], render: () => { const f = Input({ label: '', placeholder: 'Payee' }); f.querySelector('label').remove(); return col(f); } };
+export const DoHelpfulError = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Amount', prefix: 'BDT', value: '4,50,000.00', state: 'error', helper: 'Must be less than the PO balance of BDT 3,20,000' })) };
+export const DontVagueError = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Amount', prefix: 'BDT', value: '4,50,000.00', state: 'error', helper: 'Invalid input' })) };
+export const DoWidth = { ...docOnly, tags: ['!dev'], render: () => { const c = col(Input({ label: 'Postcode', value: '1205', placeholder: '' })); c.firstChild.style.maxWidth = '140px'; return c; } };
+export const DontWidth = { ...docOnly, tags: ['!dev'], render: () => { const c = col(Input({ label: 'Postcode', value: '1205', placeholder: '' })); c.style.maxWidth = 'none'; return c; } };
+export const DoReadOnly = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Voucher no.', value: 'JV-2026-0142', state: 'readonly', placeholder: '' })) };
+export const DontDisabled = { ...docOnly, tags: ['!dev'], render: () => col(Input({ label: 'Voucher no.', value: 'JV-2026-0142', state: 'disabled', placeholder: '' })) };

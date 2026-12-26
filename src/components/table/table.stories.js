@@ -17,7 +17,7 @@ const rows = [
 ];
 
 export default {
-  title: 'Components/Table',
+  title: 'Components/Data/Table',
   render: (args) => Table({ columns, rows, ...args }),
   args: { selectable: false, compact: false, actions: false, footer: false },
   parameters: { docs: { description: { component: 'Shows records in rows and columns. Numbers are right-aligned with tabular digits. Click a column title to sort. Use Compact for dense screens.' } } },

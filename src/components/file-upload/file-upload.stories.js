@@ -1,6 +1,6 @@
 import { FileUpload, FileItem } from './file-upload.js';
 export default {
-  title: 'Components/File upload', render: (args) => FileUpload(args),
+  title: 'Components/Pickers/File upload', render: (args) => FileUpload(args),
   tags: ['!autodocs'],
   argTypes: {
     label: { description: 'Text above the drop zone.', table: { defaultValue: { summary: "'Attachments'" } } },
@@ -24,12 +24,12 @@ export const Item = { render: () => { const ul = document.createElement('ul'); u
 /* ---------- Docs-page examples (hidden from the sidebar) ---------- */
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const list = (...items) => { const ul = document.createElement('ul'); ul.className = 'o-file-upload__list'; ul.style.width = '100%'; ul.style.maxWidth = '480px'; ul.append(...items); return ul; };
-export const Rejected = { ...docOnly, name: 'Rejected files', render: () => list(
+export const Rejected = { ...docOnly, tags: ['!dev'], name: 'Rejected files', render: () => list(
   FileItem({ name: 'Setup_tool.exe', bytes: 5200000, state: 'error', retry: false, error: 'EXE files aren’t allowed' }),
   FileItem({ name: 'Factory_video.mp4', bytes: 48000000, state: 'error', retry: false, error: 'Larger than 10 MB' })) };
-export const Single = { ...docOnly, name: 'Single file', render: () => FileUpload({ label: 'Signed PO', helper: 'One PDF up to 5 MB', accept: '.pdf', maxBytes: 5242880, multiple: false }) };
+export const Single = { ...docOnly, tags: ['!dev'], name: 'Single file', render: () => FileUpload({ label: 'Signed PO', helper: 'One PDF up to 5 MB', accept: '.pdf', maxBytes: 5242880, multiple: false }) };
 const fit = (el) => { el.style.width = '100%'; el.style.minWidth = '0'; return el; };
-export const DoHelper = { ...docOnly, render: () => fit(FileUpload({ label: 'Attachments', helper: 'PDF or JPG, up to 10 MB each' })) };
-export const DontHelper = { ...docOnly, render: () => fit(FileUpload({ label: 'Attachments', helper: '' })) };
-export const DoSpecificError = { ...docOnly, render: () => list(FileItem({ name: 'Packing_list.xlsx', bytes: 120000, state: 'error', error: 'Upload failed. Check your connection and try again.' })) };
-export const DontVagueError = { ...docOnly, render: () => list(FileItem({ name: 'Packing_list.xlsx', bytes: 120000, state: 'error', error: 'Error' })) };
+export const DoHelper = { ...docOnly, tags: ['!dev'], render: () => fit(FileUpload({ label: 'Attachments', helper: 'PDF or JPG, up to 10 MB each' })) };
+export const DontHelper = { ...docOnly, tags: ['!dev'], render: () => fit(FileUpload({ label: 'Attachments', helper: '' })) };
+export const DoSpecificError = { ...docOnly, tags: ['!dev'], render: () => list(FileItem({ name: 'Packing_list.xlsx', bytes: 120000, state: 'error', error: 'Upload failed. Check your connection and try again.' })) };
+export const DontVagueError = { ...docOnly, tags: ['!dev'], render: () => list(FileItem({ name: 'Packing_list.xlsx', bytes: 120000, state: 'error', error: 'Error' })) };
