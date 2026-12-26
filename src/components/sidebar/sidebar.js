@@ -13,15 +13,33 @@ const defaultNav = [
 ];
 
 /** Ordin Sidebar: a module rail on the left and the module's navigation on the right. */
-export function Sidebar({ brand = 'Kestrel', product = 'ERP', modules = defaultModules, activeModule = 1, title = 'Accounts & Finance', nav = defaultNav } = {}) {
+export function Sidebar({ brand = 'Kestrel', product = 'ERP', modules = defaultModules, activeModule = 1, title = 'Accounts & Finance', nav = defaultNav, collapsed = false, onToggle } = {}) {
   const el = document.createElement('aside');
   el.className = 'o-sidebar';
-  el.innerHTML = `<div class="o-sidebar__logo"><span class="o-sidebar__mark" aria-hidden="true">${brand[0]}</span>${brand} <span>${product}</span></div>
+  el.innerHTML = `<div class="o-sidebar__logo"><span class="o-sidebar__mark" aria-hidden="true">${brand[0]}</span><span class="o-sidebar__name">${brand} <span>${product}</span></span></div>
     <div class="o-sidebar__body"><nav class="o-sidebar__rail" aria-label="Modules">${modules.map(([ic, l], i) => `<button type="button" class="o-rail-item"${i === activeModule ? ' aria-current="true"' : ''}>${icon(ic)}<span>${l}</span></button>`).join('')}</nav>
     <nav class="o-sidebar__panel" aria-label="${title}"><div class="o-sidebar__head"><h2 class="o-sidebar__title">${title}</h2></div><div data-nav></div></nav></div>`;
   const collapse = Button({ label: '', variant: 'ghost', startIcon: 'panel' });
   collapse.classList.add('o-btn--icon'); collapse.setAttribute('aria-label', 'Collapse sidebar'); collapse.querySelector('span')?.remove();
   el.querySelector('.o-sidebar__head').append(collapse);
+  // Expand button sits at the top of the rail and only shows while the panel is collapsed.
+  const expand = Button({ label: '', variant: 'ghost', startIcon: 'panel' });
+  expand.classList.add('o-btn--icon', 'o-sidebar__expand'); expand.setAttribute('aria-label', 'Expand sidebar'); expand.querySelector('span')?.remove();
+  el.querySelector('.o-sidebar__rail').prepend(expand);
+  const panel = el.querySelector('.o-sidebar__panel');
+  panel.id = panel.id || `o-panel-${Math.random().toString(36).slice(2, 8)}`;
+  [collapse, expand].forEach((b) => b.setAttribute('aria-controls', panel.id));
+  const setCollapsed = (c, focus) => {
+    el.classList.toggle('o-sidebar--collapsed', c);
+    panel.hidden = c;
+    collapse.setAttribute('aria-expanded', String(!c)); expand.setAttribute('aria-expanded', String(!c));
+    if (focus) (c ? expand : collapse).focus();
+    onToggle?.(c);
+  };
+  collapse.addEventListener('click', () => setCollapsed(true, true));
+  expand.addEventListener('click', () => setCollapsed(false, true));
+  el.setCollapsed = (c) => setCollapsed(c, false);
+  setCollapsed(collapsed, false);
   const box = el.querySelector('[data-nav]');
   nav.forEach((n, i) => {
     if (n.group) { const g = document.createElement('p'); g.className = 'o-sidebar__group'; g.textContent = n.group; box.append(g); return; }

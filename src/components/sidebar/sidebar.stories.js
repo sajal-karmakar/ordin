@@ -6,3 +6,4 @@ export default {
   parameters: { layout: 'fullscreen', docs: { description: { component: 'Main navigation. The rail on the left switches modules; the panel lists the pages in that module, with groups and expandable sections. The current page is highlighted.' } } },
 };
 export const Default = {};
+export const Collapsed = { args: { collapsed: true }, parameters: { docs: { description: { story: 'The panel button hides the module navigation and leaves the rail. The same button at the top of the rail brings it back.' } } } };

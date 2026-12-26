@@ -35,3 +35,14 @@
 .o-side-item:focus-visible, .o-side-sub:focus-visible > span, .o-rail-item:focus-visible { outline: none; box-shadow: var(--focus-default); }
 .o-side-sub:focus-visible { outline: none; }
 .o-side-sub .o-badge { height: 18px; padding: 0 6px; }
+
+.o-sidebar { transition: width .18s ease; }
+.o-sidebar__expand { display: none; margin: 0 auto var(--spacing-4); }
+.o-sidebar--collapsed { width: 72px; }
+.o-sidebar--collapsed .o-sidebar__expand { display: inline-flex; }
+.o-sidebar--collapsed .o-sidebar__name { display: none; }
+.o-sidebar--collapsed .o-sidebar__logo { justify-content: center; padding: 0; }
+.o-sidebar__panel[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .o-sidebar { transition: none; } }
+.o-sidebar__logo .o-sidebar__name { color: inherit; font-weight: inherit; }
+.o-sidebar__logo .o-sidebar__name > span { color: var(--text-base-muted); font-weight: var(--font-weight-regular); }
