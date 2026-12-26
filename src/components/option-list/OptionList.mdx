@@ -1,0 +1,130 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './option-list.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Option list
+
+<p className="o-doc-lede">The list of choices that drops down inside a picker, like Combobox. It shows which option is picked, and can offer an “Add new” row when something is missing.</p>
+
+<Canvas of={Stories.Single} />
+
+## Usage guidelines
+
+### When to use
+
+- **Inside a picker** that you build from Ordin parts, like Combobox, a filter or a searchable field.
+- When people pick **one** option (a tick shows on the picked row) or **several** (`selection: 'multiple'`).
+
+Option list is a **building block**. In forms, use the finished components instead:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>Pick one from a short list in a form</td><td>Select</td></tr>
+<tr><td>Pick one from a long list, with search</td><td>Combobox (it uses Option list inside)</td></tr>
+<tr><td>Pick several, all visible</td><td>Checkbox group</td></tr>
+<tr><td>Run an action</td><td>Menu (it shares the same list style)</td></tr>
+</tbody>
+</table>
+</div>
+
+### Option list or Menu
+
+They look alike, but do different jobs:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th></th><th>Option list</th><th>Menu</th></tr></thead>
+<tbody>
+<tr><td>Job</td><td>Picks a <b>value</b></td><td>Runs an <b>action</b></td></tr>
+<tr><td>After a click</td><td>The value is shown in the field</td><td>Something happens</td></tr>
+<tr><td>Shows</td><td>A tick on the picked option</td><td>Icons, shortcuts, destructive items</td></tr>
+<tr><td>Role</td><td>`listbox` / `option`</td><td>`menu` / `menuitem`</td></tr>
+</tbody>
+</table>
+</div>
+
+### Options
+
+- Write options in **sentence case**, as people know them: names, not codes.
+- Sort them in a **logical order**, usually alphabetical.
+- Make similar options **distinct**: add the place or type, like “Rahim Textiles — Dhaka”.
+- Show an option as **disabled** when it exists but can’t be picked right now, and say why in its label.
+
+<Canvas of={Stories.WithDisabled} sourceState="none" />
+
+### Several at once
+
+- With `selection: 'multiple'`, each click ticks or unticks an option, and the list stays open.
+- Show the picked count or names in the field, so people can see what they picked after the list closes.
+
+<Canvas of={Stories.Multiple} sourceState="none" />
+
+### Adding and empty results
+
+- Add an **“Add new” row** only when people are allowed to create the record. Repeat what they typed: “Add “Omega” as a party”.
+- When nothing matches, the list says so (`emptyText`), so people know to try another spelling.
+
+<Canvas of={Stories.WithAddNew} sourceState="none" />
+<Canvas of={Stories.Empty} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Container</span><span><b>2</b> Option</span><span><b>3</b> Tick (picked)</span><span><b>4</b> Disabled option</span><span><b>5</b> Add new row (optional)</span><span><b>6</b> Empty message</span>
+</div>
+
+```js
+import { OptionList } from 'ordin';
+
+const list = OptionList({
+  label: 'Party',
+  options: parties,
+  selected: [current],
+  onChange: (value) => setParty(value),
+});
+list.setOptions(filtered);   // replace the options, e.g. after a search
+list.setSelected([value]);   // change what is picked
+```
+
+## API reference
+
+Change a prop to see the list update.
+
+<Canvas of={Stories.Single} sourceState="none" />
+<Controls of={Stories.Single} />
+
+`OptionList()` returns a `<ul role="listbox">` with two helpers: `setOptions(list)` and `setSelected(values)`.
+
+## Accessibility
+
+- The list has `role="listbox"` with a label, and each row `role="option"` with `aria-selected`. Multiple selection sets `aria-multiselectable="true"`.
+- Disabled options use `aria-disabled="true"`.
+- **Keyboard is handled by the picker that holds the list.** Combobox, for example, keeps focus in its field and moves the highlight with **↑ ↓** using `aria-activedescendant`. When you build your own picker, do the same.
+- Clicking an option doesn’t steal focus from the field.
+
+## Design tokens
+
+Option list shares the list tokens with Menu.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Container</td><td>`--list-background-default`, `--list-border-default`, `--shadow-md`, `--radius-overlay`</td></tr>
+<tr><td>Option</td><td>`--list-item-text-default`, `--list-item-background-hover`</td></tr>
+<tr><td>Tick</td><td>`--list-item-icon-selected`</td></tr>
+<tr><td>Add new row</td><td>`--option-list-add-new-text`, `--option-list-add-new-icon`, `--option-list-add-new-background-hover`</td></tr>
+<tr><td>Empty message</td><td>`--list-empty-default`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Combobox:** the searchable field that uses Option list.
+- **Menu:** the same list style, for actions.
+- **Select:** the browser’s own list, for short lists.
