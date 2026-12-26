@@ -1,0 +1,166 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './select.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Select
+
+<p className="o-doc-lede">A field that lets people pick one option from a list. The list stays hidden until they open it, so it saves space in busy forms.</p>
+
+<Canvas of={Stories.Filled} />
+
+## Usage guidelines
+
+### When to use
+
+- In a **form**, when people must choose **exactly one** option from a known list: a bank account, a currency, a department.
+- When the list has about **4 to 15 options** and people already know what they’re looking for.
+- When space is tight and showing all options at once would clutter the form.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>2–3 options, or people need to compare them</td><td>Radio group: all options stay visible</td></tr>
+<tr><td>A long list (more than about 15) or people need to search</td><td>Combobox</td></tr>
+<tr><td>People can pick more than one</td><td>Checkbox group</td></tr>
+<tr><td>A yes / no or on / off choice</td><td>Checkbox or Switch</td></tr>
+<tr><td>Switching between views of the same page</td><td>Tabs</td></tr>
+<tr><td>Running an action, like Export or Delete</td><td>Menu behind a button</td></tr>
+<tr><td>Free text that can’t be predicted</td><td>Input</td></tr>
+</tbody>
+</table>
+</div>
+
+<DD doStory={Stories.DoRadioForTwo} dont={Stories.DontTwoOptions}
+  doText="For two options, use a Radio group so both are visible."
+  dontText="Don’t hide two options behind a click." />
+
+### Label and placeholder
+
+- Every select needs a **visible label** above it. Keep it short and in sentence case: “Bank account”, not “Please select a bank account”.
+- Use the placeholder to say what to pick: “Select a method”. Don’t use dashes or leave it blank.
+- The label names the thing; the placeholder is the action. They shouldn’t repeat each other word for word.
+
+<DD doStory={Stories.DoClearPlaceholder} dont={Stories.DontInstructionLabel}
+  doText="Short label, clear placeholder."
+  dontText="Don’t write the instruction in the label or use a meaningless placeholder." />
+
+### Default value
+
+- **Pre-select a value** when one option is clearly the most common or safest, like the company’s main bank account or BDT. It saves a click.
+- **Leave it empty** (showing the placeholder) when there is no safe guess and a wrong default could slip through unnoticed, for example a payee or a GL account.
+- Never pre-select a value that costs money or can’t be undone if people miss it.
+
+### Options
+
+- Write options in **sentence case**, short enough to fit on one line.
+- Put them in a **logical order**: alphabetical for names, increasing for sizes or numbers, by date for periods. If none fits, put the most-used first.
+- Keep options **distinct**. If two options look almost the same, add the detail that sets them apart: “City Bank — Current”, “City Bank — Savings”.
+- Don’t mix kinds of things in one list, like accounts and actions.
+- If the right answer may not be in the list, add an “Other” option and show an Input when it’s picked.
+
+<DD doStory={Stories.DoSorted} dont={Stories.DontUnsorted}
+  doText="Sort options so people can scan them."
+  dontText="Don’t list them in random order." />
+
+### Helper text and validation
+
+- Use helper text to explain **what the choice affects**: “Payments are made from this account.”
+- Show an **error** when a required select is still empty on submit, or the choice isn’t allowed. Say how to fix it: “Choose a bank account to continue.”
+- The message replaces the helper text and clears as soon as a valid option is picked.
+
+<Canvas of={Stories.Required} sourceState="none" />
+<Canvas of={Stories.Error} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** to show a choice that can’t be changed any more, like the bank account on a posted voucher.
+- Use **disabled** only when the field will become available, like a branch select that waits for a bank to be chosen. Say what unlocks it in the helper text.
+- A native select can’t be truly read only, so Ordin’s read-only select can’t take focus. If people need to copy the value, show it as a read-only Input.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+### Width
+
+- Make the select wide enough for the **longest option**, so choices don’t get cut off.
+- In forms, line it up with the other fields and keep the same 32px height.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Required mark</span><span><b>3</b> Field</span><span><b>4</b> Selected value or placeholder</span><span><b>5</b> Chevron</span><span><b>6</b> Helper or message</span><span><b>7</b> Option list</span>
+</div>
+
+- **Field:** 32px tall, 12px side padding, `--radius-control` corners, the same as Input.
+- **Option list:** drawn by the browser and the operating system, so it looks native on each device and works well on phones.
+
+```js
+import { Select } from 'ordin';
+
+const account = Select({
+  label: 'Bank account',
+  options: ['BRAC Bank — Savings', 'City Bank — Current', 'Dutch-Bangla Bank — Current'],
+  required: true,
+  helper: 'Payments are made from this account.',
+});
+account.querySelector('select').addEventListener('change', (e) => setAccount(e.target.value));
+form.append(account);
+```
+
+## API reference
+
+Change a prop to see the field update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Select()` returns a wrapper `<div class="o-field">` with the label, a native `<select>` and the helper text. Read the choice from `el.querySelector('select').value`, and listen for `change`. Options are plain strings; the value of each option is its text.
+
+## Accessibility
+
+- Uses the native `<select>`, so the keyboard and screen readers work everywhere:
+  - **Tab** to focus, **Space** or **Alt + ↓** to open, **↑ ↓** to move, **Enter** to choose, **Esc** to close.
+  - Typing a letter jumps to the first option starting with it.
+- The label is a real `<label>` tied to the select, and helper or error text is linked with `aria-describedby`.
+- Errors set `aria-invalid="true"` and show a text message, so they don’t rely on colour alone.
+- The \* mark is hidden from screen readers; the native `required` attribute tells them instead.
+- Focus shows a visible ring (`--effect-focus-default`, or `--effect-focus-error` with an error).
+
+## Design tokens
+
+Select shares the field tokens with Input.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Field background</td><td>`--field-background-default`, `--field-background-readonly`</td></tr>
+<tr><td>Field border</td><td>`--field-border-default`, `-hover`, `-focus`, `-error`, `-readonly`</td></tr>
+<tr><td>Value / placeholder</td><td>`--field-text-default`, `--field-text-placeholder`</td></tr>
+<tr><td>Chevron</td><td>`--field-icon-default`</td></tr>
+<tr><td>Option list</td><td>`--background-layer-overlay`, `--text-base-primary`</td></tr>
+<tr><td>Height / radius</td><td>`--size-control-sm` (32px), `--radius-control`</td></tr>
+<tr><td>Focus ring</td><td>`--effect-focus-default`, `--effect-focus-error`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Combobox:** for long lists with search.
+- **Radio group:** for 2–3 options that should stay visible.
+- **Checkbox:** to pick more than one.
+- **Menu:** for actions, not values.
+- **Input:** for free text.
