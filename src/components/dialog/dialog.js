@@ -39,6 +39,33 @@ export function buildPanel(el, { label = '', title = 'Dialog title', description
   return el;
 }
 
+/** Where focus goes when a dialog or sheet opens: the first field in the body, else the primary button (Cancel if it's destructive). */
+export function focusFirst(el) {
+  const field = el.querySelector('.o-dialog__body :is(input, select, textarea):not([disabled]):not([readonly]):not([type="hidden"])');
+  const primary = el.querySelector('.o-dialog__footer .o-btn:last-child');
+  // With nothing to type, focus the primary button, or Cancel when the primary is destructive.
+  const safe = primary?.classList.contains('o-btn--destructive') ? el.querySelector('.o-dialog__footer .o-btn--outline') : null;
+  (field || safe || primary || el).focus();
+}
+
+/**
+ * Runs onPrimary and closes only if it doesn't return false (or a Promise of false).
+ * While a returned Promise is pending, the primary button shows it is busy.
+ */
+export function primaryThenClose(el, onPrimary, close) {
+  return async () => {
+    const btn = el.querySelector('.o-dialog__footer .o-btn:last-child');
+    let res;
+    try {
+      const out = onPrimary?.();
+      if (out && typeof out.then === 'function') { btn?.setAttribute('aria-busy', 'true'); btn && (btn.disabled = true); }
+      res = await out;
+    } catch (err) { res = false; console.error(err); }
+    finally { btn?.removeAttribute('aria-busy'); btn && (btn.disabled = false); }
+    if (res !== false) close();
+  };
+}
+
 /** A Dialog drawn in place, for documentation and for screen mockups. */
 export function Dialog({ size = 'md', ...opts } = {}) {
   const el = document.createElement('div');
@@ -48,7 +75,9 @@ export function Dialog({ size = 'md', ...opts } = {}) {
 }
 
 /**
- * openDialog(options): opens a modal Dialog. Focus moves inside, Esc and Cancel close it,
+ * openDialog(options): opens a modal Dialog. Focus moves to the first field (or the primary button), Esc and Cancel close it.
+ * onPrimary can return false (or a Promise of false) to keep it open, e.g. when saving fails.
+ * The page behind can't be used,
  * the page behind can't be used, and focus returns to the button that opened it. Returns a close function.
  */
 export function openDialog({ size = 'md', onPrimary, onClose, ...opts } = {}) {
@@ -57,8 +86,9 @@ export function openDialog({ size = 'md', onPrimary, onClose, ...opts } = {}) {
   d.className = `o-dialog o-dialog--${size}`;
   const close = () => { d.close(); };
   d.addEventListener('close', () => { d.remove(); onClose?.(); opener?.focus?.(); });
-  buildPanel(d, { ...opts, onClose: close, onPrimary: () => { onPrimary?.(); close(); } });
+  buildPanel(d, { ...opts, onClose: close, onPrimary: primaryThenClose(d, onPrimary, close) });
   document.body.append(d);
   d.showModal();
+  focusFirst(d);
   return close;
 }

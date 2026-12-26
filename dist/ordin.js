@@ -37,15 +37,15 @@ const ie = {
   arrowsUpDown: '<path d="m7 9 5-5 5 5M7 15l5 5 5-5"/>',
   pencil: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>'
-}, st = Object.keys(ie), k = (e, s = "o-icon") => `<svg class="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ie[e] || ""}</svg>`;
+}, lt = Object.keys(ie), k = (e, s = "o-icon") => `<svg class="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ie[e] || ""}</svg>`;
 function D({ label: e = "Button", variant: s = "primary", startIcon: t = "", endIcon: n = "", disabled: o = !1, loading: a = !1 } = {}) {
   const r = document.createElement("button");
   r.type = "button", r.className = `o-btn o-btn--${s}${a ? " o-btn--loading" : ""}`, r.disabled = o, a && r.setAttribute("aria-busy", "true");
   const l = a ? '<span class="o-spinner" aria-hidden="true"></span>' : t ? k(t) : "";
   return r.innerHTML = `${l}<span>${e}</span>${n && !a ? k(n) : ""}`, r;
 }
-let he = 0;
-function rt({
+let ve = 0;
+function it({
   label: e = "Label",
   value: s = "",
   placeholder: t = "Placeholder",
@@ -58,7 +58,7 @@ function rt({
   suffix: c = "",
   type: d = "text"
 } = {}) {
-  const u = `o-input-${++he}`, p = document.createElement("div");
+  const u = `o-input-${++ve}`, p = document.createElement("div");
   p.className = `o-field${o !== "default" ? ` o-field--${o}` : ""}`;
   const f = o === "error" || o === "warning" ? k("alert", "o-icon o-input__status") : "", v = n ? `${u}-help` : "";
   return p.innerHTML = `
@@ -70,8 +70,8 @@ function rt({
     </div>
     ${n ? `<span class="o-field__helper" id="${v}">${n}</span>` : ""}`, p.querySelector("input").value = s, p;
 }
-let fe = 0;
-function lt({
+let $e = 0;
+function ct({
   label: e = "Bank account",
   options: s = ["City Bank — Current", "BRAC Bank — Savings", "Dutch-Bangla Bank — Current"],
   value: t = "",
@@ -80,7 +80,7 @@ function lt({
   state: a = "default",
   required: r = !1
 } = {}) {
-  const l = `o-select-${++fe}`, i = o ? `${l}-help` : "", c = document.createElement("div");
+  const l = `o-select-${++$e}`, i = o ? `${l}-help` : "", c = document.createElement("div");
   if (c.className = `o-field${a !== "default" ? ` o-field--${a}` : ""}`, c.innerHTML = `<label class="o-field__label" for="${l}">${e}${r ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}</label>
     <div class="o-select"><select id="${l}"${r ? " required" : ""}${a === "disabled" ? " disabled" : ""}${a === "error" ? ' aria-invalid="true"' : ""}${i ? ` aria-describedby="${i}"` : ""}>
       <option value="" disabled>${n}</option>${s.map((p) => `<option>${p}</option>`).join("")}</select>${k("chevronDown")}</div>
@@ -107,8 +107,8 @@ function Q({ label: e = "Include VAT", description: s = "", checked: t = !1, sta
   const a = o.querySelector("input");
   return a.checked = t === !0, a.indeterminate = t === "indeterminate", n === "readonly" && a.addEventListener("click", (r) => r.preventDefault()), e || a.setAttribute("aria-label", "Select"), o;
 }
-let ve = 0;
-function it({
+let _e = 0;
+function dt({
   label: e = "Store category",
   options: s = ["Raw material", "Accessories", "Packaging"],
   value: t = [],
@@ -119,7 +119,7 @@ function it({
   optional: l = !1,
   onChange: i
 } = {}) {
-  const c = `o-checkgroup-${++ve}`, d = document.createElement("fieldset");
+  const c = `o-checkgroup-${++_e}`, d = document.createElement("fieldset");
   d.className = `o-check-group o-check-group--${n}${o !== "default" ? ` o-check-group--${o}` : ""}`, a && d.setAttribute("aria-describedby", `${c}-help`), d.innerHTML = `<legend>${e}${r ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}${l ? '<span class="o-field__optional">(optional)</span>' : ""}</legend>
     <div class="o-check-group__options"></div>${a ? `<span class="o-field__helper" id="${c}-help">${a}</span>` : ""}`;
   const u = d.querySelector(".o-check-group__options"), p = s.map((v) => typeof v == "string" ? { label: v } : v), f = new Set(t);
@@ -130,9 +130,9 @@ function it({
     }), u.append($);
   }), r && d.setAttribute("aria-required", "true"), d;
 }
-let $e = 0;
-function ct({ label: e = "Remarks", value: s = "", placeholder: t = "Write remarks", helper: n = "", state: o = "default", required: a = !1, optional: r = !1, maxLength: l = 0, rows: i = 3 } = {}) {
-  const c = `o-textarea-${++$e}`, d = n ? `${c}-help` : "", u = document.createElement("div");
+let ge = 0;
+function ut({ label: e = "Remarks", value: s = "", placeholder: t = "Write remarks", helper: n = "", state: o = "default", required: a = !1, optional: r = !1, maxLength: l = 0, rows: i = 3 } = {}) {
+  const c = `o-textarea-${++ge}`, d = n ? `${c}-help` : "", u = document.createElement("div");
   u.className = `o-field${o !== "default" ? ` o-field--${o}` : ""}`, u.innerHTML = `<label class="o-field__label" for="${c}">${e}${a ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}${r ? '<span class="o-field__optional">(optional)</span>' : ""}</label>
     <div class="o-textarea"><textarea id="${c}" rows="${i}" placeholder="${t}"${d ? ` aria-describedby="${d}"` : ""}${o === "error" ? ' aria-invalid="true"' : ""}${o === "readonly" ? " readonly" : ""}${o === "disabled" ? " disabled" : ""}${a ? " required" : ""}></textarea></div>
     ${n || l ? `<div class="o-field__foot">${n ? `<span class="o-field__helper" id="${d}">${n}</span>` : ""}${l ? '<span class="o-field__counter" aria-live="polite"></span>' : ""}</div>` : ""}`;
@@ -145,8 +145,8 @@ function ct({ label: e = "Remarks", value: s = "", placeholder: t = "Write remar
   };
   return p.addEventListener("input", v), v(), u;
 }
-let _e = 0;
-function dt({
+let ye = 0;
+function pt({
   label: e = "Payment method",
   options: s = ["Cash", "Bank transfer", "Cheque"],
   value: t = "Bank transfer",
@@ -157,7 +157,7 @@ function dt({
   optional: l = !1,
   onChange: i
 } = {}) {
-  const c = `o-radio-${++_e}`, d = document.createElement("fieldset");
+  const c = `o-radio-${++ye}`, d = document.createElement("fieldset");
   d.className = `o-radio-group o-radio-group--${n}${o !== "default" ? ` o-radio-group--${o}` : ""}`, a && d.setAttribute("aria-describedby", `${c}-help`);
   const u = s.map((p) => typeof p == "string" ? { label: p } : p);
   return d.innerHTML = `<legend>${e}${r ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}${l ? '<span class="o-field__optional">(optional)</span>' : ""}</legend>
@@ -167,19 +167,19 @@ function dt({
     o === "readonly" && (p.setAttribute("aria-readonly", "true"), p.addEventListener("click", (f) => f.preventDefault())), o === "error" && p.setAttribute("aria-invalid", "true"), p.addEventListener("change", () => i?.(p.value));
   }), r && d.setAttribute("aria-required", "true"), d;
 }
-function ut({ label: e = "Email on approval", description: s = "", checked: t = !1, state: n = "default", labelPosition: o = "right", onChange: a } = {}) {
+function mt({ label: e = "Email on approval", description: s = "", checked: t = !1, state: n = "default", labelPosition: o = "right", onChange: a } = {}) {
   const r = document.createElement("label");
   r.className = `o-switch${o === "left" ? " o-switch--left" : ""}${n !== "default" ? ` o-switch--${n}` : ""}`, r.innerHTML = `<span class="o-switch__control"><input type="checkbox" role="switch"${t ? " checked" : ""}${n === "disabled" ? " disabled" : ""}${n === "readonly" ? ' aria-readonly="true"' : ""}><span class="o-switch__track" aria-hidden="true"><span class="o-switch__thumb"></span></span></span>
     <span class="o-switch__content"><span class="o-switch__label">${e}</span>${s ? `<span class="o-switch__desc">${s}</span>` : ""}</span>`;
   const l = r.querySelector("input");
   return n === "readonly" && l.addEventListener("click", (i) => i.preventDefault()), l.addEventListener("change", () => a?.(l.checked)), r;
 }
-let ge = 0;
+let Ee = 0;
 const oe = (e, s) => Number.isFinite(e) ? e.toLocaleString("en-IN", { minimumFractionDigits: s, maximumFractionDigits: s }) : "", Y = (e) => {
   const s = parseFloat(String(e).replace(/,/g, ""));
   return Number.isFinite(s) ? s : NaN;
 };
-function pt({
+function bt({
   label: e = "Amount",
   value: s = "",
   placeholder: t = "0.00",
@@ -194,7 +194,7 @@ function pt({
   min: u,
   max: p
 } = {}) {
-  const f = `o-number-${++ge}`, v = i ? `${f}-help` : "", $ = document.createElement("div");
+  const f = `o-number-${++Ee}`, v = i ? `${f}-help` : "", $ = document.createElement("div");
   $.className = `o-field o-number${c !== "default" ? ` o-field--${c}` : ""}`;
   const b = o.length ? `<span class="o-number__prefix"><select aria-label="Currency"${c === "readonly" || c === "disabled" ? " disabled" : ""}>${o.map((E) => `<option${E === a ? " selected" : ""}>${E}</option>`).join("")}</select>${k("chevronDown")}</span>` : "";
   $.innerHTML = `<label class="o-field__label" for="${f}">${e}${d ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}</label>
@@ -230,7 +230,7 @@ function B({ label: e = "Badge", variant: s = "subtle", tone: t = "neutral", siz
   const r = document.createElement("span");
   return r.className = `o-badge o-badge--${s} o-badge--${t}${n === "md" ? " o-badge--md" : ""}`, r.innerHTML = `${o ? '<span class="o-badge__dot" aria-hidden="true"></span>' : ""}${a ? k(a) : ""}<span>${e}</span>`, r;
 }
-function mt({
+function ht({
   title: e = "Monthly budget",
   description: s = "Accounts & Finance · Nov 2026",
   body: t = "",
@@ -257,13 +257,13 @@ function mt({
   }
   return d;
 }
-function bt({ value: e = "৳ 12,34,567", delta: s = "12%", trend: t = "up", good: n = !0, compare: o = "vs last month" } = {}) {
+function ft({ value: e = "৳ 12,34,567", delta: s = "12%", trend: t = "up", good: n = !0, compare: o = "vs last month" } = {}) {
   const a = document.createElement("div");
   a.className = "o-stat", a.innerHTML = `<span class="o-stat__value">${e}</span><span class="o-stat__trend"></span>`;
   const r = a.querySelector(".o-stat__trend");
   return r.append(B({ label: `${t === "up" ? "▲" : "▼"} ${s}`, tone: n ? "success" : "error" })), r.insertAdjacentHTML("beforeend", `<span class="o-stat__compare">${o}</span>`), a;
 }
-function ht({ name: e = "Sajal Ahmed", src: s = "", size: t = "md" } = {}) {
+function vt({ name: e = "Sajal Ahmed", src: s = "", size: t = "md" } = {}) {
   const n = document.createElement("span");
   n.className = `o-avatar o-avatar--${t}${s ? " o-avatar--image" : ""}`;
   const o = e.split(/\s+/).filter(Boolean).map((a) => a[0]).join("").slice(0, 2).toUpperCase();
@@ -275,29 +275,29 @@ function ht({ name: e = "Sajal Ahmed", src: s = "", size: t = "md" } = {}) {
   } else o ? (n.textContent = o, n.setAttribute("role", "img"), n.setAttribute("aria-label", e)) : n.innerHTML = k("user");
   return n;
 }
-function ye({ keys: e = "Ctrl K", size: s = "md" } = {}) {
+function ke({ keys: e = "Ctrl K", size: s = "md" } = {}) {
   const t = document.createElement("span");
   return t.className = "o-kbd-group", t.innerHTML = e.split(" ").map((n) => `<kbd class="o-kbd${s === "sm" ? " o-kbd--sm" : ""}">${n}</kbd>`).join(""), t;
 }
-function ft({ shape: e = "line", width: s = "" } = {}) {
+function $t({ shape: e = "line", width: s = "" } = {}) {
   const t = document.createElement("span");
   return t.className = `o-skeleton o-skeleton--${e}`, t.setAttribute("aria-hidden", "true"), s && (t.style.width = typeof s == "number" ? `${s}px` : s), t;
 }
-function vt({ size: e = "sm", tone: s = "brand", label: t = "Loading" } = {}) {
+function _t({ size: e = "sm", tone: s = "brand", label: t = "Loading" } = {}) {
   const n = document.createElement("span");
   return n.className = `o-spin o-spin--${e} o-spin--${s}`, n.setAttribute("role", "status"), n.setAttribute("aria-label", t), n;
 }
-const Ee = { "no-data": "inbox", "no-results": "searchOff", error: "alert" };
-function $t({ type: e = "no-data", size: s = "sm", title: t = "No vouchers yet", description: n = "Vouchers you create will appear here.", actionLabel: o = "New voucher", actionIcon: a = "plus", linkLabel: r = "" } = {}) {
+const Le = { "no-data": "inbox", "no-results": "searchOff", error: "alert" };
+function gt({ type: e = "no-data", size: s = "sm", title: t = "No vouchers yet", description: n = "Vouchers you create will appear here.", actionLabel: o = "New voucher", actionIcon: a = "plus", linkLabel: r = "" } = {}) {
   const l = document.createElement("div");
-  if (l.className = `o-empty o-empty--${s}${e === "error" ? " o-empty--error" : ""}`, l.innerHTML = `<span class="o-empty__media" aria-hidden="true">${k(Ee[e])}</span><div><p class="o-empty__title">${t}</p>${n ? `<p class="o-empty__desc">${n}</p>` : ""}</div>`, o || r) {
+  if (l.className = `o-empty o-empty--${s}${e === "error" ? " o-empty--error" : ""}`, l.innerHTML = `<span class="o-empty__media" aria-hidden="true">${k(Le[e])}</span><div><p class="o-empty__title">${t}</p>${n ? `<p class="o-empty__desc">${n}</p>` : ""}</div>`, o || r) {
     const i = document.createElement("div");
     i.className = "o-empty__actions", o && i.append(D({ label: o, variant: "outline", startIcon: a })), r && i.append(D({ label: r, variant: "link" })), l.append(i);
   }
   return l;
 }
-const ke = { Draft: "neutral", "In review": "info", Approved: "success", Posted: "success", Pending: "warning", Rejected: "error" };
-function _t({
+const xe = { Draft: "neutral", "In review": "info", Approved: "success", Posted: "success", Pending: "warning", Rejected: "error" };
+function yt({
   items: e = [{ label: "Voucher no.", value: "JV-2026-01187" }, { label: "Date", value: "22/11/2026" }, { label: "Party", value: "Rahim Textiles Ltd.", type: "link" }, { label: "Amount", value: "৳ 12,40,000.00", type: "amount" }, { label: "Status", value: "Posted", type: "badge" }],
   columns: s = 1,
   orientation: t = "horizontal",
@@ -306,17 +306,17 @@ function _t({
   const o = document.createElement("dl");
   return o.className = `o-dl${t === "vertical" ? " o-dl--vertical" : ""}${n === "sm" ? " o-dl--sm" : ""}${s > 1 ? " o-dl--multi" : ""}`, o.style.setProperty("--dl-cols", s), e.forEach((a) => {
     const r = document.createElement("div");
-    r.className = "o-dl__item", r.innerHTML = `<dt>${a.label}</dt><dd${a.type === "amount" ? ' class="o-dl__amount"' : ""}>${a.type === "link" ? `<a href="#">${a.value}</a>` : a.type === "badge" ? "" : a.value}</dd>`, a.type === "badge" && r.querySelector("dd").append(B({ label: a.value, tone: ke[a.value] || "neutral" })), o.append(r);
+    r.className = "o-dl__item", r.innerHTML = `<dt>${a.label}</dt><dd${a.type === "amount" ? ' class="o-dl__amount"' : ""}>${a.type === "link" ? `<a href="#">${a.value}</a>` : a.type === "badge" ? "" : a.value}</dd>`, a.type === "badge" && r.querySelector("dd").append(B({ label: a.value, tone: xe[a.value] || "neutral" })), o.append(r);
   }), o;
 }
-let Le = 0;
-function xe({ text: e = "Edit voucher", shortcut: s = "", side: t = "top" } = {}) {
+let Me = 0;
+function Ae({ text: e = "Edit voucher", shortcut: s = "", side: t = "top" } = {}) {
   const n = document.createElement("span");
   return n.className = "o-tooltip o-tooltip--static", n.dataset.side = t, n.innerHTML = `${e}${s ? `<span class="o-tooltip__shortcut">${s}</span>` : ""}`, n;
 }
-function gt(e, { text: s, shortcut: t = "", side: n = "top", delay: o = 300 } = {}) {
-  const a = xe({ text: s, shortcut: t, side: n });
-  a.classList.remove("o-tooltip--static"), a.id = `o-tip-${++Le}`, a.setAttribute("role", "tooltip"), e.setAttribute("aria-describedby", a.id);
+function Et(e, { text: s, shortcut: t = "", side: n = "top", delay: o = 300 } = {}) {
+  const a = Ae({ text: s, shortcut: t, side: n });
+  a.classList.remove("o-tooltip--static"), a.id = `o-tip-${++Me}`, a.setAttribute("role", "tooltip"), e.setAttribute("aria-describedby", a.id);
   let r;
   const l = () => {
     const d = e.getBoundingClientRect(), u = a.getBoundingClientRect(), p = window.scrollX, f = window.scrollY, v = 8, $ = {
@@ -337,7 +337,7 @@ function gt(e, { text: s, shortcut: t = "", side: n = "top", delay: o = 300 } = 
     d.key === "Escape" && c();
   }), c;
 }
-function yt({ label: e = "Uploading voucher file", value: s = 50, state: t = "active", helper: n = "84 / 168 rows", size: o = "md" } = {}) {
+function kt({ label: e = "Uploading voucher file", value: s = 50, state: t = "active", helper: n = "84 / 168 rows", size: o = "md" } = {}) {
   const a = document.createElement("div");
   a.className = `o-progress o-progress--${t}${o === "sm" ? " o-progress--sm" : ""}`;
   const r = Math.round(Math.min(100, Math.max(0, t === "success" ? 100 : s))), l = t === "success" ? k("checkCircle") : t === "error" ? k("alert") : t === "indeterminate" ? "" : `<span class="o-progress__value">${r}%</span>`;
@@ -345,8 +345,8 @@ function yt({ label: e = "Uploading voucher file", value: s = 50, state: t = "ac
     <div class="o-progress__track" role="progressbar" aria-label="${e}"${t === "indeterminate" ? "" : ` aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r}"`}><div class="o-progress__fill" style="width:${r}%"></div></div>
     ${n ? `<span class="o-progress__helper">${n}</span>` : ""}`, a;
 }
-const se = (e) => Number(e).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), Me = { Draft: "neutral", "In review": "info", Approved: "success", Pending: "warning", Rejected: "error" };
-function Et({ columns: e, rows: s, selectable: t = !1, compact: n = !1, actions: o = !1, footer: a = !1, caption: r = "Journal vouchers" }) {
+const se = (e) => Number(e).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), we = { Draft: "neutral", "In review": "info", Approved: "success", Pending: "warning", Rejected: "error" };
+function Lt({ columns: e, rows: s, selectable: t = !1, compact: n = !1, actions: o = !1, footer: a = !1, caption: r = "Journal vouchers" }) {
   let l = [...s], i = { key: null, dir: "asc" };
   const c = /* @__PURE__ */ new Set(), d = document.createElement("div");
   d.className = "o-table-wrap";
@@ -368,7 +368,7 @@ function Et({ columns: e, rows: s, selectable: t = !1, compact: n = !1, actions:
     if (p.innerHTML = `<caption class="sr-only" style="position:absolute;left:-9999px">${r}</caption>
       <thead><tr>${t ? '<th class="o-cell-check" data-all></th>' : ""}${v}${o ? '<th scope="col">Actions</th>' : ""}</tr></thead>
       <tbody>${f.map((b, m) => `<tr data-i="${l.indexOf(b)}" aria-selected="${c.has(l.indexOf(b))}">${t ? '<td class="o-cell-check" data-check></td>' : ""}${e.map((h) => $(h, b)).join("")}${o ? `<td><div class="o-actions"><button type="button" class="o-icon-btn" aria-label="Edit ${b[e[0].key]}">${k("pencil")}</button><button type="button" class="o-icon-btn" aria-label="Copy ${b[e[0].key]}">${k("copy")}</button><button type="button" class="o-icon-btn o-icon-btn--danger" aria-label="Delete ${b[e[0].key]}">${k("trash")}</button></div></td>` : ""}</tr>`).join("")}</tbody>
-      ${a ? `<tfoot><tr>${t ? "<td></td>" : ""}${e.map((b, m) => b.type === "number" ? `<td class="o-num">${se(l.reduce((h, _) => h + _[b.key], 0))}</td>` : `<td>${m === 0 ? "Total" : ""}</td>`).join("")}${o ? "<td></td>" : ""}</tr></tfoot>` : ""}`, p.querySelectorAll("[data-badge]").forEach((b) => b.append(B({ label: b.dataset.badge, tone: Me[b.dataset.badge] || "neutral" }))), t) {
+      ${a ? `<tfoot><tr>${t ? "<td></td>" : ""}${e.map((b, m) => b.type === "number" ? `<td class="o-num">${se(l.reduce((h, _) => h + _[b.key], 0))}</td>` : `<td>${m === 0 ? "Total" : ""}</td>`).join("")}${o ? "<td></td>" : ""}</tr></tfoot>` : ""}`, p.querySelectorAll("[data-badge]").forEach((b) => b.append(B({ label: b.dataset.badge, tone: we[b.dataset.badge] || "neutral" }))), t) {
       const b = Q({ label: "", checked: c.size === 0 ? !1 : c.size === l.length ? !0 : "indeterminate" });
       b.querySelector("input").setAttribute("aria-label", "Select all rows"), b.querySelector("input").addEventListener("change", (m) => {
         l.forEach((h, _) => m.target.checked ? c.add(_) : c.delete(_)), u();
@@ -386,11 +386,11 @@ function Et({ columns: e, rows: s, selectable: t = !1, compact: n = !1, actions:
   };
   return u(), d;
 }
-let Ae = 0;
-function kt({ total: e = 42, page: s = 1, perPage: t = 10, perPageOptions: n = [10, 20, 50], noun: o = "bookings", onChange: a } = {}) {
+let Se = 0;
+function xt({ total: e = 42, page: s = 1, perPage: t = 10, perPageOptions: n = [10, 20, 50], noun: o = "bookings", onChange: a } = {}) {
   const r = document.createElement("nav");
   r.className = "o-pagination", r.setAttribute("aria-label", "Pagination");
-  const l = `o-pg-${++Ae}`;
+  const l = `o-pg-${++Se}`;
   let i = { page: s, perPage: t };
   const c = () => {
     const d = Math.max(1, Math.ceil(e / i.perPage));
@@ -414,8 +414,8 @@ function kt({ total: e = 42, page: s = 1, perPage: t = 10, perPageOptions: n = [
   };
   return c(), r;
 }
-const we = { neutral: "info", info: "info", success: "checkCircle", warning: "triangle", error: "xCircle" };
-function Lt({
+const Ne = { neutral: "info", info: "info", success: "checkCircle", warning: "triangle", error: "xCircle" };
+function Mt({
   tone: e = "info",
   title: s = "Bank statement imported",
   description: t = "42 entries matched, 3 need review.",
@@ -424,7 +424,7 @@ function Lt({
   closable: a = !0
 } = {}) {
   const r = document.createElement("div");
-  if (r.className = `o-alert o-alert--${e}`, r.setAttribute("role", e === "error" || e === "warning" ? "alert" : "status"), r.innerHTML = `${n ? `<span class="o-alert__icon">${k(we[e])}</span>` : ""}
+  if (r.className = `o-alert o-alert--${e}`, r.setAttribute("role", e === "error" || e === "warning" ? "alert" : "status"), r.innerHTML = `${n ? `<span class="o-alert__icon">${k(Ne[e])}</span>` : ""}
     <div class="o-alert__content"><p class="o-alert__title">${s}</p>${t ? `<p class="o-alert__desc">${t}</p>` : ""}</div>`, o) {
     const l = document.createElement("div");
     l.className = "o-alert__actions", l.append(D({ label: o, variant: "outline" })), r.querySelector(".o-alert__content").append(l);
@@ -436,7 +436,7 @@ function Lt({
   return r;
 }
 const re = { default: "", success: "checkCircle", error: "xCircle", warning: "triangle", info: "info" };
-function Se({ type: e = "success", title: s = "Voucher posted", description: t = "JV-0142 was posted to the general ledger.", actionLabel: n = "", onAction: o, onClose: a } = {}) {
+function De({ type: e = "success", title: s = "Voucher posted", description: t = "JV-0142 was posted to the general ledger.", actionLabel: n = "", onAction: o, onClose: a } = {}) {
   const r = document.createElement("div");
   r.className = `o-toast o-toast--${e}`, r.setAttribute("role", e === "error" ? "alert" : "status");
   const l = e === "loading" ? '<span class="o-spinner" aria-hidden="true"></span>' : re[e] ? k(re[e]) : "";
@@ -449,22 +449,22 @@ function Se({ type: e = "success", title: s = "Voucher posted", description: t =
   const i = D({ label: "", variant: "ghost", startIcon: "x" });
   return i.classList.add("o-btn--icon"), i.setAttribute("aria-label", "Close"), i.querySelector("span")?.remove(), i.addEventListener("click", () => a?.()), r.append(i), r;
 }
-function xt({ duration: e, ...s } = {}) {
+function At({ duration: e, ...s } = {}) {
   e === void 0 && (e = s.type === "error" || s.actionLabel ? 0 : 5e3);
   let t = document.querySelector(".o-toaster");
   t || (t = document.createElement("section"), t.className = "o-toaster", t.setAttribute("aria-label", "Notifications"), document.body.append(t));
   let n;
   const o = () => {
     clearTimeout(n), a.classList.add("is-leaving"), setTimeout(() => a.remove(), 160);
-  }, a = Se({ ...s, onClose: o });
+  }, a = De({ ...s, onClose: o });
   t.append(a);
   const r = () => {
     s.type !== "loading" && e && (n = setTimeout(o, e));
   };
   return a.addEventListener("mouseenter", () => clearTimeout(n)), a.addEventListener("mouseleave", r), r(), o;
 }
-let Ne = 0;
-const De = () => {
+let qe = 0;
+const Te = () => {
   const e = D({ label: "", variant: "ghost", startIcon: "x" });
   return e.classList.add("o-btn--icon"), e.setAttribute("aria-label", "Close"), e.querySelector("span")?.remove(), e;
 };
@@ -483,11 +483,11 @@ function V(e, {
   onClose: p,
   prefix: f = "o-dialog"
 } = {}) {
-  const v = `${f}-${++Ne}`;
+  const v = `${f}-${++qe}`;
   e.setAttribute("aria-labelledby", `${v}-title`), n && e.setAttribute("aria-describedby", `${v}-desc`), e.innerHTML = `<header class="o-dialog__header"><div class="o-dialog__text">${s ? `<p class="o-dialog__label">${s}</p>` : ""}<h2 class="o-dialog__title" id="${v}-title">${t}</h2>${n ? `<p class="o-dialog__desc" id="${v}-desc">${n}</p>` : ""}</div></header><div class="o-dialog__body"></div>`;
   const $ = e.querySelector(".o-dialog__body");
   if (typeof o == "string" ? $.innerHTML = o : o && $.append(o), o || $.remove(), d) {
-    const b = De();
+    const b = Te();
     b.addEventListener("click", () => p?.()), e.querySelector("header").append(b);
   }
   if (c) {
@@ -503,11 +503,30 @@ function V(e, {
   }
   return e;
 }
-function Mt({ size: e = "md", ...s } = {}) {
+function ce(e) {
+  const s = e.querySelector('.o-dialog__body :is(input, select, textarea):not([disabled]):not([readonly]):not([type="hidden"])'), t = e.querySelector(".o-dialog__footer .o-btn:last-child"), n = t?.classList.contains("o-btn--destructive") ? e.querySelector(".o-dialog__footer .o-btn--outline") : null;
+  (s || n || t || e).focus();
+}
+function de(e, s, t) {
+  return async () => {
+    const n = e.querySelector(".o-dialog__footer .o-btn:last-child");
+    let o;
+    try {
+      const a = s?.();
+      a && typeof a.then == "function" && (n?.setAttribute("aria-busy", "true"), n && (n.disabled = !0)), o = await a;
+    } catch (a) {
+      o = !1, console.error(a);
+    } finally {
+      n?.removeAttribute("aria-busy"), n && (n.disabled = !1);
+    }
+    o !== !1 && t();
+  };
+}
+function wt({ size: e = "md", ...s } = {}) {
   const t = document.createElement("div");
   return t.className = `o-dialog o-dialog--${e}`, t.setAttribute("role", "dialog"), V(t, s);
 }
-function At({ size: e = "md", onPrimary: s, onClose: t, ...n } = {}) {
+function St({ size: e = "md", onPrimary: s, onClose: t, ...n } = {}) {
   const o = document.activeElement, a = document.createElement("dialog");
   a.className = `o-dialog o-dialog--${e}`;
   const r = () => {
@@ -515,16 +534,14 @@ function At({ size: e = "md", onPrimary: s, onClose: t, ...n } = {}) {
   };
   return a.addEventListener("close", () => {
     a.remove(), t?.(), o?.focus?.();
-  }), V(a, { ...n, onClose: r, onPrimary: () => {
-    s?.(), r();
-  } }), document.body.append(a), a.showModal(), r;
+  }), V(a, { ...n, onClose: r, onPrimary: de(a, s, r) }), document.body.append(a), a.showModal(), ce(a), r;
 }
-const Te = { destructive: "trash", warning: "triangle", info: "info" }, ce = (e, s) => (e.classList.add("o-alert-dialog", `o-alert-dialog--${s}`), e.querySelector(".o-dialog__header").insertAdjacentHTML("afterbegin", `<span class="o-alert-dialog__icon" aria-hidden="true">${k(Te[s])}</span>`), e);
-function wt({ tone: e = "destructive", title: s = "Delete JV-0142?", description: t = "This removes the voucher and its 3 lines. You can't undo this.", actionLabel: n = "Delete", cancelLabel: o = "Cancel" } = {}) {
+const Ce = { destructive: "trash", warning: "triangle", info: "info" }, ue = (e, s) => (e.classList.add("o-alert-dialog", `o-alert-dialog--${s}`), e.querySelector(".o-dialog__header").insertAdjacentHTML("afterbegin", `<span class="o-alert-dialog__icon" aria-hidden="true">${k(Ce[s])}</span>`), e);
+function Nt({ tone: e = "destructive", title: s = "Delete JV-0142?", description: t = "This removes the voucher and its 3 lines. You can't undo this.", actionLabel: n = "Delete", cancelLabel: o = "Cancel" } = {}) {
   const a = document.createElement("div");
-  return a.className = "o-dialog", a.setAttribute("role", "alertdialog"), V(a, { title: s, description: t, primaryLabel: n, cancelLabel: o, destructive: e === "destructive", closable: !1 }), ce(a, e);
+  return a.className = "o-dialog", a.setAttribute("role", "alertdialog"), V(a, { title: s, description: t, primaryLabel: n, cancelLabel: o, destructive: e === "destructive", closable: !1 }), ue(a, e);
 }
-function St({ tone: e = "destructive", title: s, description: t, actionLabel: n = "Delete", cancelLabel: o = "Cancel" } = {}) {
+function Dt({ tone: e = "destructive", title: s, description: t, actionLabel: n = "Delete", cancelLabel: o = "Cancel" } = {}) {
   return new Promise((a) => {
     const r = document.activeElement, l = document.createElement("dialog");
     l.className = "o-dialog", l.setAttribute("role", "alertdialog");
@@ -540,12 +557,12 @@ function St({ tone: e = "destructive", title: s, description: t, actionLabel: n 
       onPrimary: () => {
         i = !0, l.close();
       }
-    }), ce(l, e), l.addEventListener("close", () => {
+    }), ue(l, e), l.addEventListener("close", () => {
       l.remove(), r?.focus?.(), a(i);
     }), document.body.append(l), l.showModal(), l.querySelector(".o-dialog__footer .o-btn--outline")?.focus();
   });
 }
-function qe({ items: e = [{ label: "Edit", icon: "pencil" }, { label: "Duplicate", icon: "copy", shortcut: "Ctrl D" }, { label: "Export PDF", icon: "download" }, { divider: !0 }, { label: "Delete", icon: "trash", destructive: !0 }], label: s = "Actions" } = {}) {
+function He({ items: e = [{ label: "Edit", icon: "pencil" }, { label: "Duplicate", icon: "copy", shortcut: "Ctrl D" }, { label: "Export PDF", icon: "download" }, { divider: !0 }, { label: "Delete", icon: "trash", destructive: !0 }], label: s = "Actions" } = {}) {
   const t = document.createElement("div");
   return t.className = "o-menu", t.setAttribute("role", "menu"), t.setAttribute("aria-label", s), e.forEach((n) => {
     if (n.divider) {
@@ -560,13 +577,13 @@ function qe({ items: e = [{ label: "Edit", icon: "pencil" }, { label: "Duplicate
     }
     const o = document.createElement("div");
     if (o.className = `o-menu__item${n.destructive ? " o-menu__item--destructive" : ""}`, o.setAttribute("role", "menuitem"), o.tabIndex = -1, n.disabled && o.setAttribute("aria-disabled", "true"), o.innerHTML = `${n.icon ? k(n.icon) : ""}<span class="o-menu__label"><span>${n.label}</span>${n.description ? `<span class="o-menu__desc">${n.description}</span>` : ""}</span>`, n.shortcut) {
-      const a = ye({ keys: n.shortcut, size: "sm" });
+      const a = ke({ keys: n.shortcut, size: "sm" });
       o.append(a);
     }
     o._onSelect = n.onSelect, t.append(o);
   }), t;
 }
-function Nt(e, s = {}) {
+function qt(e, s = {}) {
   e.setAttribute("aria-haspopup", "menu"), e.setAttribute("aria-expanded", "false");
   let t = null;
   const n = () => [...t.querySelectorAll('.o-menu__item:not([aria-disabled="true"])')], o = (l = !0) => {
@@ -574,7 +591,7 @@ function Nt(e, s = {}) {
   }, a = (l) => {
     t && !t.contains(l.target) && !e.contains(l.target) && o(!1);
   }, r = (l = !0) => {
-    t = qe(s), t.classList.add("o-menu--floating"), document.body.append(t);
+    t = He(s), t.classList.add("o-menu--floating"), document.body.append(t);
     const i = e.getBoundingClientRect();
     t.style.top = `${i.bottom + window.scrollY + 4}px`, t.style.left = `${Math.min(i.left + window.scrollX, window.scrollX + document.documentElement.clientWidth - t.offsetWidth - 8)}px`, e.setAttribute("aria-expanded", "true");
     const c = n();
@@ -592,8 +609,8 @@ function Nt(e, s = {}) {
     l.key === "ArrowDown" && (l.preventDefault(), t || r(!0)), l.key === "ArrowUp" && (l.preventDefault(), t || r(!1));
   }), { close: o };
 }
-let Ce = 0;
-function He({
+let Pe = 0;
+function Fe({
   options: e = ["Zeta Fabrics", "Theta Dye Works", "Iota Textiles", "Kappa Accessories", "Lambda Packaging"],
   selection: s = "single",
   selected: t = ["Theta Dye Works"],
@@ -602,7 +619,7 @@ function He({
   label: a = "Options",
   onChange: r
 } = {}) {
-  const l = `o-opts-${++Ce}`, i = document.createElement("ul");
+  const l = `o-opts-${++Pe}`, i = document.createElement("ul");
   i.className = "o-options", i.id = l, i.setAttribute("role", "listbox"), i.setAttribute("aria-label", a), s === "multiple" && i.setAttribute("aria-multiselectable", "true");
   let c = new Set(t);
   const d = e.map((p) => typeof p == "string" ? { label: p, value: p } : { value: p.label, ...p }), u = () => {
@@ -622,7 +639,7 @@ function He({
     c = new Set(p), u();
   }, u(), i;
 }
-function Dt({
+function Tt({
   steps: e = [{ label: "Approval 1 · Merchandising", helper: "Approved by Rahim · 12 Jul", state: "complete" }, { label: "Approval 2 · Accounts", helper: "Waiting for Karim", state: "current" }, { label: "Approval 3 · Management", helper: "Not started", state: "upcoming" }],
   orientation: s = "horizontal",
   label: t = "Approval progress"
@@ -638,40 +655,38 @@ function Dt({
       <div class="o-step__text"><span class="o-step__label">${a.label}<span style="position:absolute;left:-9999px">, ${o[a.state]}</span></span>${a.helper ? `<span class="o-step__helper">${a.helper}</span>` : ""}</div>`, n.append(l);
   }), n;
 }
-const Pe = { created: "plus", updated: "pencil", approved: "check", rejected: "x" };
-function Tt({
+const Ie = { created: "plus", updated: "pencil", approved: "check", rejected: "x" };
+function Ct({
   items: e = [{ type: "approved", title: "Rahim approved the booking", meta: "Approval 1 of 3 · Today, 10:42" }, { type: "updated", title: "Sajal updated the booking · Rev. 1", meta: "Finish qty 10.76 → 12.00 kg · Yesterday, 16:05" }, { type: "rejected", title: "Karim rejected the booking", meta: "Reason: quantity mismatch · Yesterday, 11:20" }, { type: "created", title: "Sajal created the booking", meta: "08 Jul 2024, 09:15" }],
   label: s = "History"
 } = {}) {
   const t = document.createElement("ol");
-  return t.className = "o-timeline", t.setAttribute("aria-label", s), t.innerHTML = e.map((n) => `<li class="o-tl-item o-tl-item--${n.type}"><div class="o-tl-item__track"><span class="o-tl-item__dot" aria-hidden="true">${k(Pe[n.type])}</span><span class="o-tl-item__line"></span></div>
+  return t.className = "o-timeline", t.setAttribute("aria-label", s), t.innerHTML = e.map((n) => `<li class="o-tl-item o-tl-item--${n.type}"><div class="o-tl-item__track"><span class="o-tl-item__dot" aria-hidden="true">${k(Ie[n.type])}</span><span class="o-tl-item__line"></span></div>
     <div class="o-tl-item__text"><span class="o-tl-item__title">${n.title}</span>${n.meta ? `<span class="o-tl-item__meta">${n.meta}</span>` : ""}</div></li>`).join(""), t;
 }
-function qt({ title: e = "Bank details", description: s = "Payments are made from this account.", fields: t = [], columns: n = 1 } = {}) {
+function Ht({ title: e = "Bank details", description: s = "Payments are made from this account.", fields: t = [], columns: n = 1 } = {}) {
   const o = document.createElement("fieldset");
   o.className = "o-fieldset", o.innerHTML = `<legend class="o-fieldset__legend"><span class="o-fieldset__title">${e}</span>${s ? `<span class="o-fieldset__desc">${s}</span>` : ""}</legend><div class="o-fieldset__content"></div>`;
   const a = o.querySelector(".o-fieldset__content");
   return a.style.setProperty("--fs-cols", n), t.forEach((r) => a.append(r)), o;
 }
-function Ct({ size: e = "md", ...s } = {}) {
+function Pt({ size: e = "md", ...s } = {}) {
   const t = document.createElement("div");
   return t.className = `o-dialog o-sheet o-dialog--${e}`, t.setAttribute("role", "dialog"), V(t, { prefix: "o-sheet", ...s });
 }
-function Ht({ size: e = "md", onPrimary: s, onClose: t, ...n } = {}) {
+function Ft({ size: e = "md", onPrimary: s, onClose: t, ...n } = {}) {
   const o = document.activeElement, a = document.createElement("dialog");
   a.className = `o-dialog o-sheet o-dialog--${e}`;
   const r = () => a.close();
   return a.addEventListener("close", () => {
     a.remove(), t?.(), o?.focus?.();
-  }), V(a, { prefix: "o-sheet", ...n, onClose: r, onPrimary: () => {
-    s?.(), r();
-  } }), document.body.append(a), a.showModal(), r;
+  }), V(a, { prefix: "o-sheet", ...n, onClose: r, onPrimary: de(a, s, r) }), document.body.append(a), a.showModal(), ce(a), r;
 }
-function Fe({ items: e = ["Accounts & Finance", "Vouchers", "Journal vouchers"] } = {}) {
+function je({ items: e = ["Accounts & Finance", "Vouchers", "Journal vouchers"] } = {}) {
   const s = document.createElement("nav");
   return s.className = "o-breadcrumb", s.setAttribute("aria-label", "Breadcrumb"), s.innerHTML = `<ol>${e.map((t, n) => n < e.length - 1 ? `<li><a href="#">${t}</a>${k("chevronRight")}</li>` : `<li><span aria-current="page">${t}</span></li>`).join("")}</ol>`, s;
 }
-function Ie({ tabs: e = [{ label: "Lines", count: 3 }, { label: "Attachments", count: 2 }, { label: "Approval" }, { label: "History" }], selected: s = 0, onChange: t, label: n = "Sections" } = {}) {
+function Re({ tabs: e = [{ label: "Lines", count: 3 }, { label: "Attachments", count: 2 }, { label: "Approval" }, { label: "History" }], selected: s = 0, onChange: t, label: n = "Sections" } = {}) {
   const o = document.createElement("div");
   o.className = "o-tabs", o.setAttribute("role", "tablist"), o.setAttribute("aria-label", n);
   const a = (r, l) => {
@@ -689,7 +704,7 @@ function Ie({ tabs: e = [{ label: "Lines", count: 3 }, { label: "Attachments", c
     r.setAttribute("aria-selected", String(l === s)), r.tabIndex = l === s ? 0 : -1;
   }), o;
 }
-function Pt({
+function It({
   breadcrumb: e = ["Accounts & Finance", "Vouchers", "Journal vouchers", "JV-0142"],
   title: s = "Journal voucher JV-0142",
   status: t = "Draft",
@@ -702,7 +717,7 @@ function Pt({
   tabs: c = !0
 } = {}) {
   const d = document.createElement("header");
-  d.className = `o-page-header${c ? "" : " o-page-header--no-tabs"}`, e?.length && d.append(Fe({ items: e }));
+  d.className = `o-page-header${c ? "" : " o-page-header--no-tabs"}`, e?.length && d.append(je({ items: e }));
   const u = document.createElement("div");
   u.className = "o-page-header__row", u.innerHTML = `<div class="o-page-header__title-group"><h1 class="o-page-header__title">${s}</h1></div><div class="o-page-header__actions"></div>`, t && u.firstElementChild.append(B({ label: t, tone: n, size: "md" }));
   const p = u.lastElementChild;
@@ -714,9 +729,9 @@ function Pt({
     const f = document.createElement("p");
     f.className = "o-page-header__meta", f.textContent = o, d.append(f);
   }
-  return c && d.append(Ie(Array.isArray(c) ? { tabs: c } : {})), d;
+  return c && d.append(Re(Array.isArray(c) ? { tabs: c } : {})), d;
 }
-const je = [["home", "Home"], ["bank", "Accounts"], ["box", "Inventory"], ["cart", "Purchase"], ["users", "HR"], ["chart", "Reports"]], Re = [
+const Be = [["home", "Home"], ["bank", "Accounts"], ["box", "Inventory"], ["cart", "Purchase"], ["users", "HR"], ["chart", "Reports"]], Ve = [
   { label: "Dashboard" },
   { group: "Transactions" },
   { label: "Vouchers", open: !0, items: [{ label: "Journal voucher", count: 12 }, { label: "Payment voucher", current: !0 }, { label: "Receipt voucher" }, { label: "Contra voucher" }] },
@@ -724,7 +739,7 @@ const je = [["home", "Home"], ["bank", "Accounts"], ["box", "Inventory"], ["cart
   { group: "Ledger" },
   { group: "Reports" }
 ];
-function Ft({ brand: e = "Kestrel", product: s = "ERP", modules: t = je, activeModule: n = 1, title: o = "Accounts & Finance", nav: a = Re, collapsed: r = !1, onToggle: l } = {}) {
+function jt({ brand: e = "Kestrel", product: s = "ERP", modules: t = Be, activeModule: n = 1, title: o = "Accounts & Finance", nav: a = Ve, collapsed: r = !1, onToggle: l } = {}) {
   const i = document.createElement("aside");
   i.className = "o-sidebar", i.innerHTML = `<div class="o-sidebar__logo"><span class="o-sidebar__mark" aria-hidden="true">${e[0]}</span><span class="o-sidebar__name">${e} <span>${s}</span></span></div>
     <div class="o-sidebar__body"><nav class="o-sidebar__rail" aria-label="Modules">${t.map(([v, $], b) => `<button type="button" class="o-rail-item"${b === n ? ' aria-current="true"' : ""}>${k(v)}<span>${$}</span></button>`).join("")}</nav>
@@ -765,7 +780,7 @@ function Ft({ brand: e = "Kestrel", product: s = "ERP", modules: t = je, activeM
     i.querySelectorAll(".o-rail-item").forEach(($) => $.removeAttribute("aria-current")), v.setAttribute("aria-current", "true");
   })), i;
 }
-function It({ placeholder: e = "Search vouchers, ledgers, parties…", notifications: s = 12, name: t = "Sajal Ahmed", role: n = "Accountant" } = {}) {
+function Rt({ placeholder: e = "Search vouchers, ledgers, parties…", notifications: s = 12, name: t = "Sajal Ahmed", role: n = "Accountant" } = {}) {
   const o = document.createElement("header");
   o.className = "o-header";
   const a = t.split(" ").map((c) => c[0]).join("").slice(0, 2).toUpperCase();
@@ -785,8 +800,8 @@ function It({ placeholder: e = "Search vouchers, ledgers, parties…", notificat
     (c.ctrlKey || c.metaKey) && c.key.toLowerCase() === "k" && o.isConnected && (c.preventDefault(), i.focus());
   }), o;
 }
-let Be = 0;
-function jt({
+let Ue = 0;
+function Bt({
   label: e = "Party",
   options: s = ["Zeta Fabrics", "Theta Dye Works", "Iota Textiles", "Kappa Accessories", "Lambda Packaging", "Mu Trims", "Nu Labels"],
   value: t = "",
@@ -798,7 +813,7 @@ function jt({
   onChange: i,
   onAddNew: c
 } = {}) {
-  const d = `o-combo-${++Be}`, u = document.createElement("div");
+  const d = `o-combo-${++Ue}`, u = document.createElement("div");
   u.className = `o-field o-combobox${a !== "default" ? ` o-field--${a}` : ""}`;
   const p = a === "disabled" || a === "readonly";
   u.innerHTML = `<label class="o-field__label" for="${d}">${e}${r ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}</label>
@@ -807,7 +822,7 @@ function jt({
     ${o ? `<span class="o-field__helper">${o}</span>` : ""}`;
   const f = u.querySelector("input"), v = u.querySelector(".o-combobox__control");
   let $ = t, b = -1;
-  const m = He({ options: s, selected: t ? [t] : [], label: e, addNewLabel: "", onChange: (g) => x(g) });
+  const m = Fe({ options: s, selected: t ? [t] : [], label: e, addNewLabel: "", onChange: (g) => x(g) });
   m.classList.add("o-options--floating", "o-combobox__list"), m.hidden = !0, f.setAttribute("aria-controls", m.id), u.append(m);
   const h = () => [...m.querySelectorAll(".o-option")], _ = (g) => {
     const N = h();
@@ -842,14 +857,14 @@ function jt({
     g.target === v && (g.preventDefault(), f.focus());
   }), u;
 }
-let Ve = 0;
-const X = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], Ue = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], C = (e, s) => e && s && e.toDateString() === s.toDateString(), R = (e) => e ? `${String(e.getDate()).padStart(2, "0")}/${String(e.getMonth() + 1).padStart(2, "0")}/${e.getFullYear()}` : "", Ye = (e) => {
+let Ye = 0;
+const X = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], Oe = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"], C = (e, s) => e && s && e.toDateString() === s.toDateString(), R = (e) => e ? `${String(e.getDate()).padStart(2, "0")}/${String(e.getMonth() + 1).padStart(2, "0")}/${e.getFullYear()}` : "", ze = (e) => {
   const s = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(e.trim());
   if (!s) return null;
   const t = new Date(+s[3], +s[2] - 1, +s[1]);
   return t.getMonth() === +s[2] - 1 ? t : null;
 };
-function Oe({ type: e = "single", value: s = null, month: t = null, min: n = null, max: o = null, today: a = /* @__PURE__ */ new Date(), showFooter: r = !0, onChange: l } = {}) {
+function We({ type: e = "single", value: s = null, month: t = null, min: n = null, max: o = null, today: a = /* @__PURE__ */ new Date(), showFooter: r = !0, onChange: l } = {}) {
   const i = document.createElement("div");
   i.className = "o-calendar";
   let c = e === "range" ? s || [null, null] : s;
@@ -861,7 +876,7 @@ function Oe({ type: e = "single", value: s = null, month: t = null, min: n = nul
       <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-nav="-1" aria-label="Previous month">${k("chevronLeft")}</button>
       <span class="o-calendar__title" aria-live="polite">${X[h]} ${m}</span>
       <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-nav="1" aria-label="Next month">${k("chevronRight")}</button></div>
-      <table class="o-calendar__grid" role="grid" aria-label="${X[h]} ${m}"><thead><tr>${Ue.map((x) => `<th scope="col" abbr="${x}">${x}</th>`).join("")}</tr></thead><tbody>
+      <table class="o-calendar__grid" role="grid" aria-label="${X[h]} ${m}"><thead><tr>${Oe.map((x) => `<th scope="col" abbr="${x}">${x}</th>`).join("")}</tr></thead><tbody>
       ${[0, 1, 2, 3, 4, 5].map((x) => `<tr>${M.slice(x * 7, x * 7 + 7).map((g) => {
       const N = C(g, E) || C(g, y), S = E && y && g > E && g < y, L = ["o-calendar__day", g.getMonth() !== h && "is-outside", N && "is-selected", S && "is-in-range", C(g, E) && y && "is-range-start", C(g, y) && "is-range-end", C(g, a) && "is-today"].filter(Boolean).join(" ");
       return `<td role="gridcell" class="${S || y && (C(g, E) || C(g, y)) ? "o-calendar__cell--range" : ""}${C(g, E) && y ? " is-start" : ""}${C(g, y) ? " is-end" : ""}"><button type="button" class="${L}" data-date="${g.toISOString()}" tabindex="${C(g, p) ? 0 : -1}" aria-pressed="${N}"${f(g) ? " disabled" : ""} aria-label="${g.getDate()} ${X[g.getMonth()]} ${g.getFullYear()}">${g.getDate()}</button></td>`;
@@ -888,8 +903,8 @@ function Oe({ type: e = "single", value: s = null, month: t = null, min: n = nul
     c = b, v();
   }, v(), i;
 }
-function Rt({ label: e = "Date", value: s = null, placeholder: t = "DD/MM/YYYY", helper: n = "", state: o = "default", required: a = !1, min: r = null, max: l = null, today: i, onChange: c } = {}) {
-  const d = `o-date-${++Ve}`, u = document.createElement("div");
+function Vt({ label: e = "Date", value: s = null, placeholder: t = "DD/MM/YYYY", helper: n = "", state: o = "default", required: a = !1, min: r = null, max: l = null, today: i, onChange: c } = {}) {
+  const d = `o-date-${++Ye}`, u = document.createElement("div");
   u.className = `o-field o-date-picker${o !== "default" ? ` o-field--${o}` : ""}`;
   const p = o === "disabled" || o === "readonly";
   u.innerHTML = `<label class="o-field__label" for="${d}">${e}${a ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}</label>
@@ -900,7 +915,7 @@ function Rt({ label: e = "Date", value: s = null, placeholder: t = "DD/MM/YYYY",
   let b = s;
   const m = document.createElement("div");
   m.className = "o-date-picker__popover", m.setAttribute("role", "dialog"), m.setAttribute("aria-label", `Choose ${e.toLowerCase()}`), m.hidden = !0;
-  const h = Oe({ value: b, min: r, max: l, today: i, onChange: (x) => {
+  const h = We({ value: b, min: r, max: l, today: i, onChange: (x) => {
     _(x), x && (E(), f.focus());
   } });
   m.append(h), u.append(m);
@@ -922,11 +937,11 @@ function Rt({ label: e = "Date", value: s = null, placeholder: t = "DD/MM/YYYY",
       _(null);
       return;
     }
-    const x = Ye(f.value), g = !x || r && x < r || l && x > l;
+    const x = ze(f.value), g = !x || r && x < r || l && x > l;
     u.classList.toggle("o-field--error", !!g), f.toggleAttribute("aria-invalid", !!g), $.hidden = !g && !n, $.textContent = g ? x ? y() : "Use DD/MM/YYYY, for example 05/11/2026" : n, g || _(x);
   }), u;
 }
-let ze = 0;
+let Je = 0;
 const J = (e) => e >= 1048576 ? `${(e / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(e / 1024))} KB`;
 function W({ name: e = "Rahman_invoice_Nov.pdf", bytes: s = 2097152, progress: t = 50, state: n = "uploading", error: o = "Upload failed. Check your connection and try again.", retry: a = !0, onRemove: r, onRetry: l } = {}) {
   const i = document.createElement("li");
@@ -942,8 +957,8 @@ function W({ name: e = "Rahman_invoice_Nov.pdf", bytes: s = 2097152, progress: t
     r?.(), i.remove();
   }), i.querySelector('[data-act="retry"]')?.addEventListener("click", () => l?.()), i;
 }
-function Bt({ label: e = "Attachments", helper: s = "PDF, JPG, PNG, XLSX up to 10 MB each", accept: t = ".pdf,.jpg,.jpeg,.png,.xlsx", maxBytes: n = 10485760, multiple: o = !0, state: a = "default", error: r = "", files: l = [], onFiles: i } = {}) {
-  const c = `o-upload-${++ze}`, d = document.createElement("div");
+function Ut({ label: e = "Attachments", helper: s = "PDF, JPG, PNG, XLSX up to 10 MB each", accept: t = ".pdf,.jpg,.jpeg,.png,.xlsx", maxBytes: n = 10485760, multiple: o = !0, state: a = "default", error: r = "", files: l = [], onFiles: i } = {}) {
+  const c = `o-upload-${++Je}`, d = document.createElement("div");
   d.className = "o-file-upload", d.innerHTML = `${e ? `<span class="o-field__label" id="${c}-label">${e}</span>` : ""}
     <label class="o-drop-zone o-drop-zone--${a}" for="${c}">
       <input id="${c}" type="file" class="o-drop-zone__input" accept="${t}"${o ? " multiple" : ""}${a === "disabled" ? " disabled" : ""}${e ? ` aria-labelledby="${c}-label ${c}-text"` : ""} aria-describedby="${c}-help">
@@ -972,81 +987,81 @@ function le({ size: e = "md", type: s = "image", src: t = "", alt: n = "Fabric s
   const l = document.createElement(r ? "button" : "span");
   return l.className = `o-thumb o-thumb--${e} o-thumb--${s}${a ? " is-selected" : ""}`, r && (l.type = "button", l.addEventListener("click", r), l.setAttribute("aria-pressed", String(a))), s === "image" ? l.innerHTML = `<img src="${t}" alt="${n}" loading="lazy">` : s === "count" ? (l.innerHTML = `<span>+${o}</span>`, l.setAttribute("aria-label", `${o} more images`)) : (l.innerHTML = k("image"), l.setAttribute("aria-label", "No image"), r || l.setAttribute("role", "img")), l;
 }
-function Vt({ images: e = [], max: s = 4, size: t = "md", onOpen: n } = {}) {
+function Yt({ images: e = [], max: s = 4, size: t = "md", onOpen: n } = {}) {
   const o = document.createElement("div");
   return o.className = "o-thumb-group", e.slice(0, s).forEach((a, r) => o.append(le({ size: t, src: a.src, alt: a.alt, onClick: n ? () => n(r) : void 0 }))), e.length > s && o.append(le({ size: t, type: "count", count: e.length - s, onClick: n ? () => n(s) : void 0 })), o;
 }
-const We = "http://www.w3.org/2000/svg", j = (e) => `var(--chart-${e % 5 + 1})`, z = (e) => `৳ ${Math.round(e).toLocaleString("en-IN")}`, K = (e) => Math.abs(e) >= 1e7 ? `৳ ${+(e / 1e7).toFixed(1)}Cr` : Math.abs(e) >= 1e5 ? `৳ ${+(e / 1e5).toFixed(0)}L` : Math.abs(e) >= 1e3 ? `৳ ${+(e / 1e3).toFixed(0)}K` : `৳ ${e}`, Je = (e) => {
+const Ke = "http://www.w3.org/2000/svg", j = (e) => `var(--chart-${e % 5 + 1})`, z = (e) => `৳ ${Math.round(e).toLocaleString("en-IN")}`, K = (e) => Math.abs(e) >= 1e7 ? `৳ ${+(e / 1e7).toFixed(1)}Cr` : Math.abs(e) >= 1e5 ? `৳ ${+(e / 1e5).toFixed(0)}L` : Math.abs(e) >= 1e3 ? `৳ ${+(e / 1e3).toFixed(0)}K` : `৳ ${e}`, Ze = (e) => {
   if (e <= 0) return 1;
   const s = 10 ** Math.floor(Math.log10(e)), t = e / s;
   return (t <= 1 ? 1 : t <= 2 ? 2 : t <= 2.5 ? 2.5 : t <= 5 ? 5 : 10) * s;
 };
-function de({ label: e = "Income", color: s = 0, shape: t = "square" } = {}) {
+function pe({ label: e = "Income", color: s = 0, shape: t = "square" } = {}) {
   const n = document.createElement("li");
   return n.className = "o-legend__item", n.innerHTML = `<span class="o-legend__mark o-legend__mark--${t}" style="background:${j(s)}" aria-hidden="true"></span>${e}`, n;
 }
-function Ke({ items: e = [], shape: s = "square" } = {}) {
+function Xe({ items: e = [], shape: s = "square" } = {}) {
   const t = document.createElement("ul");
-  return t.className = "o-legend", e.forEach((n, o) => t.append(de({ label: n, color: o, shape: s }))), t;
+  return t.className = "o-legend", e.forEach((n, o) => t.append(pe({ label: n, color: o, shape: s }))), t;
 }
-function Ze({ title: e = "Nov 2026", rows: s = [{ name: "Income", value: 88e5 }, { name: "Expense", value: 64e5 }], format: t = z } = {}) {
+function Ge({ title: e = "Nov 2026", rows: s = [{ name: "Income", value: 88e5 }, { name: "Expense", value: 64e5 }], format: t = z } = {}) {
   const n = document.createElement("div");
   return n.className = "o-chart-tooltip", n.innerHTML = `<span class="o-chart-tooltip__title">${e}</span>${s.map((o, a) => `<span class="o-chart-tooltip__row"><span class="o-chart-tooltip__dot" style="background:${j(o.color ?? a)}"></span><span class="o-chart-tooltip__name">${o.name}</span><span class="o-chart-tooltip__value">${t(o.value)}</span></span>`).join("")}`, n;
 }
-const q = (e, s = {}) => {
-  const t = document.createElementNS(We, e);
+const T = (e, s = {}) => {
+  const t = document.createElementNS(Ke, e);
   return Object.entries(s).forEach(([n, o]) => t.setAttribute(n, o)), t;
 };
 function ee({ kind: e, labels: s, series: t, title: n, height: o, format: a, axisFormat: r, stacked: l, legend: i }) {
-  const d = o, u = { t: 12, r: 12, b: 28, l: 56 }, p = 600 - u.l - u.r, f = d - u.t - u.b, v = s.map((L, T) => t.reduce((A, w) => A + w.values[T], 0)), $ = Je(Math.max(...l ? v : t.flatMap((L) => L.values))), b = (L) => u.t + f - L / $ * f, m = p / s.length, h = document.createElement("figure");
+  const d = o, u = { t: 12, r: 12, b: 28, l: 56 }, p = 600 - u.l - u.r, f = d - u.t - u.b, v = s.map((L, q) => t.reduce((A, w) => A + w.values[q], 0)), $ = Ze(Math.max(...l ? v : t.flatMap((L) => L.values))), b = (L) => u.t + f - L / $ * f, m = p / s.length, h = document.createElement("figure");
   h.className = "o-chart", n && (h.innerHTML = `<figcaption class="o-chart__title">${n}</figcaption>`);
   const _ = document.createElement("div");
   _.className = "o-chart__plot";
-  const M = q("svg", { viewBox: `0 0 600 ${d}`, role: "img", "aria-label": `${n || "Chart"}: ${t.map((L) => L.name).join(", ")} by ${s[0]} to ${s[s.length - 1]}` });
+  const M = T("svg", { viewBox: `0 0 600 ${d}`, role: "img", "aria-label": `${n || "Chart"}: ${t.map((L) => L.name).join(", ")} by ${s[0]} to ${s[s.length - 1]}` });
   for (let L = 0; L <= 4; L++) {
-    const T = $ / 4 * L, A = b(T);
-    M.append(q("line", { x1: u.l, x2: 600 - u.r, y1: A, y2: A, class: L ? "o-chart__grid" : "o-chart__axis" }));
-    const w = q("text", { x: u.l - 8, y: A + 4, "text-anchor": "end", class: "o-chart__label" });
-    w.textContent = r(T), M.append(w);
+    const q = $ / 4 * L, A = b(q);
+    M.append(T("line", { x1: u.l, x2: 600 - u.r, y1: A, y2: A, class: L ? "o-chart__grid" : "o-chart__axis" }));
+    const w = T("text", { x: u.l - 8, y: A + 4, "text-anchor": "end", class: "o-chart__label" });
+    w.textContent = r(q), M.append(w);
   }
-  s.forEach((L, T) => {
-    const A = q("text", { x: u.l + m * T + m / 2, y: d - 8, "text-anchor": "middle", class: "o-chart__label" });
+  s.forEach((L, q) => {
+    const A = T("text", { x: u.l + m * q + m / 2, y: d - 8, "text-anchor": "middle", class: "o-chart__label" });
     A.textContent = L, M.append(A);
   });
   const E = (L) => u.l + m * L + m / 2;
   if (e === "bar") {
     const L = Math.min(m * 0.6, l || t.length === 1 ? 32 : 18 * t.length);
-    s.forEach((T, A) => {
+    s.forEach((q, A) => {
       let w = 0;
       t.forEach((H, F) => {
-        const I = H.values[A], U = l ? L : L / t.length, ue = l ? E(A) - L / 2 : E(A) - L / 2 + F * U, ne = b(l ? w + I : I), Z = b(l ? w : 0), pe = !l || F === t.length - 1, me = Math.max(0, Z - ne), P = pe ? Math.min(3, me) : 0, be = l ? U : U - 2;
-        M.append(q("path", { d: `M${ue},${Z}V${ne + P}q0,-${P} ${P},-${P}h${be - 2 * P}q${P},0 ${P},${P}V${Z}Z`, style: `fill:${j(F)}`, class: "o-chart__bar" })), w += I;
+        const I = H.values[A], U = l ? L : L / t.length, me = l ? E(A) - L / 2 : E(A) - L / 2 + F * U, ne = b(l ? w + I : I), Z = b(l ? w : 0), be = !l || F === t.length - 1, he = Math.max(0, Z - ne), P = be ? Math.min(3, he) : 0, fe = l ? U : U - 2;
+        M.append(T("path", { d: `M${me},${Z}V${ne + P}q0,-${P} ${P},-${P}h${fe - 2 * P}q${P},0 ${P},${P}V${Z}Z`, style: `fill:${j(F)}`, class: "o-chart__bar" })), w += I;
       });
     });
   } else {
-    const L = s.map(() => 0), T = t.map((A) => A.values.map((w, H) => l ? L[H] += w : w));
-    T.forEach((A, w) => {
+    const L = s.map(() => 0), q = t.map((A) => A.values.map((w, H) => l ? L[H] += w : w));
+    q.forEach((A, w) => {
       const H = A.map((F, I) => `${E(I)},${b(F)}`);
       if (e === "area") {
-        const F = l && w ? T[w - 1].map((I, U) => `${E(U)},${b(I)}`).reverse() : [`${E(A.length - 1)},${b(0)}`, `${E(0)},${b(0)}`];
-        M.append(q("polygon", { points: [...H, ...F].join(" "), style: `fill:${j(w)}`, class: "o-chart__area" }));
+        const F = l && w ? q[w - 1].map((I, U) => `${E(U)},${b(I)}`).reverse() : [`${E(A.length - 1)},${b(0)}`, `${E(0)},${b(0)}`];
+        M.append(T("polygon", { points: [...H, ...F].join(" "), style: `fill:${j(w)}`, class: "o-chart__area" }));
       }
-      M.append(q("polyline", { points: H.join(" "), style: `stroke:${j(w)}`, class: "o-chart__line" }));
+      M.append(T("polyline", { points: H.join(" "), style: `stroke:${j(w)}`, class: "o-chart__line" }));
     });
   }
-  const y = q("line", { y1: u.t, y2: u.t + f, class: "o-chart__hover", visibility: "hidden" });
+  const y = T("line", { y1: u.t, y2: u.t + f, class: "o-chart__hover", visibility: "hidden" });
   M.append(y);
-  const x = t.map((L, T) => {
-    const A = q("circle", { r: 4, style: `fill:${j(T)}`, class: "o-chart__dot", visibility: "hidden" });
+  const x = t.map((L, q) => {
+    const A = T("circle", { r: 4, style: `fill:${j(q)}`, class: "o-chart__dot", visibility: "hidden" });
     return M.append(A), A;
   });
   _.append(M);
   const g = document.createElement("div");
   g.className = "o-chart__tip", g.hidden = !0, _.append(g);
   const N = (L) => {
-    g.replaceChildren(Ze({ title: s[L], rows: t.map((A, w) => ({ name: A.name, value: A.values[L], color: w })), format: a })), g.hidden = !1;
-    const T = E(L) / 600 * _.clientWidth;
-    if (g.style.left = `${Math.min(T + 12, _.clientWidth - 210)}px`, e !== "bar") {
+    g.replaceChildren(Ge({ title: s[L], rows: t.map((A, w) => ({ name: A.name, value: A.values[L], color: w })), format: a })), g.hidden = !1;
+    const q = E(L) / 600 * _.clientWidth;
+    if (g.style.left = `${Math.min(q + 12, _.clientWidth - 210)}px`, e !== "bar") {
       y.setAttribute("x1", E(L)), y.setAttribute("x2", E(L)), y.setAttribute("visibility", "visible");
       let A = 0;
       x.forEach((w, H) => {
@@ -1057,25 +1072,25 @@ function ee({ kind: e, labels: s, series: t, title: n, height: o, format: a, axi
     g.hidden = !0, y.setAttribute("visibility", "hidden"), x.forEach((L) => L.setAttribute("visibility", "hidden"));
   };
   return _.addEventListener("mousemove", (L) => {
-    const T = M.getBoundingClientRect(), A = (L.clientX - T.left) / T.width * 600, w = Math.floor((A - u.l) / m);
+    const q = M.getBoundingClientRect(), A = (L.clientX - q.left) / q.width * 600, w = Math.floor((A - u.l) / m);
     w >= 0 && w < s.length ? N(w) : S();
-  }), _.addEventListener("mouseleave", S), h.append(_), t.length > 1 && h.append(Ke({ items: t.map((L) => L.name), shape: e === "line" ? "line" : "square" })), h.append(Xe(s, t, a)), h;
+  }), _.addEventListener("mouseleave", S), h.append(_), t.length > 1 && h.append(Xe({ items: t.map((L) => L.name), shape: e === "line" ? "line" : "square" })), h.append(Qe(s, t, a)), h;
 }
-function Xe(e, s, t) {
+function Qe(e, s, t) {
   const n = document.createElement("table");
   return n.className = "o-chart__data", n.innerHTML = `<thead><tr><th scope="col">Period</th>${s.map((o) => `<th scope="col">${o.name}</th>`).join("")}</tr></thead><tbody>${e.map((o, a) => `<tr><th scope="row">${o}</th>${s.map((r) => `<td>${t(r.values[a])}</td>`).join("")}</tr>`).join("")}</tbody>`, n;
 }
 const te = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], O = { name: "Income", values: [62e5, 71e5, 66e5, 79e5, 88e5, 83e5] }, ae = { name: "Expense", values: [51e5, 54e5, 59e5, 61e5, 64e5, 6e6] };
-function Ut({ type: e = "simple", labels: s = te, series: t = e === "simple" ? [O] : [O, ae], title: n = "", height: o = 240, format: a = z, axisFormat: r = K } = {}) {
+function Ot({ type: e = "simple", labels: s = te, series: t = e === "simple" ? [O] : [O, ae], title: n = "", height: o = 240, format: a = z, axisFormat: r = K } = {}) {
   return ee({ kind: "bar", labels: s, series: t, title: n, height: o, format: a, axisFormat: r, stacked: e === "stacked", legend: !0 });
 }
-function Yt({ labels: e = te, series: s = [O, ae], title: t = "", height: n = 240, format: o = z, axisFormat: a = K } = {}) {
+function zt({ labels: e = te, series: s = [O, ae], title: t = "", height: n = 240, format: o = z, axisFormat: a = K } = {}) {
   return ee({ kind: "line", labels: e, series: s, title: t, height: n, format: o, axisFormat: a, stacked: !1, legend: !0 });
 }
-function Ot({ type: e = "simple", labels: s = te, series: t = e === "simple" ? [O] : [O, ae], title: n = "", height: o = 240, format: a = z, axisFormat: r = K } = {}) {
+function Wt({ type: e = "simple", labels: s = te, series: t = e === "simple" ? [O] : [O, ae], title: n = "", height: o = 240, format: a = z, axisFormat: r = K } = {}) {
   return ee({ kind: "area", labels: s, series: t, title: n, height: o, format: a, axisFormat: r, stacked: e === "stacked", legend: !0 });
 }
-function zt({
+function Jt({
   data: e = [{ name: "Fabric", value: 42e5 }, { name: "Trims", value: 16e5 }, { name: "Wash", value: 11e5 }, { name: "Print", value: 8e5 }, { name: "Other", value: 5e5 }],
   centerLabel: s = "Total cost",
   title: t = "",
@@ -1085,35 +1100,35 @@ function zt({
 } = {}) {
   const r = e.reduce((m, h) => m + h.value, 0), l = document.createElement("figure");
   l.className = `o-chart o-donut o-donut--${n}`, t && (l.innerHTML = `<figcaption class="o-chart__title">${t}</figcaption>`);
-  const i = 70, c = 48, d = 80, u = q("svg", { viewBox: "0 0 160 160", role: "img", "aria-label": `${t || s}: ${e.map((m) => `${m.name} ${Math.round(m.value / r * 100)}%`).join(", ")}` });
+  const i = 70, c = 48, d = 80, u = T("svg", { viewBox: "0 0 160 160", role: "img", "aria-label": `${t || s}: ${e.map((m) => `${m.name} ${Math.round(m.value / r * 100)}%`).join(", ")}` });
   let p = -Math.PI / 2;
   e.forEach((m, h) => {
-    const _ = m.value / r * Math.PI * 2, M = p + _, E = _ > Math.PI ? 1 : 0, y = (N, S) => `${d + N * Math.cos(S)},${d + N * Math.sin(S)}`, x = q("path", { d: `M${y(i, p)}A${i},${i} 0 ${E} 1 ${y(i, M)}L${y(c, M)}A${c},${c} 0 ${E} 0 ${y(c, p)}Z`, style: `fill:${j(h)}`, class: "o-donut__seg" }), g = q("title");
+    const _ = m.value / r * Math.PI * 2, M = p + _, E = _ > Math.PI ? 1 : 0, y = (N, S) => `${d + N * Math.cos(S)},${d + N * Math.sin(S)}`, x = T("path", { d: `M${y(i, p)}A${i},${i} 0 ${E} 1 ${y(i, M)}L${y(c, M)}A${c},${c} 0 ${E} 0 ${y(c, p)}Z`, style: `fill:${j(h)}`, class: "o-donut__seg" }), g = T("title");
     g.textContent = `${m.name}: ${o(m.value)} (${Math.round(m.value / r * 100)}%)`, x.append(g), u.append(x), p = M;
   });
-  const f = q("text", { x: d, y: d - 4, "text-anchor": "middle", class: "o-donut__label" });
+  const f = T("text", { x: d, y: d - 4, "text-anchor": "middle", class: "o-donut__label" });
   f.textContent = s;
-  const v = q("text", { x: d, y: d + 16, "text-anchor": "middle", class: "o-donut__value" });
+  const v = T("text", { x: d, y: d + 16, "text-anchor": "middle", class: "o-donut__value" });
   v.textContent = a(r), u.append(f, v);
   const $ = document.createElement("div");
   $.className = "o-donut__body", $.append(u);
   const b = document.createElement("ul");
   return b.className = "o-legend o-legend--list", e.forEach((m, h) => {
-    const _ = de({ label: m.name, color: h });
+    const _ = pe({ label: m.name, color: h });
     _.insertAdjacentHTML("beforeend", `<span class="o-legend__value">${Math.round(m.value / r * 100)}%</span>`), b.append(_);
   }), $.append(b), l.append($), l;
 }
-function Wt({ content: e = "", height: s = 200, width: t = "", orientation: n = "vertical", label: o = "Scrollable content" } = {}) {
+function Kt({ content: e = "", height: s = 200, width: t = "", orientation: n = "vertical", label: o = "Scrollable content" } = {}) {
   const a = document.createElement("div");
   return a.className = `o-scroll-area o-scroll-area--${n}`, a.tabIndex = 0, a.setAttribute("role", "region"), a.setAttribute("aria-label", o), s && (a.style.maxHeight = typeof s == "number" ? `${s}px` : s), t && (a.style.maxWidth = typeof t == "number" ? `${t}px` : t), typeof e == "string" ? a.innerHTML = e : a.append(e), a;
 }
-let Ge = 0;
-const Qe = [
+let et = 0;
+const tt = [
   { group: "Go to", items: [{ label: "Journal vouchers", icon: "inbox", description: "Accounts › Vouchers" }, { label: "Fabric booking", icon: "box", description: "Sample booking" }, { label: "Parties", icon: "users", description: "Masters" }] },
   { group: "Actions", items: [{ label: "New journal voucher", icon: "plus", shortcut: "N" }, { label: "Export trial balance", icon: "download" }] }
 ];
-function et({ groups: e = Qe, placeholder: s = "Search pages and actions…", onSelect: t, onClose: n } = {}) {
-  const o = `o-cmd-${++Ge}`, a = document.createElement("div");
+function at({ groups: e = tt, placeholder: s = "Search pages and actions…", onSelect: t, onClose: n } = {}) {
+  const o = `o-cmd-${++et}`, a = document.createElement("div");
   a.className = "o-command", a.innerHTML = `<div class="o-command__search">${k("search")}<input id="${o}" role="combobox" aria-expanded="true" aria-controls="${o}-list" aria-autocomplete="list" autocomplete="off" placeholder="${s}" aria-label="Search"><kbd class="o-kbd">Esc</kbd></div>
     <div class="o-menu__divider"></div><div class="o-command__list" id="${o}-list" role="listbox" aria-label="Results"></div>`;
   const r = a.querySelector("input"), l = a.querySelector(".o-command__list");
@@ -1147,11 +1162,11 @@ function et({ groups: e = Qe, placeholder: s = "Search pages and actions…", on
     r.value = p, u();
   }, u(), a;
 }
-function tt({ onSelect: e, ...s } = {}) {
+function nt({ onSelect: e, ...s } = {}) {
   const t = document.activeElement, n = document.createElement("dialog");
   n.className = "o-command-dialog", n.setAttribute("aria-label", "Command menu");
   const o = () => n.close();
-  return n.append(et({ ...s, onClose: o, onSelect: (a) => {
+  return n.append(at({ ...s, onClose: o, onSelect: (a) => {
     o(), e?.(a);
   } })), n.addEventListener("close", () => {
     n.remove(), t?.focus?.();
@@ -1159,19 +1174,19 @@ function tt({ onSelect: e, ...s } = {}) {
     a.target === n && o();
   }), document.body.append(n), n.showModal(), n.querySelector("input").focus(), o;
 }
-function Jt(e = {}) {
+function Zt(e = {}) {
   const s = (t) => {
-    (t.ctrlKey || t.metaKey) && t.key.toLowerCase() === "k" && !document.querySelector(".o-command-dialog") && (t.preventDefault(), tt(e));
+    (t.ctrlKey || t.metaKey) && t.key.toLowerCase() === "k" && !document.querySelector(".o-command-dialog") && (t.preventDefault(), nt(e));
   };
   return document.addEventListener("keydown", s), () => document.removeEventListener("keydown", s);
 }
-const at = [
+const ot = [
   { title: "Fabric booking PRMK2FB1 is waiting for your approval", description: "Approval 1 of 3", time: "2 min ago", read: !1 },
   { title: "Karim rejected JV-0142", description: "Reason: quantity mismatch", time: "1 h ago", read: !1 },
   { title: "October period was closed", description: "By Accounts", time: "Yesterday", read: !0 },
   { title: "Trial balance export is ready", description: "trial-balance-nov.xlsx", time: "2 days ago", read: !0 }
 ];
-function nt({ title: e, description: s = "", time: t = "", read: n = !1, onClick: o } = {}) {
+function st({ title: e, description: s = "", time: t = "", read: n = !1, onClick: o } = {}) {
   const a = document.createElement("li");
   return a.innerHTML = `<button type="button" class="o-notice${n ? " is-read" : ""}"><span class="o-notice__dot" aria-hidden="true"></span>
     <span class="o-notice__text"><span class="o-notice__title">${n ? "" : '<span class="o-visually-hidden">Unread: </span>'}${e}</span>${s ? `<span class="o-notice__desc">${s}</span>` : ""}</span>
@@ -1179,7 +1194,7 @@ function nt({ title: e, description: s = "", time: t = "", read: n = !1, onClick
     a.querySelector("button").classList.add("is-read"), a.querySelector(".o-visually-hidden")?.remove(), o?.();
   }), a;
 }
-function Kt({ items: e = at, onChange: s } = {}) {
+function Xt({ items: e = ot, onChange: s } = {}) {
   const t = document.createElement("section");
   t.className = "o-notifications", t.setAttribute("aria-label", "Notifications");
   const n = () => t.querySelectorAll(".o-notice:not(.is-read)").length;
@@ -1187,7 +1202,7 @@ function Kt({ items: e = at, onChange: s } = {}) {
   const o = t.querySelector("header button");
   if (e.length) {
     const r = document.createElement("ul");
-    r.className = "o-notifications__list", e.forEach((l) => r.append(nt({ ...l, onClick: () => {
+    r.className = "o-notifications__list", e.forEach((l) => r.append(st({ ...l, onClick: () => {
       l.onClick?.(), a();
     } }))), t.append(r);
   } else
@@ -1200,7 +1215,7 @@ function Kt({ items: e = at, onChange: s } = {}) {
   }), a(), t;
 }
 const G = (e, s, t) => `<button type="button" class="o-btn o-btn--outline o-btn--icon ${e}" aria-label="${t}">${k(s)}</button>`;
-function ot({ images: e = [], index: s = 0, title: t = "Images", onClose: n } = {}) {
+function rt({ images: e = [], index: s = 0, title: t = "Images", onClose: n } = {}) {
   const o = document.createElement("div");
   o.className = "o-dialog o-lightbox", o.setAttribute("role", "dialog"), o.setAttribute("aria-label", t);
   let a = s;
@@ -1217,10 +1232,10 @@ function ot({ images: e = [], index: s = 0, title: t = "Images", onClose: n } = 
     r && (c.key === "ArrowLeft" && i(a - 1), c.key === "ArrowRight" && i(a + 1));
   }), e.length && i(a), o;
 }
-function Zt(e = {}) {
+function Gt(e = {}) {
   const s = document.activeElement, t = document.createElement("dialog");
   t.className = "o-lightbox-dialog", t.setAttribute("aria-label", e.title || "Images");
-  const n = () => t.close(), o = ot({ ...e, onClose: n });
+  const n = () => t.close(), o = rt({ ...e, onClose: n });
   return o.removeAttribute("role"), t.append(o), t.addEventListener("close", () => {
     t.remove(), s?.focus?.();
   }), t.addEventListener("click", (a) => {
@@ -1228,75 +1243,75 @@ function Zt(e = {}) {
   }), document.body.append(t), t.showModal(), (t.querySelector(".o-lightbox__next") || t.querySelector(".o-lightbox__close")).focus(), n;
 }
 export {
-  Lt as Alert,
-  wt as AlertDialog,
-  Ot as AreaChart,
-  ht as Avatar,
+  Mt as Alert,
+  Nt as AlertDialog,
+  Wt as AreaChart,
+  vt as Avatar,
   B as Badge,
-  Ut as BarChart,
-  Fe as Breadcrumb,
+  Ot as BarChart,
+  je as Breadcrumb,
   D as Button,
-  Oe as Calendar,
-  mt as Card,
-  Ze as ChartTooltip,
+  We as Calendar,
+  ht as Card,
+  Ge as ChartTooltip,
   Q as Checkbox,
-  it as CheckboxGroup,
-  jt as Combobox,
-  et as Command,
-  Rt as DatePicker,
-  _t as DescriptionList,
-  Mt as Dialog,
-  zt as DonutChart,
-  $t as EmptyState,
-  qt as Fieldset,
+  dt as CheckboxGroup,
+  Bt as Combobox,
+  at as Command,
+  Vt as DatePicker,
+  yt as DescriptionList,
+  wt as Dialog,
+  Jt as DonutChart,
+  gt as EmptyState,
+  Ht as Fieldset,
   W as FileItem,
-  Bt as FileUpload,
-  It as Header,
+  Ut as FileUpload,
+  Rt as Header,
   le as ImageThumbnail,
-  rt as Input,
-  ye as Kbd,
-  Ke as Legend,
-  de as LegendItem,
-  ot as Lightbox,
-  Yt as LineChart,
-  qe as Menu,
-  nt as NotificationItem,
-  Kt as NotificationPanel,
-  pt as NumberInput,
-  He as OptionList,
-  Pt as PageHeader,
-  kt as Pagination,
-  yt as ProgressBar,
-  dt as RadioGroup,
-  Wt as ScrollArea,
-  lt as Select,
-  Ct as Sheet,
-  Ft as Sidebar,
-  ft as Skeleton,
-  vt as Spinner,
-  bt as Stat,
-  Dt as Stepper,
-  ut as Switch,
-  Et as Table,
-  Ie as Tabs,
-  ct as Textarea,
-  Vt as ThumbnailGroup,
-  Tt as Timeline,
-  Se as Toast,
-  xe as Tooltip,
-  gt as addTooltip,
-  Nt as attachMenu,
-  Jt as bindCommandShortcut,
+  it as Input,
+  ke as Kbd,
+  Xe as Legend,
+  pe as LegendItem,
+  rt as Lightbox,
+  zt as LineChart,
+  He as Menu,
+  st as NotificationItem,
+  Xt as NotificationPanel,
+  bt as NumberInput,
+  Fe as OptionList,
+  It as PageHeader,
+  xt as Pagination,
+  kt as ProgressBar,
+  pt as RadioGroup,
+  Kt as ScrollArea,
+  ct as Select,
+  Pt as Sheet,
+  jt as Sidebar,
+  $t as Skeleton,
+  _t as Spinner,
+  ft as Stat,
+  Tt as Stepper,
+  mt as Switch,
+  Lt as Table,
+  Re as Tabs,
+  ut as Textarea,
+  Yt as ThumbnailGroup,
+  Ct as Timeline,
+  De as Toast,
+  Ae as Tooltip,
+  Et as addTooltip,
+  qt as attachMenu,
+  Zt as bindCommandShortcut,
   z as formatBDT,
   R as formatDate,
   k as icon,
-  st as iconNames,
-  St as openAlertDialog,
-  tt as openCommand,
-  At as openDialog,
-  Zt as openLightbox,
-  Ht as openSheet,
-  Ye as parseDate,
+  lt as iconNames,
+  Dt as openAlertDialog,
+  nt as openCommand,
+  St as openDialog,
+  Gt as openLightbox,
+  Ft as openSheet,
+  ze as parseDate,
   K as shortBDT,
-  xt as showToast
+  At as showToast
 };

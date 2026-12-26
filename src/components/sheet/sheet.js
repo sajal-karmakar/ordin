@@ -1,4 +1,4 @@
-import { buildPanel } from '../dialog/dialog.js';
+import { buildPanel, focusFirst, primaryThenClose } from '../dialog/dialog.js';
 import '../dialog/dialog.css';
 import './sheet.css';
 
@@ -17,8 +17,9 @@ export function openSheet({ size = 'md', onPrimary, onClose, ...opts } = {}) {
   d.className = `o-dialog o-sheet o-dialog--${size}`;
   const close = () => d.close();
   d.addEventListener('close', () => { d.remove(); onClose?.(); opener?.focus?.(); });
-  buildPanel(d, { prefix: 'o-sheet', ...opts, onClose: close, onPrimary: () => { onPrimary?.(); close(); } });
+  buildPanel(d, { prefix: 'o-sheet', ...opts, onClose: close, onPrimary: primaryThenClose(d, onPrimary, close) });
   document.body.append(d);
   d.showModal();
+  focusFirst(d);
   return close;
 }

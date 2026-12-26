@@ -90,7 +90,8 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 
 - Keep forms **short**: up to about five fields.
 - Stretch fields to the full width of the dialog.
-- If saving fails or a field is wrong, **keep the dialog open** and show the error next to the field, so nothing typed is lost.
+- If saving fails or a field is wrong, **keep the dialog open** and show the error next to the field, so nothing typed is lost. Return `false` from `onPrimary` (or a Promise of `false`) to keep it open.
+- When the dialog opens, focus goes to the **first field**, so people can start typing straight away.
 
 ### Closing
 
@@ -112,7 +113,11 @@ openDialog({
   size: 'sm',
   body: Input({ label: 'Voucher name', value: voucher.name }),
   primaryLabel: 'Rename',
-  onPrimary: () => { renameVoucher(); showToast({ type: 'success', title: 'Voucher renamed' }); },
+  onPrimary: async () => {
+    const ok = await renameVoucher();           // return false to keep the dialog open
+    if (ok) showToast({ type: 'success', title: 'Voucher renamed' });
+    return ok;
+  },
 });
 ```
 
@@ -137,11 +142,11 @@ Change a prop to see the dialog update.
 <Canvas of={Stories.Default} sourceState="none" />
 <Controls of={Stories.Default} />
 
-`openDialog(options)` opens a modal dialog and returns a `close()` function. It takes the props above plus `body`, `onPrimary` and `onClose`. `Dialog()` draws one in place, for mockups and docs.
+`openDialog(options)` opens a modal dialog and returns a `close()` function. It takes the props above plus `body`, `onPrimary` and `onClose`. If `onPrimary` returns `false` (or a Promise of `false`), the dialog stays open; while a Promise is pending, the primary button is busy. `Dialog()` draws one in place, for mockups and docs.
 
 ## Accessibility
 
-- Built on the browser’s own `<dialog>` with `showModal()`, so it is a real modal: focus moves inside, the page behind can’t be reached with Tab or a screen reader, and **Esc** closes it.
+- Built on the browser’s own `<dialog>` with `showModal()`, so it is a real modal: focus moves to the first field; with no fields it goes to the primary button, or to Cancel when the primary is destructive; the page behind can’t be reached with Tab or a screen reader, and **Esc** closes it.
 - The dialog is labelled by its title (`aria-labelledby`) and described by its description (`aria-describedby`).
 - When it closes, focus returns to the button that opened it.
 - The × button is labelled “Close”.
