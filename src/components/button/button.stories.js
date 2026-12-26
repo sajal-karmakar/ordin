@@ -38,3 +38,28 @@ export const AllVariants = {
     return row;
   },
 };
+
+/* ---------- Examples used on the docs page (hidden from the sidebar) ---------- */
+const row = (...kids) => { const r = document.createElement('div'); r.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;align-items:center'; r.append(...kids); return r; };
+const iconButton = (name, label, variant = 'ghost') => {
+  const b = Button({ label: '', variant, startIcon: name });
+  b.classList.add('o-btn--icon'); b.setAttribute('aria-label', label); b.title = label; b.querySelector('span:not(.o-icon)')?.remove();
+  return b;
+};
+const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
+
+export const IconOnly = { ...docOnly, name: 'Icon only', render: () => row(iconButton('pencil', 'Edit voucher'), iconButton('download', 'Download PDF', 'outline'), iconButton('trash', 'Delete voucher')) };
+export const WithEndIcon = { ...docOnly, name: 'With end icon', render: () => row(Button({ label: 'Next step', endIcon: 'chevronRight' }), Button({ label: 'More actions', variant: 'outline', endIcon: 'chevronDown' })) };
+export const DialogActions = { ...docOnly, name: 'Dialog actions', render: () => { const r = row(Button({ label: 'Save as draft', variant: 'ghost' }), Button({ label: 'Cancel', variant: 'outline' }), Button({ label: 'Submit booking' })); r.style.justifyContent = 'flex-end'; r.style.width = '100%'; r.children[0].style.marginRight = 'auto'; return r; } };
+export const PageHeaderActions = { ...docOnly, name: 'Page header actions', render: () => { const r = row(Button({ label: 'Export', variant: 'outline', startIcon: 'download' }), Button({ label: 'New booking', startIcon: 'plus' })); r.style.justifyContent = 'flex-end'; r.style.width = '100%'; return r; } };
+export const TableRowActions = { ...docOnly, name: 'Table row actions', render: () => row(Button({ label: 'View', variant: 'link' }), iconButton('pencil', 'Edit booking'), iconButton('trash', 'Delete booking')) };
+export const DestructivePair = { ...docOnly, name: 'Destructive pair', render: () => row(Button({ label: 'Cancel', variant: 'outline' }), Button({ label: 'Delete voucher', variant: 'destructive', startIcon: 'trash' })) };
+
+export const DoOnePrimary = { ...docOnly, render: () => row(Button({ label: 'Cancel', variant: 'outline' }), Button({ label: 'Save changes' })) };
+export const DontTwoPrimary = { ...docOnly, render: () => row(Button({ label: 'Save changes' }), Button({ label: 'Submit' })) };
+export const DoClearLabel = { ...docOnly, render: () => row(Button({ label: 'Approve voucher', startIcon: 'check' })) };
+export const DontVagueLabel = { ...docOnly, render: () => row(Button({ label: 'OK' }), Button({ label: 'Click here', variant: 'outline' })) };
+export const DoLowEmphasisDelete = { ...docOnly, render: () => row(Button({ label: 'Edit', variant: 'outline', startIcon: 'pencil' }), Button({ label: 'Delete', variant: 'destructive-subtle', startIcon: 'trash' })) };
+export const DontLoudDelete = { ...docOnly, render: () => row(Button({ label: 'Edit', variant: 'outline', startIcon: 'pencil' }), Button({ label: 'Delete', variant: 'destructive', startIcon: 'trash' })) };
+export const DoSameIcons = { ...docOnly, render: () => row(Button({ label: 'Cancel', variant: 'outline' }), Button({ label: 'Approve' })) };
+export const DontMixedIcons = { ...docOnly, render: () => row(Button({ label: 'Cancel', variant: 'outline', startIcon: 'x' }), Button({ label: 'Approve' })) };

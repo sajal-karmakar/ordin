@@ -1,61 +1,158 @@
-import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
 import * as Stories from './button.stories.js';
 import '../../stories/docs.css';
 
 <Meta of={Stories} name="Docs" />
 
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
 # Button
 
-<p className="o-doc-lede">Starts an action, like saving, approving or deleting. Use one primary button in each area of a page.</p>
+<p className="o-doc-lede">A button starts an action, like saving a form, approving a voucher or deleting a record. Its label says what will happen when someone clicks it.</p>
 
-<Canvas of={Stories.Primary} />
+<Canvas of={Stories.AllVariants} />
 
 ## Usage guidelines
 
-- Use **one primary button** per page area, for the most important action. Use secondary or outline for the rest.
-- Use **destructive** for actions that delete or reject. Ask for confirmation with an Alert dialog when it can’t be undone.
-- Write the label as a verb that says what happens: **Approve**, **Save draft**, **Export**. Avoid “OK” and “Submit”.
-- Use the **link** variant for small actions inside text. To go to another page, use a real link (`<a>`), not a button.
-- Show **loading** while the action runs, so people don’t click twice.
+### When to use
+
+- To **submit or save**: a form, a booking, a set of changes.
+- To **start a task**: create a new record, open a dialog, run an export.
+- To **confirm or cancel** a decision in a dialog or sheet.
+- To **change data in place**: approve, reject, archive, delete.
+
+### When not to use
+
+- **To go to another page.** Use a link (`<a>`). Buttons do things; links take people somewhere. A link also lets people open the page in a new tab.
+- **To pick from options.** Use Radio, Checkbox, Switch, Select or Tabs.
+- **For a list of more than three actions.** Group the extra actions in a Menu behind a “More actions” button.
+- **For a filter or a toggle that stays on.** Use a Switch, Checkbox or a filter chip.
+
+### Choosing a variant
+
+Each variant shows how important an action is. Use the same variant for the same kind of action everywhere, so people learn the pattern.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Variant</th><th>Use it for</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Primary</td><td>The single most important action in an area. Moves the task forward.</td><td>Save changes, Submit booking</td></tr>
+<tr><td>Secondary</td><td>Important but not the main action, often next to a primary.</td><td>Save draft, Preview</td></tr>
+<tr><td>Outline</td><td>The default for most other actions, and for “Cancel” or “Back” next to a primary.</td><td>Cancel, Export, Filter</td></tr>
+<tr><td>Ghost</td><td>Low-emphasis actions, toolbars, table rows and icon-only buttons.</td><td>Clear all, Close (×)</td></tr>
+<tr><td>Destructive</td><td>The final, confirming step of an action that deletes or can’t be undone. Usually inside an Alert dialog.</td><td>Delete voucher</td></tr>
+<tr><td>Destructive subtle</td><td>A destructive action shown on the page, before confirmation, or a reject action.</td><td>Delete, Reject</td></tr>
+<tr><td>Link</td><td>A small action inside text or a table cell that should look light.</td><td>View details, Forgot password?</td></tr>
+</tbody>
+</table>
+</div>
+
+### Emphasis and hierarchy
+
+- Use **one primary button per area**: a page, a dialog, a sheet or a card. If everything is primary, nothing stands out.
+- When there are many actions, keep one primary and make the rest outline or ghost.
+- Use the **lowest emphasis that still fits**. A destructive action on the page is “destructive subtle”; the loud red button is saved for the final confirmation.
+- Only group actions that relate to each other.
+
+<DD doStory={Stories.DoOnePrimary} dont={Stories.DontTwoPrimary}
+  doText="Use one primary for the main action and outline for the rest."
+  dontText="Don’t put two primary buttons side by side. People can’t tell which one matters." />
+
+<DD doStory={Stories.DoLowEmphasisDelete} dont={Stories.DontLoudDelete}
+  doText="Use destructive subtle for delete on the page, then confirm in an Alert dialog."
+  dontText="Don’t make a delete button louder than the actions around it." />
+
+### Placement
+
+- **Dialogs and sheets:** actions sit at the bottom right. The primary is on the far right, “Cancel” to its left. An extra low-emphasis action (like “Save as draft”) goes on the far left.
+- **Page header:** actions sit at the top right of the Page header, primary on the far right.
+- **Forms on a page:** actions sit at the end of the form, in the same order as dialogs, so the primary is always in the same place.
+- **Tables:** use ghost icon buttons or link buttons in rows. Put bulk actions above the table.
+- Keep 8px between buttons in a group (`--spacing-8`).
+- Use **two or three buttons** in a group at most.
+
+<Canvas of={Stories.DialogActions} sourceState="none" />
+<Canvas of={Stories.PageHeaderActions} sourceState="none" />
+<Canvas of={Stories.TableRowActions} sourceState="none" />
+
+### Labels
+
+- **Start with a verb** that says what happens: *Approve*, *Export*, *Submit booking*.
+- Add a noun when the action isn’t clear on its own: *Delete voucher*, not just *Delete*, inside a dialog.
+- Common short labels are fine on their own: *Save*, *Cancel*, *Close*, *Done*, *Add*.
+- Use **sentence case**: “Save changes”, not “Save Changes” or “SAVE CHANGES”.
+- Keep it to **one to three words**. Don’t end with a full stop.
+- Avoid vague labels like *OK*, *Yes*, *Submit* or *Click here*. In a confirmation dialog, repeat the action from the title: title “Delete voucher?”, button “Delete voucher”.
+- Use the same words for the same action across the product. Don’t use “Remove” in one place and “Delete” in another for the same thing.
+
+<DD doStory={Stories.DoClearLabel} dont={Stories.DontVagueLabel}
+  doText="Say exactly what will happen."
+  dontText="Don’t use labels that make people read the rest of the screen to guess." />
+
+### Icons
+
+- Icons are optional. The label always carries the meaning; the icon helps people scan.
+- Use a **start icon** for the action itself (plus for *New*, download for *Export*).
+- Use an **end icon** for direction or more options (chevron right for *Next*, chevron down for a menu).
+- Use the same icon for the same action everywhere.
+- In a group, either all buttons have icons or none do.
+
+<DD doStory={Stories.DoSameIcons} dont={Stories.DontMixedIcons}
+  doText="Keep a group consistent: no icons, or icons on all."
+  dontText="Don’t add an icon to just one button in a pair." />
+
+### Icon-only buttons
+
+- Use only for well-known actions where space is tight: toolbars, table rows, close buttons.
+- Always give an `aria-label`, and show a Tooltip with the same text on hover and focus.
+- Use ghost or outline. Never make a destructive action icon-only unless it opens a confirmation.
+
+<Canvas of={Stories.IconOnly} />
+
+### Loading and disabled
+
+- Show **loading** as soon as an action starts and will take more than about a second. The spinner replaces the start icon and the button can’t be clicked again.
+- Keep the label while loading, or change it to say what is happening: *Posting*, *Saving*.
+- **Avoid disabled buttons where possible.** People can’t tell why a button is off. Keep it active and show what’s missing when they click (for example, mark the empty required fields).
+- If you must disable, explain why nearby, for example with helper text or a Tooltip.
+
+<Canvas of={Stories.Loading} />
+<Canvas of={Stories.Disabled} />
 
 ## Anatomy
-
-```js
-import { Button } from 'ordin';
-
-const button = Button({ label: 'Approve', variant: 'primary', startIcon: 'check' });
-document.body.append(button);
-```
 
 <div className="o-doc-anatomy">
   <span><b>1</b> Container</span><span><b>2</b> Start icon (optional)</span><span><b>3</b> Label</span><span><b>4</b> End icon (optional)</span>
 </div>
 
+- **Container:** 32px tall, 12px side padding, `--radius-control` corners. Clicking anywhere in it triggers the action.
+- **Icons:** 16px, 6px from the label. They take the button’s icon colour token.
+- **Label:** Geist medium, one line. It never wraps or gets cut, so keep it short.
+
+```js
+import { Button } from 'ordin';
+
+const save = Button({ label: 'Save changes', variant: 'primary', startIcon: 'check' });
+save.addEventListener('click', () => saveVoucher());
+document.querySelector('.form-actions').append(save);
+```
+
 ## Examples
 
-### Variants
+### With an end icon
 
-Primary for the main action, secondary and outline for others, ghost for low-emphasis actions, destructive for deleting.
+<Canvas of={Stories.WithEndIcon} />
 
-<Canvas of={Stories.AllVariants} />
+### Destructive confirmation
 
-### With an icon
+The final step of a delete, in an Alert dialog. “Cancel” stays outline so the safe choice is easy to find.
 
-Icons help people scan, but the label still carries the meaning.
-
-<Canvas of={Stories.Outline} />
-
-### Loading
-
-The button keeps its width and shows a spinner. It can’t be clicked again until the action finishes.
-
-<Canvas of={Stories.Loading} />
-
-### Disabled
-
-Use sparingly. If possible, keep the button active and explain what is missing when it is clicked.
-
-<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.DestructivePair} />
 
 ## API reference
 
@@ -64,15 +161,41 @@ Change a prop to see the button update.
 <Canvas of={Stories.Primary} sourceState="none" />
 <Controls of={Stories.Primary} />
 
-Returns an `HTMLButtonElement` with the class `o-btn`. Add your own handler with `button.onclick` or `addEventListener('click', …)`. For an icon-only button, add the class `o-btn--icon` and an `aria-label`.
+`Button()` returns an `HTMLButtonElement` with `type="button"` and the class `o-btn`. Add a handler with `addEventListener('click', …)`. For an icon-only button, add the class `o-btn--icon`, remove the label and set `aria-label`. For a submit button inside a `<form>`, set `button.type = 'submit'`.
 
 ## Accessibility
 
-- Renders a native `<button type="button">`, so it works with the keyboard (Tab, Enter, Space) out of the box.
-- Icon-only buttons need an `aria-label` that says what the button does.
-- Loading buttons set `aria-busy="true"`.
-- Keyboard focus shows a visible 3px ring.
+- Renders a native `<button>`, so it works with the keyboard out of the box: **Tab** to focus, **Enter** or **Space** to press.
+- Keyboard focus shows a visible 3px ring (`--effect-focus-default`).
+- Icon-only buttons need an `aria-label` that says what the button does, not what the icon is (“Delete voucher”, not “Trash”).
+- Loading buttons set `aria-busy="true"`. When the action finishes, tell people the result with a Toast.
+- Disabled buttons can’t be focused, so screen-reader users may not find them. This is another reason to avoid disabling.
 
 ## Design tokens
 
-Every colour comes from `button.*` component tokens, for example `--button-primary-background-default`, `--button-primary-text-default` and `--button-primary-background-hover`. Height uses `--size-control-sm` (32px), radius `--radius-control`, focus ring `--effect-focus-default`.
+Each variant has its own component tokens for background, text, icon and border, with default and hover states. For example, primary uses:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Background</td><td>`--button-primary-background-default`, `--button-primary-background-hover`</td></tr>
+<tr><td>Label</td><td>`--button-primary-text-default`</td></tr>
+<tr><td>Icon</td><td>`--button-primary-icon-default`</td></tr>
+<tr><td>Height</td><td>`--size-control-sm` (32px)</td></tr>
+<tr><td>Padding / gap</td><td>`--spacing-12` / `--spacing-6`</td></tr>
+<tr><td>Radius</td><td>`--radius-control`</td></tr>
+<tr><td>Focus ring</td><td>`--effect-focus-default`</td></tr>
+<tr><td>Disabled</td><td>`--opacity-disabled`</td></tr>
+</tbody>
+</table>
+</div>
+
+Swap `primary` for `secondary`, `outline`, `ghost`, `destructive`, `destructive-subtle` or `link` to get the other variants’ tokens.
+
+## Related components
+
+- **Alert dialog:** to confirm a destructive button.
+- **Menu:** for more than three actions behind one button.
+- **Tooltip:** label for icon-only buttons.
+- **Toast:** to show the result after a button’s action.
