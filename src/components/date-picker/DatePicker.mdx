@@ -67,7 +67,7 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 When people leave the field, it checks what they typed:
 
 - **Wrong format** (“5 Nov”): “Use DD/MM/YYYY, for example 05/11/2026.”
-- **Outside the allowed dates**: “This date is outside the allowed range.” This message replaces the helper text while it shows.
+- **Outside the allowed dates**: the message names the dates, like “Pick a date between 01/12/2026 and 31/12/2026” (or “on or after …” / “on or before …” when there is only one limit).
 - **Required and empty** on submit: show your own message, like “Enter a voucher date.”
 - The typed text stays in the field, so people can fix it.
 

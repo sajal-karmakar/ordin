@@ -90,12 +90,14 @@ export function DatePicker({ label = 'Date', value = null, placeholder = 'DD/MM/
   btn.addEventListener('click', () => (pop.hidden ? open() : close()));
   pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') { close(); btn.focus(); } });
   document.addEventListener('mousedown', (e) => { if (!pop.hidden && !wrap.contains(e.target)) close(); });
+  const rangeMsg = () => (min && max ? `Pick a date between ${formatDate(min)} and ${formatDate(max)}`
+    : min ? `Pick a date on or after ${formatDate(min)}` : `Pick a date on or before ${formatDate(max)}`);
   input.addEventListener('blur', () => {
     if (!input.value.trim()) { set(null); return; }
     const d = parseDate(input.value);
     const bad = !d || (min && d < min) || (max && d > max);
     wrap.classList.toggle('o-field--error', !!bad); input.toggleAttribute('aria-invalid', !!bad);
-    help.hidden = !bad && !helper; help.textContent = bad ? (d ? 'This date is outside the allowed range' : 'Use DD/MM/YYYY, for example 05/11/2026') : helper;
+    help.hidden = !bad && !helper; help.textContent = bad ? (d ? rangeMsg() : 'Use DD/MM/YYYY, for example 05/11/2026') : helper;
     if (!bad) set(d);
   });
   return wrap;
