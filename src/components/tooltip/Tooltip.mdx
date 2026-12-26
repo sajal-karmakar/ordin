@@ -1,0 +1,124 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './tooltip.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Tooltip
+
+<p className="o-doc-lede">A short label that appears when people hover over or tab to something. It names icon buttons and shows text that was cut off.</p>
+
+<Canvas of={Stories.Try} />
+
+## Usage guidelines
+
+### When to use
+
+- To **name an icon-only button**: edit, duplicate, delete, download.
+- To show the **full text** of something that was cut off with “…”, like a long party name in a table.
+- To show a **keyboard shortcut** for an action: “Search · Ctrl K”.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Information people need to do the task, like a rule or format</td><td>Helper text under the field, always visible</td></tr>
+<tr><td>Anything people must click: a link, a button</td><td>A Menu, Dialog or inline text</td></tr>
+<tr><td>Long explanations</td><td>Helper text, an Alert, or a help page</td></tr>
+<tr><td>Error messages</td><td>The field’s error message or an Alert</td></tr>
+<tr><td>Buttons that already have a visible label</td><td>Nothing: the label says it already</td></tr>
+</tbody>
+</table>
+</div>
+
+- Tooltips **don’t work on touch screens**: there’s no hover. Never hide something important in one.
+
+### Content
+
+- Keep it to **one to a few words**: “Edit voucher”, “Download PDF”.
+- For icon buttons, use the **same words as the button’s `aria-label`**, describing the action, not the icon: “Delete voucher”, not “Trash”.
+- Use sentence case and no full stop.
+- Only plain text. No links, buttons or images.
+
+<DD doStory={Stories.DoShort} dont={Stories.DontLong}
+  doText="Name the action in a few words."
+  dontText="Don’t write instructions in a tooltip." />
+
+### Placement
+
+- The tooltip appears **above** its target by default. Use **bottom**, **left** or **right** when there isn’t room above, like in a header or at the edge of a table.
+- It sits 8px from the target and never covers what it describes.
+
+<Canvas of={Stories.Sides} sourceState="none" />
+
+### Behaviour
+
+- It appears after a **short delay** (300ms) on hover, so it doesn’t flash while the pointer moves across the page.
+- It also appears when the target gets **keyboard focus**, and hides on blur.
+- **Esc** hides it.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Target (icon button)</span><span><b>2</b> Container</span><span><b>3</b> Text</span><span><b>4</b> Shortcut (optional)</span>
+</div>
+
+```js
+import { Button, addTooltip } from 'ordin';
+
+const edit = Button({ label: '', variant: 'ghost', startIcon: 'pencil' });
+edit.classList.add('o-btn--icon');
+edit.setAttribute('aria-label', 'Edit voucher');
+addTooltip(edit, { text: 'Edit voucher' });
+```
+
+## Examples
+
+### With a shortcut
+
+<Canvas of={Stories.WithShortcut} sourceState="none" />
+
+## API reference
+
+Change a prop to see the tooltip update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`addTooltip(target, { text, shortcut, side, delay })` attaches a tooltip to any element and returns a `hide()` function. `Tooltip()` draws one in place, for mockups and docs.
+
+## Accessibility
+
+- The tooltip has `role="tooltip"` and is linked to its target with `aria-describedby`.
+- It shows on **keyboard focus** as well as hover, so keyboard users get the same label.
+- **Esc** hides it without moving focus.
+- A tooltip **doesn’t replace a label**. Icon buttons still need an `aria-label`; the tooltip is the visible version of it.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Background</td><td>`--tooltip-background`</td></tr>
+<tr><td>Text / shortcut</td><td>`--tooltip-text`, `--tooltip-shortcut`</td></tr>
+<tr><td>Type</td><td>`--body-xs-size`, `--body-xs-line-height`</td></tr>
+<tr><td>Padding / radius</td><td>`--spacing-8`, `--spacing-12`, `--radius-control`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Button:** icon-only buttons are the main use.
+- **Kbd:** shows keyboard shortcuts in text.
+- **Input:** helper text for information people need.
