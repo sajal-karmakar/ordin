@@ -1,0 +1,64 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './scroll-area.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Scroll area
+
+<p className="o-doc-lede">A box that scrolls with Ordin’s thin scrollbar, for content that is taller or wider than its space, like a long list in a panel.</p>
+
+<Canvas of={Stories.Vertical} />
+
+## Usage guidelines
+
+### When to use
+
+- For a **long list inside a fixed space**: a side panel, a card, a dialog body.
+- For a **wide row** that scrolls sideways, like a set of cards.
+
+<Canvas of={Stories.Horizontal} sourceState="none" />
+
+### When not to use
+
+- For the **whole page**: let the page scroll normally.
+- To **squeeze a form** into a small box: give it the space it needs or use a Sheet.
+- Avoid a scroll area **inside another** scroll area; people get stuck.
+
+### Guidelines
+
+- Set a **height** (or width) that shows enough to make clear there is more: cut an item in half at the edge.
+- Keep headers and actions **outside** the scroll area so they stay in view.
+- Use **vertical** most of the time. Sideways scrolling is easy to miss.
+
+## Accessibility
+
+- The box can be focused with **Tab**, then scrolled with the arrow keys, Page Up / Down, Home and End.
+- It is a `region` with a label: give it a clear one, like “Vouchers”.
+- It shows a focus ring when focused.
+
+## API reference
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Option</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>`content`</td><td>An HTML string or a node.</td></tr>
+<tr><td>`height` / `width`</td><td>The largest size before it scrolls (number in px, or any CSS size).</td></tr>
+<tr><td>`orientation`</td><td>`vertical`, `horizontal` or `both`.</td></tr>
+<tr><td>`label`</td><td>The name screen readers announce.</td></tr>
+</tbody>
+</table>
+</div>
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Scrollbar</td><td>`--scrollbar-thumb`, `--scrollbar-track`, `--radius-full`</td></tr>
+<tr><td>Focus ring</td><td>`--border-brand-default`, `--radius-control`</td></tr>
+</tbody>
+</table>
+</div>

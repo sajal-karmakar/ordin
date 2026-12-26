@@ -1,0 +1,81 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './checkbox-group.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Checkbox group
+
+<p className="o-doc-lede">A set of checkboxes under one label, for picking any number of options from a short list, like the categories a store handles.</p>
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- When people can pick **none, one or several** options from **2–7** choices.
+- When all options should be **visible at once** so people can compare them.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Only one option can be picked</td><td>Radio group</td></tr>
+<tr><td>More than about 7 options</td><td>Combobox with multi-select</td></tr>
+<tr><td>A single on/off choice that applies right away</td><td>Switch</td></tr>
+<tr><td>A single yes/no in a form, like “I agree”</td><td>One Checkbox</td></tr>
+</tbody>
+</table>
+</div>
+
+### Layout
+
+<Canvas of={Stories.Horizontal} sourceState="none" />
+
+- **Vertical** by default: easiest to scan.
+- **Horizontal** only for 2–3 short options.
+- List options in a **logical order**: most used first, or a natural order.
+
+### Label and helper
+
+<Canvas of={Stories.WithHelper} sourceState="none" />
+
+- The **label** names the question: “Store category”.
+- Mark the group **required** or **optional**, not each checkbox.
+- Use the **helper** for rules like “Pick at least one”.
+
+### States
+
+<Canvas of={Stories.Error} sourceState="none" />
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+- **Error:** say how to fix it: “Pick at least one category.” Show it after people try to submit.
+- **Read only:** people can see and focus the choices but not change them.
+- **Disabled:** for choices that don’t apply right now; explain why nearby.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label (legend)</span><span><b>2</b> Required / optional mark</span><span><b>3</b> Checkboxes</span><span><b>4</b> Helper or error</span>
+</div>
+
+## Accessibility
+
+- It is a `<fieldset>` with a `<legend>`, so screen readers read the group name with each checkbox.
+- `aria-required` is set when the group is required; the helper and error are linked to the group.
+- Keyboard: **Tab** moves between checkboxes, **Space** toggles.
+
+## Design tokens
+
+The same tokens as Checkbox, plus the field label and helper tokens from Input.
+
+## Related components
+
+- **Checkbox:** one checkbox on its own.
+- **Radio group:** pick only one.
+- **Fieldset:** to group other kinds of fields.

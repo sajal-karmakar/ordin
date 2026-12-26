@@ -1,0 +1,71 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './spinner.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Spinner
+
+<p className="o-doc-lede">A small turning circle that shows something is loading. For short waits where the amount done isn’t known.</p>
+
+<Canvas of={Stories.Default} />
+<Controls of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- For **short waits**, a second or a few: saving, checking a voucher number, loading a menu.
+- **Inside a button** while its action runs (the busy state of Button).
+- In a **small area** that is loading, like one card or a dropdown list.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A whole page or table loading</td><td>Skeleton, so the layout doesn’t jump</td></tr>
+<tr><td>A long task with a known amount</td><td>Progress bar</td></tr>
+<tr><td>Under a second</td><td>Nothing; a flash of spinner feels slower</td></tr>
+</tbody>
+</table>
+</div>
+
+### Sizes and tones
+
+<Canvas of={Stories.Sizes} sourceState="none" />
+
+- **xs / sm:** inside buttons, fields and table cells.
+- **md:** cards and panels. **lg:** an empty area waiting for content.
+- **Brand** by default, **neutral** on busy screens, **on-color** on filled buttons.
+
+### Behaviour
+
+- Wait about **300 ms** before showing it, so fast actions don’t flicker.
+- Use **one spinner per area**, not one per row.
+- If the wait goes past about 10 seconds, switch to a Progress bar or explain what’s happening.
+
+## Accessibility
+
+- It has `role="status"` and a label (“Loading” by default). Give it a specific one when it helps: “Loading vouchers”.
+- Inside a button, the button itself is marked busy, so its label is still read.
+- With reduced motion turned on, it turns more slowly.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Track</td><td>`--spinner-track-default`</td></tr>
+<tr><td>Indicator</td><td>`--spinner-indicator-brand`, `--spinner-indicator-neutral`, `--spinner-indicator-on-color`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Skeleton:** for content that is loading.
+- **Progress bar:** for long tasks.
+- **Button:** has a busy state with a spinner.

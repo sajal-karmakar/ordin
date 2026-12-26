@@ -1,0 +1,84 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './progress.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Progress bar
+
+<p className="o-doc-lede">Shows how far a longer task has got, like uploading a voucher file or importing 168 rows, so people know it’s working and how long is left.</p>
+
+<Canvas of={Stories.Active} />
+<Controls of={Stories.Active} />
+
+## Usage guidelines
+
+### When to use
+
+- For tasks that take **more than a few seconds**: uploads, imports, exports, bulk posting.
+- When you **know how much is done** (rows, files, bytes): use a value from 0 to 100.
+- When you don’t know, use **Indeterminate** until you do.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A short wait, under a few seconds</td><td>Spinner</td></tr>
+<tr><td>A page or card loading its content</td><td>Skeleton</td></tr>
+<tr><td>Steps in a form or flow</td><td>Stepper</td></tr>
+<tr><td>A fixed amount used, like a budget spent</td><td>A meter or chart, not a progress bar</td></tr>
+</tbody>
+</table>
+</div>
+
+### States
+
+<Canvas of={Stories.Success} sourceState="none" />
+<Canvas of={Stories.Error} sourceState="none" />
+<Canvas of={Stories.Indeterminate} sourceState="none" />
+
+- **Active:** working. Show the count in the helper: “84 / 168 rows”.
+- **Success:** done. Say what happened: “Upload complete”.
+- **Error:** stopped. Say why and what to do: “Upload failed. Check the file format and try again.” Keep the bar where it stopped.
+- **Indeterminate:** the amount isn’t known yet.
+
+### Content
+
+- **Label:** what is happening: “Uploading voucher file”, not “Loading”.
+- **Helper:** real numbers people can trust. Don’t guess the time left unless you can measure it.
+- Never let the bar go **backwards**, or sit at 99% for long.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Value (%)</span><span><b>3</b> Track</span><span><b>4</b> Fill</span><span><b>5</b> Helper or status message</span>
+</div>
+
+## Accessibility
+
+- The track has `role="progressbar"` with its label and, when known, `aria-valuenow` from 0 to 100. Indeterminate leaves the value out, so screen readers say “busy”.
+- Status is shown with an icon **and** text, not colour alone.
+- Announce finish or failure with a Toast or Alert as well, for people who have moved away.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Track</td><td>`--progress-track`, `--radius-pill`</td></tr>
+<tr><td>Fill</td><td>`--progress-fill-active`, `--progress-fill-success`, `--progress-fill-error`</td></tr>
+<tr><td>Label / value</td><td>`--progress-label`, `--progress-value`</td></tr>
+<tr><td>Helper</td><td>`--progress-helper-default`, `--progress-helper-error`</td></tr>
+<tr><td>Icons</td><td>`--progress-icon-success`, `--progress-icon-error`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Spinner:** for short waits.
+- **File upload:** shows progress for each file.
+- **Toast:** to say a long task has finished.

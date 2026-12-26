@@ -5,3 +5,5 @@
 .o-fieldset__desc { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--text-base-muted); }
 .o-fieldset__content { display: grid; grid-template-columns: repeat(var(--fs-cols, 1), minmax(0, 1fr)); gap: var(--spacing-16); }
 .o-fieldset__content .o-field { width: auto; }
+.o-fieldset { container-type: inline-size; }
+@container (max-width: 480px) { .o-fieldset__content { grid-template-columns: minmax(0, 1fr); } }

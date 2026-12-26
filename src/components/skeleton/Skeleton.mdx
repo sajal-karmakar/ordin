@@ -1,0 +1,62 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './skeleton.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Skeleton
+
+<p className="o-doc-lede">A grey placeholder shaped like the content that is loading. The page keeps its layout, so nothing jumps when the real content arrives.</p>
+
+<Canvas of={Stories.LoadingCard} />
+
+## Usage guidelines
+
+### When to use
+
+- While a **page, card, list or table** loads its content for the first time.
+- When you know the **shape** of what is coming.
+
+### When not to use
+
+- For an **action** people just took, like saving: use a Spinner in the button.
+- For **long tasks** like an import: use a Progress bar.
+- When loading takes under about 300 ms: show the content straight away.
+
+### Shapes
+
+<Canvas of={Stories.Line} />
+<Controls of={Stories.Line} />
+
+- **line:** a line of text. **title:** a heading.
+- **circle:** an avatar or icon. **block:** an image, chart or field.
+- Vary the widths of lines (100%, 90%, 60%) so it looks like real text.
+
+### Matching the layout
+
+- Copy the **real layout**: same sizes, gaps and number of rows you expect.
+- For a table, show the header and 5–8 skeleton rows, not one per expected row.
+- Show real parts that are already known, like the page title and buttons, and only skeleton the data.
+
+## Accessibility
+
+- Skeletons are hidden from screen readers (`aria-hidden`).
+- Mark the loading area with `aria-busy="true"` and remove it when content arrives, so screen readers read the new content once.
+- The pulse only plays when people have not turned on reduced motion.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Fill</td><td>`--skeleton-background`</td></tr>
+<tr><td>Corners</td><td>`--radius-control`, `--radius-pill` (line, circle)</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Spinner:** for short waits after an action.
+- **Empty state:** when loading finishes and there is nothing to show.

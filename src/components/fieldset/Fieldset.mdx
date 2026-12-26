@@ -1,0 +1,67 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './fieldset.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Fieldset
+
+<p className="o-doc-lede">Groups related fields under one title, like “Bank details”, so long forms are easier to scan and fill in.</p>
+
+<Canvas of={Stories.TwoColumns} />
+<Controls of={Stories.TwoColumns} />
+
+## Usage guidelines
+
+### When to use
+
+- In **long forms** with several topics: a booking (Buyer, Fabric, Delivery), a vendor profile (Contact, Bank details).
+- When fields **belong together** and make sense as one unit.
+
+### When not to use
+
+- For a short form of 3–5 fields: no group is needed.
+- For a group of checkboxes or radios: use Checkbox group or Radio group, which already have a legend.
+- When people fill the parts at different times: use Tabs or a Stepper.
+
+### Title and description
+
+- The **title** names the group in a few words: “Bank details”, not “Please enter your bank details”.
+- Add a short **description** only when it helps: “Payments are made from this account.”
+
+### Columns
+
+<Canvas of={Stories.OneColumn} sourceState="none" />
+
+- **One column** is easiest to fill and best on small screens.
+- Use **two or three columns** only for short, related fields people fill together, like Bank and Branch. Fields still go left to right, then down.
+- Columns fall back to one on narrow screens.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Title (legend)</span><span><b>2</b> Description</span><span><b>3</b> Fields</span>
+</div>
+
+## Accessibility
+
+- It is a native `<fieldset>` with a `<legend>`, so screen readers announce the group name when people enter it.
+- Each field still keeps its own label.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Title</td><td>`--text-base-primary`</td></tr>
+<tr><td>Description</td><td>`--text-base-muted`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Input**, **Select**, **Number input:** the fields inside.
+- **Checkbox group / Radio group:** groups of choices.
+- **Card:** to put a group on its own surface.

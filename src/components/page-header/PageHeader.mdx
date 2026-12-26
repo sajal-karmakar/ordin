@@ -1,0 +1,70 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './page-header.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Page header
+
+<p className="o-doc-lede">The top of every page: where you are, what this page is, its status, and the main actions. It gives every page the same shape.</p>
+
+<Canvas of={Stories.Detail} />
+<Controls of={Stories.Detail} />
+
+## Usage guidelines
+
+### When to use
+
+- On **every page** inside the app, under the Header.
+- **Detail page:** one record, like a voucher, with its status and actions.
+- **List page:** a list of records, with the action to create a new one.
+
+<Canvas of={Stories.List} sourceState="none" />
+
+### Title and status
+
+- The **title** names the page or record: “Journal voucher JV-0142”, “Journal vouchers”.
+- Add a **status badge** only on detail pages: Draft, Waiting for approval, Posted.
+- Use one title per page; it is the page’s `h1`.
+
+### Actions
+
+- One **primary** action: the next step for this record (“Submit for approval”, “New voucher”).
+- At most one or two **secondary** actions next to it.
+- Put rarely used actions (Duplicate, Print, Delete) in the **More** menu.
+- Actions change with status: a Posted voucher has no “Submit”.
+
+### Meta line and tabs
+
+- The **meta line** gives short facts: who created it, when, which unit. Keep it to one line.
+- Add **tabs** when the record has several parts: Details, Lines, Attachments, Audit log.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Breadcrumb</span><span><b>2</b> Title</span><span><b>3</b> Status badge</span><span><b>4</b> More / secondary / primary actions</span><span><b>5</b> Meta line</span><span><b>6</b> Tabs</span>
+</div>
+
+## Accessibility
+
+- The page header is a `<header>` and the title is the page’s only `h1`.
+- The More button has the label “More actions”.
+- Actions follow reading order: More, secondary, then primary at the end.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Background / border</td><td>`--page-header-background`, `--page-header-border`</td></tr>
+<tr><td>Title</td><td>`--page-header-title`</td></tr>
+<tr><td>Meta line</td><td>`--page-header-meta`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Breadcrumb**, **Badge**, **Button**, **Menu** and **Tabs:** the parts it is built from.
+- **Header:** the app bar above it.
