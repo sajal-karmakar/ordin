@@ -927,19 +927,19 @@ function Rt({ label: e = "Date", value: s = null, placeholder: t = "DD/MM/YYYY",
 }
 let ze = 0;
 const J = (e) => e >= 1048576 ? `${(e / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(e / 1024))} KB`;
-function W({ name: e = "Rahman_invoice_Nov.pdf", bytes: s = 2097152, progress: t = 50, state: n = "uploading", error: o = "Upload failed. Check your connection and try again.", onRemove: a, onRetry: r } = {}) {
-  const l = document.createElement("li");
-  l.className = `o-file-item o-file-item--${n}`;
-  const i = n === "uploading" ? `${J(s * t / 100)} of ${J(s)} · ${t}%` : n === "error" ? o : J(s);
-  return l.innerHTML = `${k(n === "error" ? "alert" : "file", "o-icon o-file-item__icon")}
+function W({ name: e = "Rahman_invoice_Nov.pdf", bytes: s = 2097152, progress: t = 50, state: n = "uploading", error: o = "Upload failed. Check your connection and try again.", retry: a = !0, onRemove: r, onRetry: l } = {}) {
+  const i = document.createElement("li");
+  i.className = `o-file-item o-file-item--${n}`;
+  const c = n === "uploading" ? `${J(s * t / 100)} of ${J(s)} · ${t}%` : n === "error" ? o : J(s);
+  return i.innerHTML = `${k(n === "error" ? "alert" : "file", "o-icon o-file-item__icon")}
     <div class="o-file-item__body"><span class="o-file-item__name">${e}</span>
       ${n === "uploading" ? `<div class="o-progress" role="progressbar" aria-label="Uploading ${e}" aria-valuenow="${t}" aria-valuemin="0" aria-valuemax="100"><div class="o-progress__track"><div class="o-progress__fill" style="width:${t}%"></div></div></div>` : ""}
-      <span class="o-file-item__meta"${n === "error" ? ' role="alert"' : ""}>${i}</span></div>
+      <span class="o-file-item__meta"${n === "error" ? ' role="alert"' : ""}>${c}</span></div>
     <div class="o-file-item__actions">
-      ${n === "error" ? '<button type="button" class="o-btn o-btn--ghost" data-act="retry">Retry</button>' : ""}
-      <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-act="remove" aria-label="${n === "uploading" ? "Cancel upload of" : "Remove"} ${e}">${k(n === "uploading" ? "x" : "trash")}</button></div>`, l.querySelector('[data-act="remove"]').addEventListener("click", () => {
-    a?.(), l.remove();
-  }), l.querySelector('[data-act="retry"]')?.addEventListener("click", () => r?.()), l;
+      ${n === "error" && a ? '<button type="button" class="o-btn o-btn--ghost" data-act="retry">Retry</button>' : ""}
+      <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-act="remove" aria-label="${n === "uploading" ? "Cancel upload of" : "Remove"} ${e}">${k(n === "uploading" ? "x" : "trash")}</button></div>`, i.querySelector('[data-act="remove"]').addEventListener("click", () => {
+    r?.(), i.remove();
+  }), i.querySelector('[data-act="retry"]')?.addEventListener("click", () => l?.()), i;
 }
 function Bt({ label: e = "Attachments", helper: s = "PDF, JPG, PNG, XLSX up to 10 MB each", accept: t = ".pdf,.jpg,.jpeg,.png,.xlsx", maxBytes: n = 10485760, multiple: o = !0, state: a = "default", error: r = "", files: l = [], onFiles: i } = {}) {
   const c = `o-upload-${++ze}`, d = document.createElement("div");
@@ -956,7 +956,7 @@ function Bt({ label: e = "Attachments", helper: s = "PDF, JPG, PNG, XLSX up to 1
     const b = t.split(",").map((m) => m.trim().toLowerCase());
     [...$].forEach((m) => {
       const h = `.${m.name.split(".").pop().toLowerCase()}`;
-      b.includes(h) ? m.size > n ? f.append(W({ name: m.name, bytes: m.size, state: "error", error: `Larger than ${J(n)}` })) : f.append(W({ name: m.name, bytes: m.size, state: "uploaded" })) : f.append(W({ name: m.name, bytes: m.size, state: "error", error: `${h.toUpperCase().slice(1)} files aren't allowed` }));
+      b.includes(h) ? m.size > n ? f.append(W({ name: m.name, bytes: m.size, state: "error", retry: !1, error: `Larger than ${J(n)}` })) : f.append(W({ name: m.name, bytes: m.size, state: "uploaded" })) : f.append(W({ name: m.name, bytes: m.size, state: "error", retry: !1, error: `${h.toUpperCase().slice(1)} files aren't allowed` }));
     }), i?.([...$]);
   };
   return p.addEventListener("change", () => {

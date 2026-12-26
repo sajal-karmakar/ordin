@@ -6,8 +6,8 @@ import './file-upload.css';
 let uid = 0;
 const size = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
-/** Ordin File upload / Item. State: uploading | uploaded | error. */
-export function FileItem({ name = 'Rahman_invoice_Nov.pdf', bytes = 2097152, progress = 50, state = 'uploading', error = 'Upload failed. Check your connection and try again.', onRemove, onRetry } = {}) {
+/** Ordin File upload / Item. State: uploading | uploaded | error. retry: false hides Retry (for files that can never succeed, like a wrong type). */
+export function FileItem({ name = 'Rahman_invoice_Nov.pdf', bytes = 2097152, progress = 50, state = 'uploading', error = 'Upload failed. Check your connection and try again.', retry = true, onRemove, onRetry } = {}) {
   const el = document.createElement('li');
   el.className = `o-file-item o-file-item--${state}`;
   const meta = state === 'uploading' ? `${size(bytes * progress / 100)} of ${size(bytes)} · ${progress}%` : state === 'error' ? error : size(bytes);
@@ -16,7 +16,7 @@ export function FileItem({ name = 'Rahman_invoice_Nov.pdf', bytes = 2097152, pro
       ${state === 'uploading' ? `<div class="o-progress" role="progressbar" aria-label="Uploading ${name}" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"><div class="o-progress__track"><div class="o-progress__fill" style="width:${progress}%"></div></div></div>` : ''}
       <span class="o-file-item__meta"${state === 'error' ? ' role="alert"' : ''}>${meta}</span></div>
     <div class="o-file-item__actions">
-      ${state === 'error' ? `<button type="button" class="o-btn o-btn--ghost" data-act="retry">Retry</button>` : ''}
+      ${state === 'error' && retry ? `<button type="button" class="o-btn o-btn--ghost" data-act="retry">Retry</button>` : ''}
       <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-act="remove" aria-label="${state === 'uploading' ? 'Cancel upload of' : 'Remove'} ${name}">${icon(state === 'uploading' ? 'x' : 'trash')}</button></div>`;
   el.querySelector('[data-act="remove"]').addEventListener('click', () => { onRemove?.(); el.remove(); });
   el.querySelector('[data-act="retry"]')?.addEventListener('click', () => onRetry?.());
@@ -44,8 +44,8 @@ export function FileUpload({ label = 'Attachments', helper = 'PDF, JPG, PNG, XLS
     const okExt = accept.split(',').map((x) => x.trim().toLowerCase());
     [...fl].forEach((f) => {
       const ext = `.${f.name.split('.').pop().toLowerCase()}`;
-      if (!okExt.includes(ext)) list.append(FileItem({ name: f.name, bytes: f.size, state: 'error', error: `${ext.toUpperCase().slice(1)} files aren't allowed` }));
-      else if (f.size > maxBytes) list.append(FileItem({ name: f.name, bytes: f.size, state: 'error', error: `Larger than ${size(maxBytes)}` }));
+      if (!okExt.includes(ext)) list.append(FileItem({ name: f.name, bytes: f.size, state: 'error', retry: false, error: `${ext.toUpperCase().slice(1)} files aren't allowed` }));
+      else if (f.size > maxBytes) list.append(FileItem({ name: f.name, bytes: f.size, state: 'error', retry: false, error: `Larger than ${size(maxBytes)}` }));
       else list.append(FileItem({ name: f.name, bytes: f.size, state: 'uploaded' }));
     });
     onFiles?.([...fl]);

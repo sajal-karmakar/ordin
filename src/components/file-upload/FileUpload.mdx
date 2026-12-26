@@ -1,0 +1,156 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './file-upload.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# File upload
+
+<p className="o-doc-lede">A drop zone where people drag files or click to browse, with a list of the files under it showing progress, size or what went wrong.</p>
+
+<Canvas of={Stories.WithFiles} />
+
+## Usage guidelines
+
+### When to use
+
+- To **attach documents** to a record: invoices to a voucher, swatches to a sample booking, a signed PO.
+- To **import data** from a file, like an Excel sheet of items.
+- When people need to add **one or several files** in the same place.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Showing files that are already attached, with no way to add more</td><td>A list of files, or Image thumbnail for photos</td></tr>
+<tr><td>Typing a short note instead of a document</td><td>Textarea</td></tr>
+<tr><td>Picking a document that already exists in the system</td><td>Combobox or Select</td></tr>
+</tbody>
+</table>
+</div>
+
+### Label and helper text
+
+- Use a label that says **what to attach**: “Invoices”, “Signed PO”, not just “Upload”.
+- Always show the **allowed file types and size limit** in the helper text: “PDF or JPG, up to 10 MB each.” People should know before they pick a file, not after it fails.
+- If there’s a limit on the **number of files**, say so too: “Up to 5 files.”
+
+<DD doStory={Stories.DoHelper} dont={Stories.DontHelper}
+  doText="Tell people what they can upload."
+  dontText="Don’t let people find out the rules by failing." />
+
+### One file or many
+
+- Allow **many files** (the default) when a record can have several attachments.
+- Set `multiple: false` when only one file makes sense, like a signed PO, and say so: “One PDF up to 5 MB.”
+
+<Canvas of={Stories.Single} sourceState="none" />
+
+### Adding files
+
+- People can **drag files** onto the drop zone or **click** it to browse. Both always work; many people never drag.
+- The drop zone **highlights** while a file is dragged over it.
+- Each file appears in the list straight away, so people see it was received.
+
+### File states
+
+Each file in the list shows one of three states:
+
+- **Uploading:** a progress bar with how much is done (“1 MB of 2 MB · 50%”) and a button to cancel.
+- **Uploaded:** the file size and a button to remove it.
+- **Error:** the reason, a **Retry** button for upload failures, and a button to remove it. Files rejected for type or size have no Retry, because retrying can’t fix them.
+
+<Canvas of={Stories.Item} sourceState="none" />
+
+### Errors
+
+- Check **type and size at once**, before uploading. Ordin does this and shows the reason on the file: “EXE files aren’t allowed”, “Larger than 10 MB”.
+- For **upload failures**, say what to do: “Upload failed. Check your connection and try again.” and offer Retry.
+- An error on one file never blocks the others.
+- When the **whole upload** has a problem, like a required attachment missing on submit, show the error on the drop zone: “Attach at least one invoice.”
+
+<Canvas of={Stories.Rejected} sourceState="none" />
+
+<DD doStory={Stories.DoSpecificError} dont={Stories.DontVagueError}
+  doText="Say what went wrong and what to do."
+  dontText="Don’t show a bare “Error”." />
+
+<Canvas of={Stories.Error} sourceState="none" />
+
+### Removing files
+
+- Every file has a **remove** button (or **cancel** while uploading). It removes the file at once.
+- If removing a file deletes it from a saved record, ask for confirmation first, or offer an Undo in a Toast.
+
+### Disabled
+
+- Use **disabled** when attachments can’t be added right now, like after a voucher is posted. Say why near the field.
+
+<Canvas of={Stories.Disabled} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Drop zone</span><span><b>3</b> Upload icon</span><span><b>4</b> “Drag files here or browse”</span><span><b>5</b> Helper or error</span><span><b>6</b> File list</span><span><b>7</b> File item: icon, name, progress or size, actions</span>
+</div>
+
+```js
+import { FileUpload } from 'ordin';
+
+const invoices = FileUpload({
+  label: 'Invoices',
+  helper: 'PDF or JPG, up to 10 MB each',
+  accept: '.pdf,.jpg,.jpeg',
+  maxBytes: 10 * 1024 * 1024,
+  onFiles: (files) => files.forEach(uploadToServer),
+});
+form.append(invoices);
+```
+
+## API reference
+
+Change a prop to see the drop zone update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`FileUpload()` checks type and size, adds each file to the list, and calls `onFiles` with what people picked. Upload the files in `onFiles`. To show progress, build items with `FileItem({ name, bytes, state: 'uploading', progress })` and replace them as the upload moves on; `FileItem` also takes `onRemove`, `onRetry`, and `retry: false` to hide Retry.
+
+## Accessibility
+
+- The drop zone is a real file input inside a `<label>`, so **Tab** reaches it and **Enter** or **Space** opens the file picker. Dragging is never the only way.
+- The label, the drop-zone text and the helper are all linked to the input, so screen readers read what to upload and the limits.
+- The progress bar is a `progressbar` with its value, labelled “Uploading …” with the file name.
+- File errors use `role="alert"`, so screen readers announce them straight away.
+- Remove and cancel buttons are labelled with the file name: “Remove Rahman_invoice_Nov.pdf”.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Drop zone</td><td>`--file-upload-drop-zone-background-default`, `-hover`, `-disabled`; `--file-upload-drop-zone-border-default`, `-hover`, `-error`</td></tr>
+<tr><td>Drop zone text</td><td>`--file-upload-drop-zone-text`, `-link`, `-helper`, `-error`, `-text-disabled`</td></tr>
+<tr><td>Drop zone icon</td><td>`--file-upload-drop-zone-icon-default`, `-icon-hover`</td></tr>
+<tr><td>File item</td><td>`--file-upload-item-background`, `--file-upload-item-border-default`, `-error`</td></tr>
+<tr><td>File item text</td><td>`--file-upload-item-name`, `--file-upload-item-meta`, `--file-upload-item-error`</td></tr>
+<tr><td>File item icon</td><td>`--file-upload-item-icon-default`, `--file-upload-item-icon-error`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Progress:** the bar inside an uploading file.
+- **Image thumbnail:** to show uploaded photos.
+- **Toast:** to confirm an upload or offer Undo after removing a file.
