@@ -1,0 +1,126 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './sidebar.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Sidebar
+
+<p className="o-doc-lede">The app’s main navigation, on the left of every screen. The rail switches between modules, like Accounts or Inventory; the panel lists the pages inside the current module.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- Once, on the **left of every page**, as part of the app shell with the Header.
+- For apps with **several modules**, each with its own set of pages, like an ERP.
+
+### When not to use
+
+- For sections **inside one page**: use Tabs.
+- For **actions**: use buttons or a Menu.
+- For showing where a deep page sits: add a Breadcrumb as well; the Sidebar only shows the list level.
+
+### The two parts
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Holds</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Rail (72px)</td><td>One item per <b>module</b>: icon and a short label</td><td>Home, Accounts, Inventory, Purchase, HR, Reports</td></tr>
+<tr><td>Panel (240px)</td><td>The <b>pages</b> of the current module, in groups</td><td>Dashboard · Transactions → Vouchers → Journal voucher</td></tr>
+</tbody>
+</table>
+</div>
+
+### Organising the panel
+
+- Start with the module’s **Dashboard** or overview.
+- Use **group labels** (Transactions, Ledger, Reports, Setup) to split long lists. Each group opens and closes, and holds the items under it.
+- Use an **item with sub-items** for pages that come in kinds, like Vouchers → Journal, Payment, Receipt, Contra.
+- Open the group and the item that hold the **current page**, and close the rest, so the panel stays short.
+- Use **counts** only for things that need attention, like vouchers waiting for approval.
+- Keep labels short and in sentence case, and use the same words as the page titles.
+
+### Search menu
+
+- The **Search menu** field filters the panel as people type. It opens the groups that hold matches and shows “No menu items match …” when nothing does.
+- Clearing the search puts the groups back the way they were.
+- Keep it on for modules with many pages; turn it off (`search: false`) for short menus.
+
+### Current page and module
+
+- The **current module** is highlighted in the rail, and the **current page** in the panel, with a blue line in the tree for sub-items.
+- Only one page is current at a time.
+
+### Collapse
+
+- The panel button at the top of the panel **collapses** the sidebar to the rail only (72px), giving the page more room.
+- The same button at the **bottom of the rail** brings the panel back.
+- Remember people’s choice between pages.
+
+<Canvas of={Stories.Collapsed} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Logo bar</span><span><b>2</b> Rail item (module)</span><span><b>3</b> Panel title + collapse</span><span><b>4</b> Search menu</span><span><b>5</b> Item</span><span><b>6</b> Group label</span><span><b>7</b> Sub-item with tree line</span><span><b>8</b> Count</span><span><b>9</b> Expand (when collapsed)</span>
+</div>
+
+```js
+import { Sidebar } from 'ordin';
+
+shell.prepend(Sidebar({
+  brand: 'Kestrel', product: 'ERP',
+  activeModule: 1, title: 'Accounts & Finance',
+  nav: [
+    { label: 'Dashboard' },
+    { group: 'Transactions' },
+    { label: 'Vouchers', open: true, items: [{ label: 'Journal voucher', count: 12 }, { label: 'Payment voucher', current: true }] },
+    { label: 'Bank reconciliation' },
+    { group: 'Ledger', open: false }, { label: 'General ledger' }, { label: 'Trial balance' },
+  ],
+  onToggle: (collapsed) => localStorage.setItem('sidebarCollapsed', collapsed),
+}));
+```
+
+## API reference
+
+Change a prop to see the sidebar update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Sidebar()` returns the whole sidebar. `el.setCollapsed(true | false)` collapses or expands it from code.
+
+## Accessibility
+
+- The rail and the panel are two `<nav>` landmarks: “Modules”, and one named after the module.
+- The current module has `aria-current="true"`, and the current page `aria-current="page"`.
+- Group labels and items with sub-items are buttons with `aria-expanded`, so screen readers say whether they’re open.
+- The collapse and expand buttons are labelled and report `aria-expanded`. Focus moves to the other button when the panel changes.
+- The Search menu field has a hidden label (“Search menu”).
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Sidebar / rail</td><td>`--sidebar-background`, `--sidebar-rail-background`, `--sidebar-border`</td></tr>
+<tr><td>Rail item</td><td>`--sidebar-rail-item-icon-default`, `-active`; `--sidebar-rail-item-label-default`, `-active`; `--sidebar-rail-item-background-hover`, `-active`</td></tr>
+<tr><td>Panel title</td><td>`--sidebar-header-title`</td></tr>
+<tr><td>Group label</td><td>`--sidebar-group-label-text`, `--sidebar-group-label-icon`</td></tr>
+<tr><td>Item</td><td>`--sidebar-item-text-default`, `-active`; `--sidebar-item-background-hover`, `-active`; `--sidebar-item-icon-default`</td></tr>
+<tr><td>Tree</td><td>`--sidebar-tree-line`, `--sidebar-tree-indicator`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Header:** the bar next to the sidebar.
+- **Breadcrumb:** shows where a deep page sits.
+- **Tabs:** for sections within a page.
