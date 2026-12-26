@@ -1,0 +1,151 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import tokens from '../../dist/tokens.json';
+import './docs.css';
+
+<Meta title="Foundations/Tokens" />
+
+export const n = (k) => tokens[k].length;
+export const total = n('primitive') + n('brand') + n('sizing') + n('typescale') + n('semanticLight') + n('component') + n('effects');
+
+# Tokens
+
+<p className="o-doc-lede">How Ordin’s design decisions are stored as tokens, how the layers connect, and how to use them. Every colour, size and shadow in Ordin comes from a token, in Figma and in code.</p>
+
+## What a token is
+
+A token is a **named design decision**. Instead of writing `#155dfc` in a button, the button uses `button/primary/background/default`. The name says *where* and *why* the value is used, so it can change in one place and update everywhere.
+
+Ordin has **{total} tokens**. They live in Figma as variables, and in code as JSON files that build into CSS variables.
+
+## The layers
+
+Tokens are built in layers. Each layer **only points to the layer below it**, never skips one, and never holds a raw value unless it is a primitive.
+
+<div className="o-doc-layers">
+  <div className="o-doc-layer"><b>4 · Component</b><span>What each part of a component uses. Points to semantic tokens. Example: <code>button/primary/background/default</code></span><em>{n('component')}</em></div>
+  <div className="o-doc-arrow">↓</div>
+  <div className="o-doc-layer"><b>3 · Semantic</b><span>The meaning of a value, with a light and a dark version. Points to brand or primitive tokens. Example: <code>background/brand/default</code></span><em>{n('semanticLight')} × 2</em></div>
+  <div className="o-doc-arrow">↓</div>
+  <div className="o-doc-layer"><b>2 · Brand</b><span>The brand colour scale. Points to one primitive scale, so the whole product can be rebranded by changing it. Example: <code>Brand/600</code></span><em>{n('brand')}</em></div>
+  <div className="o-doc-arrow">↓</div>
+  <div className="o-doc-layer"><b>1 · Primitive</b><span>The raw palette: every colour Ordin can use, with no meaning attached. Example: <code>Blue/600 = #155dfc</code></span><em>{n('primitive')}</em></div>
+</div>
+
+Next to the colour layers there are three **scales** that hold raw values directly:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Scale</th><th>What it holds</th><th>Example</th><th>Count</th></tr></thead>
+<tbody>
+<tr><td>Sizing & spacing</td><td>Sizes, spacing, radius, border widths, layout</td><td>`spacing/16`, `radius/8`, `border-width/1`</td><td>{n('sizing')}</td></tr>
+<tr><td>Typescale</td><td>Font family, weights, and each text style’s size, line height and letter spacing</td><td>`body/md/size`, `heading/h3/line-height`</td><td>{n('typescale')}</td></tr>
+<tr><td>Effects</td><td>Shadows (their colours follow light and dark)</td><td>`shadow/md`</td><td>{n('effects')}</td></tr>
+</tbody>
+</table>
+</div>
+
+Semantic tokens also give **purpose names** to some of these scales, like `radius/control`, `size/control/sm` and `opacity/disabled`, so components don’t pick raw steps.
+
+## Follow one token
+
+Here is how the primary button’s background gets its colour in light mode:
+
+<div className="o-doc-chain">
+  <code>button/primary/background/default</code><span>→</span>
+  <code>background/brand/default</code><span>→</span>
+  <code>Brand/600</code><span>→</span>
+  <code>Blue/600</code><span>→</span>
+  <code><i className="o-doc-chip" style={{ background: '#155dfc' }} />#155dfc</code>
+</div>
+
+In **dark mode**, only the semantic step changes: `background/brand/default` points to `Brand/500` (`#2b7fff`) instead. The component token stays the same, so the button doesn’t need to know about themes.
+
+## Naming
+
+Names follow **one pattern**, read from general to specific, so anyone can guess what a token is for:
+
+<div className="o-doc-chain">
+  <code>category</code><span>/</span><code>role</code><span>/</span><code>variant</code><span>/</span><code>state</code>
+</div>
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Layer</th><th>Pattern</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Primitive</td><td>colour / step</td><td>`Neutral/950`, `Blue/600`, `Red/500`</td></tr>
+<tr><td>Brand</td><td>Brand / step</td><td>`Brand/600`, `Brand/50`</td></tr>
+<tr><td>Semantic</td><td>category / role / variant</td><td>`text/base/primary`, `border/status/error`, `background/layer/surface`</td></tr>
+<tr><td>Component</td><td>component / variant / property / state</td><td>`button/primary/background/hover`, `field/border/focus`</td></tr>
+</tbody>
+</table>
+</div>
+
+The words come from a small, fixed list:
+
+- **Categories:** `text`, `icon`, `border`, `background`, `effect`, `chart`
+- **Roles:** `base` (everyday UI), `brand` (main actions and selection), `status` (error, warning, success, info), `layer` (page, surface, sunken, overlay), `state` (hover, selected, muted)
+- **States:** `default`, `hover`, `focus`, `selected`, `disabled`, `readonly`, `error`, `warning`
+
+In CSS, the slashes become dashes: `text/base/primary` → `--text-base-primary`.
+
+## Light and dark
+
+- Only **semantic tokens** have two values, one for light and one for dark. Everything above them follows automatically.
+- Set the theme with one attribute: `<html data-theme="dark">`. It also works on any part of a page, like a dark panel inside a light page.
+
+```html
+<html data-theme="light">          <!-- or "dark" -->
+  <div data-theme="dark">…</div>   <!-- a dark section inside a light page -->
+</html>
+```
+
+## Rules for using tokens
+
+1. **Components use component tokens.** A button uses `button/*`, never `background/brand/default` or `Blue/600` directly.
+2. **Screens use semantic tokens** for anything that isn’t a component, like a page background (`background/layer/page`) or body text (`text/base/primary`).
+3. **Never use primitives in UI.** Primitives have no meaning and don’t change in dark mode.
+4. **No raw values.** No hex codes, no `13px`. If a value is missing, add a token first.
+5. **Pick by meaning, not by colour.** Use `text/status/error` for an error, even if another token happens to be the same red.
+
+## Adding or changing a token
+
+- **Changing a colour everywhere:** change the semantic token, or the brand scale. Don’t edit component tokens to fix a colour.
+- **Rebranding:** point the Brand scale at another primitive scale (for example `Purple`). Buttons, links, focus and selection all follow.
+- **A new component:** add its component tokens, each pointing to an existing semantic token. Only add a semantic token when a new *meaning* is needed.
+- Keep names simple and follow the pattern above. If a name needs explaining, it’s the wrong name.
+
+## From Figma to code
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Step</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>1. Tokens are designed as Figma variables, in collections that match the layers</td><td>Ordin Figma file</td></tr>
+<tr><td>2. They are exported to JSON in the W3C design-token format (DTCG)</td><td>`tokens/*.json`</td></tr>
+<tr><td>3. A build script turns them into CSS variables, light and dark</td><td>`npm run tokens` → `dist/tokens.css`</td></tr>
+<tr><td>4. Components read the CSS variables</td><td>`var(--button-primary-background-default)`</td></tr>
+<tr><td>5. This Storybook reads the same files, so these docs are always up to date</td><td>`dist/tokens.json`</td></tr>
+</tbody>
+</table>
+</div>
+
+The JSON files are numbered by layer:
+
+```
+tokens/
+  01-primitive.json          raw palette
+  02-brand.json              brand scale → one primitive scale
+  03-semantic.light.json     meanings, light
+  03-semantic.dark.json      meanings, dark
+  04-component.json          what each component uses
+  06-typescale.json          type styles
+  07-sizing-spacing.json     sizes, spacing, radius
+  08-effects.json            shadows
+```
+
+## See the tokens
+
+- **Colours:** every semantic colour, light and dark.
+- **Typography:** the type scale.
+- **Spacing & radius:** the spacing and radius steps.
+- Each component’s docs page lists its **design tokens** at the bottom.

@@ -22,10 +22,10 @@ export function Sidebar({ brand = 'Kestrel', product = 'ERP', modules = defaultM
   const collapse = Button({ label: '', variant: 'ghost', startIcon: 'panel' });
   collapse.classList.add('o-btn--icon'); collapse.setAttribute('aria-label', 'Collapse sidebar'); collapse.querySelector('span')?.remove();
   el.querySelector('.o-sidebar__head').append(collapse);
-  // Expand button sits at the top of the rail and only shows while the panel is collapsed.
+  // Expand button sits at the bottom of the rail (as in Figma) and only shows while the panel is collapsed.
   const expand = Button({ label: '', variant: 'ghost', startIcon: 'panel' });
   expand.classList.add('o-btn--icon', 'o-sidebar__expand'); expand.setAttribute('aria-label', 'Expand sidebar'); expand.querySelector('span')?.remove();
-  el.querySelector('.o-sidebar__rail').prepend(expand);
+  el.querySelector('.o-sidebar__rail').append(expand);
   const panel = el.querySelector('.o-sidebar__panel');
   panel.id = panel.id || `o-panel-${Math.random().toString(36).slice(2, 8)}`;
   [collapse, expand].forEach((b) => b.setAttribute('aria-controls', panel.id));

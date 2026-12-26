@@ -1,6 +1,6 @@
 /* Sidebar: matches the Ordin Figma "Sidebar" (rail 72 + panel 240; logo bar 56; items 36; sub-items 32 with tree line). */
 .o-sidebar { display: flex; flex-direction: column; width: 312px; height: 100%; background: var(--sidebar-background); font-family: var(--font-family-sans); flex: none; }
-.o-sidebar__logo { height: 56px; display: flex; align-items: center; gap: var(--spacing-8); padding: 0 var(--spacing-20); border-right: var(--border-width-1) solid var(--sidebar-border); border-bottom: var(--border-width-1) solid var(--sidebar-border);
+.o-sidebar__logo { height: 56px; display: flex; align-items: center; justify-content: center; gap: var(--spacing-8); padding: 0 var(--spacing-20); border-right: var(--border-width-1) solid var(--sidebar-border); border-bottom: var(--border-width-1) solid var(--sidebar-border);
   font-size: var(--heading-h4-size); font-weight: var(--font-weight-semibold); color: var(--text-base-primary); }
 .o-sidebar__logo span { color: var(--text-base-muted); font-weight: var(--font-weight-regular); }
 .o-sidebar__mark { width: 24px; height: 24px; border-radius: var(--radius-item); background: var(--background-brand-default); color: var(--text-brand-on-brand); display: grid; place-items: center; font-size: 13px; }
@@ -37,7 +37,7 @@
 .o-side-sub .o-badge { height: 18px; padding: 0 6px; }
 
 .o-sidebar { transition: width .18s ease; }
-.o-sidebar__expand { display: none; margin: 0 auto var(--spacing-4); }
+.o-sidebar__expand { display: none; margin: auto auto var(--spacing-4); }
 .o-sidebar--collapsed { width: 72px; }
 .o-sidebar--collapsed .o-sidebar__expand { display: inline-flex; }
 .o-sidebar--collapsed .o-sidebar__name { display: none; }

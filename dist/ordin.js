@@ -747,7 +747,7 @@ function jt({ brand: e = "Kestrel", product: s = "ERP", modules: t = Be, activeM
   const c = D({ label: "", variant: "ghost", startIcon: "panel" });
   c.classList.add("o-btn--icon"), c.setAttribute("aria-label", "Collapse sidebar"), c.querySelector("span")?.remove(), i.querySelector(".o-sidebar__head").append(c);
   const d = D({ label: "", variant: "ghost", startIcon: "panel" });
-  d.classList.add("o-btn--icon", "o-sidebar__expand"), d.setAttribute("aria-label", "Expand sidebar"), d.querySelector("span")?.remove(), i.querySelector(".o-sidebar__rail").prepend(d);
+  d.classList.add("o-btn--icon", "o-sidebar__expand"), d.setAttribute("aria-label", "Expand sidebar"), d.querySelector("span")?.remove(), i.querySelector(".o-sidebar__rail").append(d);
   const u = i.querySelector(".o-sidebar__panel");
   u.id = u.id || `o-panel-${Math.random().toString(36).slice(2, 8)}`, [c, d].forEach((v) => v.setAttribute("aria-controls", u.id));
   const p = (v, $) => {
