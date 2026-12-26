@@ -1,0 +1,7 @@
+/* Number input: matches the Ordin Figma "Number input" (prefix menu with divider, numeric value). */
+.o-number .o-input input { font-variant-numeric: tabular-nums; font-weight: var(--font-weight-medium); }
+.o-number__prefix { position: relative; display: flex; align-items: center; gap: var(--spacing-4); padding-right: var(--spacing-8); border-right: var(--border-width-1) solid var(--number-input-divider); }
+.o-number__prefix select { appearance: none; -webkit-appearance: none; border: 0; outline: 0; background: transparent; padding: 0 18px 0 0; cursor: pointer;
+  color: var(--field-text-affix); font: var(--font-weight-regular) var(--body-md-size)/var(--body-md-line-height) var(--font-family-sans); }
+.o-number__prefix .o-icon { position: absolute; right: var(--spacing-8); width: 14px; height: 14px; color: var(--field-icon-default); pointer-events: none; }
+.o-number__prefix:focus-within { border-radius: 4px; box-shadow: var(--focus-default); }

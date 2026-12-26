@@ -1,0 +1,27 @@
+/* Radio and Radio group: match the Ordin Figma "Radio" (16px round box) and "Radio group" (label, gap 8). */
+.o-radio { display: inline-flex; align-items: flex-start; gap: var(--spacing-8); cursor: pointer; font-family: var(--font-family-sans); }
+.o-radio__control { position: relative; display: flex; align-items: center; height: 20px; flex: none; }
+.o-radio input { position: absolute; inset: 0; width: var(--size-selection); height: 20px; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
+.o-radio__box { width: var(--size-selection); height: var(--size-selection); border-radius: var(--radius-pill); display: grid; place-items: center; pointer-events: none;
+  border: var(--border-width-1) solid var(--selection-border-default); background: var(--selection-background-default); transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+.o-radio__box::after { content: ''; width: 6px; height: 6px; border-radius: var(--radius-pill); background: var(--selection-icon-checked); opacity: 0; }
+.o-radio:hover .o-radio__box { border-color: var(--selection-border-hover); }
+.o-radio input:checked + .o-radio__box { background: var(--selection-background-checked); border-color: var(--selection-border-checked); }
+.o-radio input:checked + .o-radio__box::after { opacity: 1; }
+.o-radio:hover input:checked + .o-radio__box { background: var(--selection-background-checked-hover); }
+.o-radio input:focus-visible + .o-radio__box { border-color: var(--selection-border-focus); box-shadow: var(--focus-default); }
+.o-radio__content { display: flex; flex-direction: column; gap: var(--spacing-2); }
+.o-radio__label { font-size: var(--body-md-size); line-height: var(--body-md-line-height); color: var(--selection-label-default); }
+.o-radio__desc { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--selection-description-default); }
+
+.o-radio-group { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-8); font-family: var(--font-family-sans); }
+.o-radio-group legend { padding: 0; margin-bottom: var(--spacing-8); font: var(--font-weight-medium) var(--label-md-size)/var(--label-md-line-height) var(--font-family-sans); color: var(--field-label-default); }
+.o-radio-group__options { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.o-radio-group--horizontal .o-radio-group__options { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-16); }
+.o-radio-group--error .o-radio__box { border-color: var(--selection-border-error); }
+.o-radio-group--error .o-field__helper { color: var(--field-helper-error); }
+.o-radio-group--readonly .o-radio { cursor: default; }
+.o-radio-group--readonly .o-radio__box, .o-radio-group--readonly input:checked + .o-radio__box { background: var(--selection-background-readonly); border-color: var(--selection-border-readonly); }
+.o-radio-group--readonly .o-radio__box::after { background: var(--selection-icon-readonly); }
+.o-radio-group--disabled { opacity: var(--opacity-disabled); }
+.o-radio-group--disabled .o-radio { cursor: not-allowed; }

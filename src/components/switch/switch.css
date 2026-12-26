@@ -1,0 +1,19 @@
+/* Switch: matches the Ordin Figma "Switch" (track 32x18, padding 2, thumb 14). */
+.o-switch { display: inline-flex; align-items: flex-start; gap: var(--spacing-8); cursor: pointer; font-family: var(--font-family-sans); }
+.o-switch--left { flex-direction: row-reverse; }
+.o-switch__control { position: relative; display: flex; align-items: center; height: 20px; flex: none; }
+.o-switch input { position: absolute; inset: 0; width: 32px; height: 20px; margin: 0; opacity: 0; cursor: inherit; z-index: 1; }
+.o-switch__track { width: 32px; height: 18px; padding: 2px; border-radius: var(--radius-pill); background: var(--switch-track-off); pointer-events: none; transition: background-color .15s ease-out, box-shadow .15s ease-out; }
+.o-switch__thumb { display: block; width: 14px; height: 14px; border-radius: var(--radius-pill); background: var(--switch-thumb-default); box-shadow: var(--shadow-sm); transition: transform .15s ease-out; }
+.o-switch:hover .o-switch__track { background: var(--switch-track-off-hover); }
+.o-switch input:checked + .o-switch__track { background: var(--selection-background-checked); }
+.o-switch:hover input:checked + .o-switch__track { background: var(--selection-background-checked-hover); }
+.o-switch input:checked + .o-switch__track .o-switch__thumb { transform: translateX(14px); }
+.o-switch input:focus-visible + .o-switch__track { box-shadow: var(--focus-default); }
+.o-switch__content { display: flex; flex-direction: column; gap: var(--spacing-2); }
+.o-switch__label { font-size: var(--body-md-size); line-height: var(--body-md-line-height); color: var(--selection-label-default); }
+.o-switch__desc { font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--selection-description-default); }
+.o-switch--readonly { cursor: default; }
+.o-switch--readonly .o-switch__track, .o-switch--readonly input:checked + .o-switch__track { background: var(--selection-border-readonly); }
+.o-switch--disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .o-switch__thumb, .o-switch__track { transition: none; } }

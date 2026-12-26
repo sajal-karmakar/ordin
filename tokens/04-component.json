@@ -1036,5 +1036,29 @@
       "$type": "color",
       "$value": "{text.base.muted}"
     }
+  },
+  "switch": {
+    "track": {
+      "off": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      },
+      "off-hover": {
+        "$type": "color",
+        "$value": "{border.base.input}"
+      }
+    },
+    "thumb": {
+      "default": {
+        "$type": "color",
+        "$value": "{icon.brand.on-brand}"
+      }
+    }
+  },
+  "number-input": {
+    "divider": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    }
   }
 }

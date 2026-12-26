@@ -616,6 +616,10 @@
   --page-header-border: var(--border-base-default);
   --page-header-title: var(--text-base-primary);
   --page-header-meta: var(--text-base-muted);
+  --switch-track-off: var(--border-base-default);
+  --switch-track-off-hover: var(--border-base-input);
+  --switch-thumb-default: var(--icon-brand-on-brand);
+  --number-input-divider: var(--border-base-default);
 }
 
 /* 08 Effects: shadows and focus rings (colours follow light / dark) */

@@ -1,0 +1,16 @@
+/* Textarea: matches the Ordin Figma "Textarea" (min 80 high, padding 8/12, optional counter). */
+.o-textarea { display: flex; border: var(--border-width-1) solid var(--field-border-default); border-radius: var(--radius-control); background: var(--field-background-default); padding: var(--spacing-8) var(--spacing-12); transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+.o-textarea:hover { border-color: var(--field-border-hover); }
+.o-textarea:focus-within { border-color: var(--field-border-focus); box-shadow: var(--focus-default); }
+.o-textarea textarea { flex: 1; min-height: 62px; resize: vertical; border: 0; outline: 0; background: transparent; padding: 0; color: var(--field-text-default);
+  font: var(--font-weight-regular) var(--body-md-size)/var(--body-md-line-height) var(--font-family-sans); }
+.o-textarea textarea::placeholder { color: var(--field-text-placeholder); }
+.o-field__foot { display: flex; justify-content: space-between; gap: var(--spacing-8); }
+.o-field__counter { font-size: var(--body-xs-size); line-height: var(--body-xs-line-height); color: var(--field-helper-default); margin-left: auto; font-variant-numeric: tabular-nums; }
+.o-field--error .o-textarea { border-color: var(--field-border-error); }
+.o-field--error .o-textarea:focus-within { box-shadow: var(--focus-error); }
+.o-field--warning .o-textarea { border-color: var(--field-border-warning); }
+.o-field--readonly .o-textarea, .o-field--readonly .o-textarea:hover { background: var(--field-background-readonly); border-color: var(--field-border-readonly); }
+.o-field--readonly .o-textarea textarea { resize: none; }
+.o-field--disabled .o-textarea { pointer-events: none; }
+.o-field__counter.is-over { color: var(--field-helper-error); }
