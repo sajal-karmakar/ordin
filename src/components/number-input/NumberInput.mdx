@@ -47,6 +47,7 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 - People type **plain digits**. While they type, the field shows the number as typed, with no commas.
 - When they **leave the field**, it groups the digits in lakh and crore (4,50,000.00) and shows the set number of decimals.
 - **↑ ↓** keys raise or lower the value by 1.
+- If people type something that isn’t a number, like “4.5L”, the text **stays** and the field shows an error: “Enter a number, like 450000.” It clears as soon as the value is a number.
 - Phones show a number keyboard (`inputmode="decimal"`).
 
 <DD doStory={Stories.DoGrouped} dont={Stories.DontUngrouped}

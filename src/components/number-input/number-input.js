@@ -22,10 +22,24 @@ export function NumberInput({ label = 'Amount', value = '', placeholder = '0.00'
     ${helper ? `<span class="o-field__helper" id="${helpId}">${helper}</span>` : ''}`;
   const input = wrap.querySelector('input');
   input.value = value === '' ? '' : fmt(parse(value), decimals);
-  input.addEventListener('focus', () => { const n = parse(input.value); if (Number.isFinite(n)) input.value = String(n); });
+  input.addEventListener('focus', () => { const raw = input.value; if (/^-?[\d,]*\.?\d*$/.test(raw.trim())) { const n = parse(raw); if (Number.isFinite(n)) input.value = String(n); } });
+  // Not-a-number text is kept and flagged, so people can fix it instead of losing it.
+  const baseClass = wrap.className;
+  const baseHelper = helper;
+  const showInvalid = (bad) => {
+    wrap.className = bad ? `${baseClass.replace(/ o-field--\w+/, '')} o-field--error` : baseClass;
+    if (bad || state === 'error') input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    let h = wrap.querySelector('.o-field__helper');
+    const text = bad ? 'Enter a number, like 450000' : baseHelper;
+    if (!h && text) { h = document.createElement('span'); h.className = 'o-field__helper'; h.id = `${id}-help`; wrap.append(h); input.setAttribute('aria-describedby', h.id); }
+    if (h) { h.textContent = text; h.hidden = !text; }
+  };
   input.addEventListener('blur', () => {
-    let n = parse(input.value);
-    if (!Number.isFinite(n)) { input.value = ''; return; }
+    const raw = input.value.trim();
+    let n = parse(raw);
+    const bad = raw !== '' && (!Number.isFinite(n) || !/^-?[\d,]*\.?\d*$/.test(raw));
+    showInvalid(bad);
+    if (raw === '' || bad) return;
     if (min !== undefined) n = Math.max(min, n);
     if (max !== undefined) n = Math.min(max, n);
     input.value = fmt(n, decimals);
