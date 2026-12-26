@@ -16,11 +16,13 @@ export function RadioGroup({ info = '', label = 'Payment method', options = ['Ca
       <span class="o-radio__content"><span class="o-radio__label">${o.label}</span>${o.description ? `<span class="o-radio__desc">${o.description}</span>` : ''}</span></label>`).join('')}</div>
     ${helper ? `<span class="o-field__helper" id="${name}-help">${helper}</span>` : ''}`;
   el.querySelectorAll('input').forEach((i) => {
-    if (state === 'readonly') { i.setAttribute('aria-readonly', 'true'); i.addEventListener('click', (e) => e.preventDefault()); }
+    if (state === 'readonly') { i.addEventListener('click', (e) => e.preventDefault()); }
     if (state === 'error') i.setAttribute('aria-invalid', 'true');
     i.addEventListener('change', () => onChange?.(i.value));
   });
+  el.setAttribute('role', 'radiogroup');
   if (required) el.setAttribute('aria-required', 'true');
+  if (state === 'readonly') el.setAttribute('aria-readonly', 'true');
   addFieldInfo(el, info);
   return el;
 }

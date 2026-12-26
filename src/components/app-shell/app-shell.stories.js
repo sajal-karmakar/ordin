@@ -33,7 +33,7 @@ export const JournalVouchers = {
       [Input({ label: 'Narration', placeholder: 'What is this voucher for?' }), Select({ label: 'Debit ledger', options: ['Cash in hand', 'Office rent', 'Salaries'] }), Select({ label: 'Credit ledger', options: ['City Bank — Current', 'BRAC Bank — Savings'] }), Input({ label: 'Amount', prefix: 'BDT', placeholder: '0.00' })].forEach((x) => { x.style.width = '100%'; f.append(x); });
       openSheet({ size: 'sm', title: 'New journal voucher', description: 'It is saved as a draft until you submit it.', body: f, primaryLabel: 'Save draft', onPrimary: () => showToast({ type: 'success', title: 'Draft saved', description: 'JV-0249 was saved as a draft.' }) });
     });
-    main.append(ph);
+    const page = document.createElement('main'); page.className = 'o-shell__page'; page.append(ph);
     const content = document.createElement('div'); content.className = 'o-shell__content';
     const alert = Alert({ tone: 'warning', title: '3 vouchers are waiting for your approval', description: 'The oldest was submitted 2 days ago.', actionLabel: 'Review now' });
     alert.style.maxWidth = 'none';
@@ -48,7 +48,7 @@ export const JournalVouchers = {
     show({ page: 1, perPage: 10 });
     box.append(Pagination({ total: all.length, noun: 'vouchers', onChange: show }));
     content.append(box);
-    main.append(content);
+    page.append(content); main.append(page);
     shell.append(main);
     return shell;
   },

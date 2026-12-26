@@ -40,7 +40,7 @@ export function CheckboxGroup({ info = '', label = 'Store category', options = [
     input.addEventListener('change', () => { input.checked ? checked.add(o.label) : checked.delete(o.label); onChange?.([...checked]); });
     box.append(c);
   });
-  if (required) el.setAttribute('aria-required', 'true');
+  if (required) el.querySelector('legend .o-field__required')?.insertAdjacentHTML('afterend', '<span class="o-visually-hidden"> (required)</span>');
   addFieldInfo(el, info);
   return el;
 }

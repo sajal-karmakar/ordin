@@ -40,6 +40,7 @@ export function Command({ groups = DEFAULT, placeholder = 'Search pages and acti
       });
       list.append(grp);
     });
+    list.setAttribute('role', rows.length ? 'listbox' : 'status');
     if (!rows.length) list.innerHTML = `<div class="o-command__empty">${icon('search')}<span>No results for “${input.value.trim()}”</span><span class="o-menu__desc">Try a page name, like “vouchers”</span></div>`;
     setActive(0);
   };
