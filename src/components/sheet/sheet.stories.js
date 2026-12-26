@@ -36,6 +36,7 @@ export default {
 
 export const Default = {};
 export const Medium = { args: { size: 'md' } };
+export const WithBack = { name: 'With back', args: { title: 'Add trims', description: 'Step 2 of 2 · Booking HMKS1FB1', backLabel: 'Back to booking', primaryLabel: 'Add', withForm: false }, render: ({ withForm, ...args }) => Sheet({ ...args, onBack: () => {} }) };
 
 export const Try = {
   name: 'Try it',

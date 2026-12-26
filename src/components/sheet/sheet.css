@@ -8,3 +8,4 @@
 div.o-sheet { height: 560px; }
 @media (prefers-reduced-motion: no-preference) { dialog.o-sheet[open] { animation: o-sheet-in .22s ease-out; } }
 @keyframes o-sheet-in { from { transform: translateX(32px); opacity: 0; } }
+.o-sheet__back { flex: none; margin: -4px 0 0 -8px; }

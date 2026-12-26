@@ -64,6 +64,14 @@ Both are **modal**: the page behind can’t be used until the sheet closes.
 
 <Canvas of={Stories.Details} sourceState="none" />
 
+### Going back
+
+- When a sheet has a **second step**, like adding trims to a booking, show a **back button** before the title (`onBack`). It returns to the first step inside the same sheet.
+- Label it for screen readers with where it goes: `backLabel: 'Back to booking'`.
+- Don’t use it to close the sheet; that’s what × and Cancel are for.
+
+<Canvas of={Stories.WithBack} sourceState="none" />
+
 ### Buttons
 
 - The **primary** button is on the right of the footer: “Save”, “Create booking”, “Edit”.
@@ -95,7 +103,7 @@ On small screens, the sheet shrinks so it never runs off the screen.
 ## Anatomy
 
 <div className="o-doc-anatomy">
-  <span><b>1</b> Scrim</span><span><b>2</b> Header: title, description, close</span><span><b>3</b> Body (scrolls)</span><span><b>4</b> Footer: tertiary, cancel, primary</span>
+  <span><b>1</b> Scrim</span><span><b>2</b> Header: back (optional), title, description, close</span><span><b>3</b> Body (scrolls)</span><span><b>4</b> Footer: tertiary, cancel, primary</span>
 </div>
 
 ```js
@@ -123,7 +131,7 @@ Change a prop to see the sheet update.
 <Canvas of={Stories.Default} sourceState="none" />
 <Controls of={Stories.Default} />
 
-`openSheet(options)` opens a modal sheet and returns a `close()` function. It takes the props above plus `body`, `onPrimary` and `onClose`, and works the same way as `openDialog`. `Sheet()` draws one in place, for mockups and docs.
+`openSheet(options)` opens a modal sheet and returns a `close()` function. It takes the props above plus `body`, `onPrimary`, `onClose`, and `onBack` / `backLabel` for the back button, and works the same way as `openDialog`. `Sheet()` draws one in place, for mockups and docs.
 
 ## Accessibility
 
