@@ -1,7 +1,7 @@
 import { Card, Stat } from './card.js';
 import { ProgressBar } from '../progress/progress.js';
 export default {
-  title: 'Components/Content/Card', render: (args) => Card({ ...args, body: ProgressBar({ label: 'Spent ৳ 48.0L of ৳ 64.0L', value: 75, helper: '' }) }),
+  title: 'Components/Content/Card', tags: ['!autodocs'], render: (args) => Card({ ...args, body: ProgressBar({ label: 'Spent ৳ 48.0L of ৳ 64.0L', value: 75, helper: '' }) }),
   argTypes: { size: { control: 'inline-radio', options: ['default', 'sm'] } },
   args: { title: 'Monthly budget', description: 'Accounts & Finance · Nov 2026', size: 'default', clickable: false, actionIcon: 'more', primaryLabel: '', secondaryLabel: '' },
   parameters: { docs: { description: { component: 'Groups related content on a surface. A clickable card is one big link; don\'t put other buttons inside it.' } } },

@@ -1,0 +1,89 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './description-list.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Description list
+
+<p className="o-doc-lede">Label and value pairs that show a record’s details, like a voucher’s number, date, party, amount and status.</p>
+
+<Canvas of={Stories.OneColumn} />
+
+## Usage guidelines
+
+### When to use
+
+- To show the **details of one record** that people read, not edit: a voucher summary, a booking in a Sheet.
+- For **read-only** values next to a form, like who created a record and when.
+
+### When not to use
+
+- For values people **edit**: use form fields.
+- For **many records**: use a Table.
+- For a **sequence of events**: use Timeline.
+
+### Layout
+
+- **One column, horizontal** (label left, value right) for narrow spaces like a Sheet.
+- **Two to four columns, vertical** (label above value) for summaries across a page.
+- Keep related values **next to each other**: Date beside Due date, Amount beside Currency.
+
+<Canvas of={Stories.TwoColumns} sourceState="none" />
+
+### Values
+
+- **Text** for most values.
+- **Amount** for money: right-aligned in tabular numbers, with the currency.
+- **Badge** for a status.
+- **Link** to open a related record, like the party. Give it an `href`.
+- When a value is empty, show “—”, not a blank space.
+
+### Labels
+
+- Short nouns in sentence case, without a colon: “Voucher no.”, “Party”.
+- Use the same label as the form field the value came from.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Value (text, amount, badge or link)</span><span><b>3</b> Divider</span>
+</div>
+
+```js
+import { DescriptionList } from 'ordin';
+sheetBody.append(DescriptionList({ items: [
+  { label: 'Voucher no.', value: 'JV-2026-01187' },
+  { label: 'Party', value: 'Rahim Textiles Ltd.', type: 'link', href: '/parties/rahim' },
+  { label: 'Amount', value: '৳ 12,40,000.00', type: 'amount' },
+  { label: 'Status', value: 'Posted', type: 'badge' },
+] }));
+```
+
+## API reference
+
+<Canvas of={Stories.OneColumn} sourceState="none" />
+<Controls of={Stories.OneColumn} />
+
+## Accessibility
+
+- Uses a real description list (`<dl>`, `<dt>`, `<dd>`), so screen readers pair each label with its value.
+- Status badges are text, not only colour.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Label / value</td><td>`--description-list-label`, `--description-list-value`</td></tr>
+<tr><td>Link</td><td>`--description-list-link`</td></tr>
+<tr><td>Divider</td><td>`--description-list-divider`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Sheet:** often shows a record’s details as a Description list.
+- **Badge:** for status values.

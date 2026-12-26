@@ -1,0 +1,97 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './image-thumbnail.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Image thumbnail
+
+<p className="o-doc-lede">A small preview of an image, like a fabric swatch on a booking. A row of thumbnails shows a few images and a “+N” for the rest.</p>
+
+<Canvas of={Stories.Group} />
+
+## Usage guidelines
+
+### When to use
+
+- To show **photos attached to a record**: swatches, samples, product shots.
+- In **tables and lists**, to help people recognise a record at a glance.
+- As a way to **open images full size** in a Lightbox.
+
+### When not to use
+
+- For **documents** like PDFs: show them as File items.
+- For **people**: use Avatar.
+
+### Types
+
+- **Image:** the picture itself.
+- **Count:** “+3” for the images that didn’t fit. Clicking it opens the rest.
+- **Empty:** a placeholder icon when a record has no image yet.
+- **Selected:** a brand border, when picking one image from several.
+
+<Canvas of={Stories.Types} sourceState="none" />
+
+### Size
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Size</th><th>Use for</th></tr></thead>
+<tbody>
+<tr><td>sm (32px)</td><td>Table rows</td></tr>
+<tr><td>md (48px)</td><td>Lists and forms (default)</td></tr>
+<tr><td>lg (72px)</td><td>Record details and galleries</td></tr>
+</tbody>
+</table>
+</div>
+
+<Canvas of={Stories.Sizes} sourceState="none" />
+
+### Groups
+
+- Show up to about **4** thumbnails, then a count. Keep the row on one line.
+- Clicking any thumbnail opens the **Lightbox** at that image.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Frame</span><span><b>2</b> Image, count or placeholder</span><span><b>3</b> Selected border</span>
+</div>
+
+```js
+import { ThumbnailGroup, openLightbox } from 'ordin';
+row.append(ThumbnailGroup({ images: swatches, max: 4, onOpen: (i) => openLightbox({ images: swatches, index: i }) }));
+```
+
+## API reference
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`ThumbnailGroup({ images, max, size, onOpen })` builds the row with the “+N” count.
+
+## Accessibility
+
+- Images need **real `alt` text**: what the image shows, like “Navy single jersey swatch”.
+- With `onClick`, a thumbnail is a button, so it works with the keyboard; selected thumbnails set `aria-pressed`.
+- The count reads as “3 more images”, and the empty placeholder as “No image”.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Frame</td><td>`--thumbnail-background`, `--thumbnail-border`, `--thumbnail-border-hover`</td></tr>
+<tr><td>Selected</td><td>`--thumbnail-border-selected`</td></tr>
+<tr><td>Count / empty</td><td>`--thumbnail-count-text`, `--thumbnail-empty-background`</td></tr>
+<tr><td>Corners</td><td>`--radius-4`, `--radius-6`, `--radius-8` by size</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Lightbox:** opens images full size.
+- **File upload:** to add images.
+- **Avatar:** for people.

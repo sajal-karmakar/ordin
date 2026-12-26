@@ -1,6 +1,6 @@
 import { Avatar } from './avatar.js';
 export default {
-  title: 'Components/Content/Avatar', render: (args) => Avatar(args),
+  title: 'Components/Content/Avatar', tags: ['!autodocs'], render: (args) => Avatar(args),
   argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
   args: { name: 'Sajal Ahmed', src: '', size: 'md' },
   parameters: { docs: { description: { component: 'Shows a person: their photo, or their initials when there is no photo.' } } },

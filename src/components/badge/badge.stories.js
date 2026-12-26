@@ -1,7 +1,7 @@
 import { Badge } from './badge.js';
 
 export default {
-  title: 'Components/Content/Badge',
+  title: 'Components/Content/Badge', tags: ['!autodocs'],
   render: (args) => Badge(args),
   argTypes: {
     variant: { control: 'inline-radio', options: ['solid', 'subtle', 'outline'] },

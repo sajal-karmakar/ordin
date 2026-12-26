@@ -1,0 +1,100 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './badge.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Badge
+
+<p className="o-doc-lede">A small label that shows a status or a count, like “Approved” on a voucher or “12” next to a menu item.</p>
+
+<Canvas of={Stories.AllTones} />
+
+## Usage guidelines
+
+### When to use
+
+- To show the **status** of a record: Draft, In review, Approved, Rejected, Posted.
+- To show a **count** next to a label: unread notifications, items in a tab.
+- To **tag** a record with a short category.
+
+### When not to use
+
+- For **actions**: badges aren’t clickable. Use a Button.
+- For **long text** or sentences: use an Alert or helper text.
+- For **filters** people can turn on and off: use a filter chip or Checkbox.
+
+### Choosing a tone
+
+Pick the tone by meaning, and use the same tone for the same status everywhere.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Tone</th><th>Use for</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Neutral</td><td>No judgement, or counts</td><td>Draft, 12</td></tr>
+<tr><td>Info</td><td>In progress</td><td>In review, Sent</td></tr>
+<tr><td>Success</td><td>Done and good</td><td>Approved, Posted, Paid</td></tr>
+<tr><td>Warning</td><td>Needs attention soon</td><td>Pending, Due today</td></tr>
+<tr><td>Error</td><td>Failed or blocked</td><td>Rejected, Overdue</td></tr>
+</tbody>
+</table>
+</div>
+
+### Choosing a variant
+
+- **Subtle** (default): for statuses in tables and lists. Calm enough to repeat on every row.
+- **Solid**: for one important badge that must stand out, like “Overdue” on a page header.
+- **Outline**: for quiet tags or categories.
+- Add a **dot** to show a live status, like “In review”. Add an **icon** only when it helps people scan.
+
+<Canvas of={Stories.WithDot} sourceState="none" />
+
+### Content
+
+- One or two words, in **sentence case**: “In review”, not “IN REVIEW”.
+- Use the **same words** for the same status across the product.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Container</span><span><b>2</b> Dot or icon (optional)</span><span><b>3</b> Label</span>
+</div>
+
+```js
+import { Badge } from 'ordin';
+cell.append(Badge({ label: 'Approved', tone: 'success' }));
+```
+
+## API reference
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+## Accessibility
+
+- The meaning is in the **words**, not only the colour, so it works for colour-blind people.
+- The dot is decorative and hidden from screen readers.
+- For a count with no label nearby, give the surrounding element a label that says what is counted, like “Notifications, 12 unread”.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Subtle</td><td>`--badge-{tone}-background-subtle`, `--badge-{tone}-foreground-subtle`</td></tr>
+<tr><td>Solid</td><td>`--badge-{tone}-background-solid`, `--badge-{tone}-foreground-solid`</td></tr>
+<tr><td>Outline</td><td>`--badge-{tone}-border-outline`</td></tr>
+<tr><td>Shape</td><td>`--radius-pill`</td></tr>
+</tbody>
+</table>
+</div>
+
+`{tone}` is `neutral`, `info`, `success`, `warning` or `error`.
+
+## Related components
+
+- **Table:** shows status badges in rows.
+- **Tabs** and **Sidebar:** show counts.
+- **Alert:** for messages longer than a word or two.

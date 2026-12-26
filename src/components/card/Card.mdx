@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './card.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Card
+
+<p className="o-doc-lede">A box that groups content about one thing, like a budget, a summary number or a record, with an optional title, actions and footer.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- On **dashboards**, to show one number or chart per card: total payable, vouchers this month.
+- To group a **small set of related content** on a page, like a budget with its progress.
+- As a **link to a record**, when the whole card opens it (`clickable`).
+
+### When not to use
+
+- For **lists of records** people compare or sort: use a Table.
+- To wrap **every section** of a page: too many boxes make a page busy. Use headings and space.
+- Inside another card.
+
+### Stat cards
+
+- Use the **Stat** content for dashboard numbers: the value, a trend badge and what it’s compared with.
+- Say whether the trend is **good or bad** (`good`), not only up or down. More expenses going up is bad news.
+
+<Canvas of={Stories.StatCards} sourceState="none" />
+
+### Content
+
+- **Title:** what the card is about, in a few words: “Monthly budget”.
+- **Description:** context like the module and period: “Accounts & Finance · Nov 2026”.
+- Keep the content short. If people need more, link to the full page.
+
+### Actions
+
+- Put **one icon action** (like ⋯ More actions) in the top-right corner.
+- Use a **footer** with buttons only when the card holds a small form.
+- A **clickable** card is one big link: it can’t hold other buttons or links.
+
+<Canvas of={Stories.WithFooter} sourceState="none" />
+<Canvas of={Stories.Clickable} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Container</span><span><b>2</b> Title</span><span><b>3</b> Description</span><span><b>4</b> Action (optional)</span><span><b>5</b> Content</span><span><b>6</b> Footer (optional)</span>
+</div>
+
+```js
+import { Card, Stat } from 'ordin';
+grid.append(Card({ title: 'Total payable', description: '', size: 'sm', body: Stat({ value: '৳ 12,34,567', delta: '8%', trend: 'up', good: false }) }));
+```
+
+## API reference
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Card()` returns a `<section>`, or an `<a>` when `clickable`. `Stat()` builds the number-and-trend content.
+
+## Accessibility
+
+- The title is a heading (`<h3>`), so screen-reader users can jump between cards.
+- A clickable card is a single link; its title is what screen readers read.
+- The icon action is labelled (`actionLabel`, default “More actions”).
+- The trend shows ▲ or ▼ and the number, not only green or red.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Container</td><td>`--card-background`, `--card-border-default`, `--shadow-xs`, `--radius-overlay`</td></tr>
+<tr><td>Hover / focus (clickable)</td><td>`--card-border-hover`, `--card-border-focus`, `--focus-default`</td></tr>
+<tr><td>Text</td><td>`--card-title`, `--card-description`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Chart:** for charts inside cards.
+- **Progress bar:** for budgets and targets.
+- **Table:** for lists of records.

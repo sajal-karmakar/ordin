@@ -1,0 +1,74 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './kbd.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Kbd
+
+<p className="o-doc-lede">Shows a key or keyboard shortcut, like Ctrl K, in menus, tooltips and the search field.</p>
+
+<Canvas of={Stories.Shortcut} />
+
+## Usage guidelines
+
+### When to use
+
+- Next to an action that **has a shortcut**: in a Menu item, a Tooltip, or the Header search.
+- In **help text** that tells people which key to press: “Press Esc to close.”
+
+### When not to use
+
+- For shortcuts that **don’t exist**. Only show keys the app really responds to.
+- As decoration or for code: use a code style instead.
+
+### Content
+
+- Write keys the way they’re printed: **Ctrl**, **Shift**, **Alt**, **Esc**, **Enter**, letters in capitals.
+- Separate keys with a space: `'Ctrl K'` shows as two keys.
+- On Mac, show **⌘** instead of Ctrl if you detect the platform.
+
+### Size
+
+- **md** in help text and the search field.
+- **sm** inside Menu items and Tooltips.
+
+<Canvas of={Stories.Small} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Key</span><span><b>2</b> Gap between keys</span>
+</div>
+
+```js
+import { Kbd } from 'ordin';
+help.append('Press ', Kbd({ keys: 'Ctrl K', size: 'sm' }), ' to search.');
+```
+
+## API reference
+
+<Canvas of={Stories.Shortcut} sourceState="none" />
+<Controls of={Stories.Shortcut} />
+
+## Accessibility
+
+- Uses the `<kbd>` element, which screen readers understand as keyboard input.
+- Showing a shortcut doesn’t make it work: make sure the app listens for it, and that everything also works without it.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Key</td><td>`--kbd-background`, `--kbd-border`, `--kbd-text`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Menu:** shows shortcuts next to items.
+- **Tooltip:** shows a shortcut after its text.
+- **Header:** shows Ctrl K in the search field.

@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './empty-state.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Empty state
+
+<p className="o-doc-lede">What a list, table or panel shows when there is nothing in it. It says why it’s empty and what people can do next.</p>
+
+<Canvas of={Stories.NoData} />
+
+## Usage guidelines
+
+### When to use
+
+Use the type that matches why it’s empty:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Type</th><th>When</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>No data</td><td>Nothing has been created yet</td><td>“No vouchers yet” · New voucher</td></tr>
+<tr><td>No results</td><td>A search or filter found nothing</td><td>“No vouchers match ‘Zeta’” · Clear filters</td></tr>
+<tr><td>Error</td><td>The data couldn’t load</td><td>“Couldn’t load vouchers” · Try again</td></tr>
+</tbody>
+</table>
+</div>
+
+<Canvas of={Stories.NoResults} sourceState="none" />
+<Canvas of={Stories.Error} sourceState="none" />
+
+### Content
+
+- **Title:** say what’s missing, specifically: “No vouchers yet”, not “No data”.
+- **Description:** one sentence on why, or what will appear here.
+- **Action:** the most useful next step: create the first record, clear the filters, try again.
+- For errors, add a **link** to get help, like “Contact support”.
+
+### Size
+
+- **sm** inside small panels and cards.
+- **md** in tables and lists (most places).
+- **lg** for a whole empty page, like a new module.
+
+### Behaviour
+
+- Show it **in place** of the empty content, inside the same box, so the page layout doesn’t jump.
+- While data is **loading**, show a Skeleton, not an empty state.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Icon</span><span><b>2</b> Title</span><span><b>3</b> Description</span><span><b>4</b> Action (optional)</span><span><b>5</b> Link (optional)</span>
+</div>
+
+```js
+import { EmptyState } from 'ordin';
+const empty = EmptyState({ type: 'no-results', title: `No vouchers match “${q}”`, description: 'Try another name or clear the filters.', actionLabel: 'Clear filters', actionIcon: 'x' });
+empty.querySelector('.o-empty__actions .o-btn').addEventListener('click', clearFilters);
+tableBody.replaceChildren(empty);
+```
+
+## API reference
+
+<Canvas of={Stories.NoData} sourceState="none" />
+<Controls of={Stories.NoData} />
+
+## Accessibility
+
+- The icon is decorative and hidden from screen readers; the title and description carry the meaning.
+- When results change because of a search, announce the new state (for example with an `aria-live` region around the list).
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Icon circle</td><td>`--empty-state-media-background`, `--empty-state-media-icon`</td></tr>
+<tr><td>Error icon circle</td><td>`--empty-state-media-background-error`, `--empty-state-media-icon-error`</td></tr>
+<tr><td>Text</td><td>`--empty-state-title`, `--empty-state-description`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Skeleton:** while data is loading.
+- **Table:** shows an empty state when there are no rows.
+- **Alert:** for errors that affect the whole page.

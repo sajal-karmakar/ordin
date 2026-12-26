@@ -1,0 +1,91 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './timeline.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Timeline
+
+<p className="o-doc-lede">A record’s history, newest first: who created it, changed it, approved or rejected it, and when.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- In a record’s **History** tab, or a side panel, to show what happened to it.
+- To show an **audit trail** of approvals and changes.
+
+### When not to use
+
+- For steps that **haven’t happened yet**, or a fixed process: use Stepper.
+- For many records: use a Table with a date column.
+
+### Event types
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Type</th><th>Icon</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>created</td><td>Plus</td><td>“Sajal created the booking”</td></tr>
+<tr><td>updated</td><td>Pencil</td><td>“Sajal updated the booking · Rev. 1”</td></tr>
+<tr><td>approved</td><td>Tick, green</td><td>“Rahim approved the booking”</td></tr>
+<tr><td>rejected</td><td>Cross, red</td><td>“Karim rejected the booking”</td></tr>
+</tbody>
+</table>
+</div>
+
+### Content
+
+- **Title:** who did what, in the past tense: “Rahim approved the booking”.
+- **Meta:** the detail and the time: “Finish qty 10.76 → 12.00 kg · Yesterday, 16:05”, “Reason: quantity mismatch”.
+- For changes, show **old → new** values, so people don’t have to compare versions themselves.
+- Use **relative times** for recent events (Today, Yesterday) and dates for older ones.
+- Order **newest first**.
+
+### Long histories
+
+- Show the latest 10 or so, then a “Show more” button.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Event icon</span><span><b>2</b> Connector line</span><span><b>3</b> Title</span><span><b>4</b> Meta (detail and time)</span>
+</div>
+
+```js
+import { Timeline } from 'ordin';
+historyTab.append(Timeline({ label: 'Booking history', items: events.map((e) => ({ type: e.type, title: e.title, meta: e.meta })) }));
+```
+
+## API reference
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+## Accessibility
+
+- It is an ordered list (`<ol>`) with a label, so screen readers say how many events there are.
+- The icons are decorative; the title says what happened, so meaning doesn’t rely on colour.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Created / updated</td><td>`--background-brand-subtle`, `--icon-brand-default`, `--background-layer-surface`, `--icon-base-muted`</td></tr>
+<tr><td>Approved</td><td>`--background-status-success-subtle`, `--icon-status-success`</td></tr>
+<tr><td>Rejected</td><td>`--background-status-error-subtle`, `--icon-status-error`</td></tr>
+<tr><td>Line</td><td>`--border-base-default`, `--border-base-strong`</td></tr>
+<tr><td>Text</td><td>`--text-base-primary`, `--text-base-muted`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Stepper:** for steps still to come.
+- **Tabs:** a History tab often holds the timeline.
+- **Avatar:** to show who did each event.

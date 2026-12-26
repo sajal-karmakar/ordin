@@ -1,0 +1,92 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './avatar.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Avatar
+
+<p className="o-doc-lede">A small circle that shows who someone is: their photo, or their initials when there’s no photo.</p>
+
+<Canvas of={Stories.Initials} />
+
+## Usage guidelines
+
+### When to use
+
+- Next to a **person’s name**: the signed-in user in the Header, who created or approved a record, comments and history.
+- In a **group** to show several people at a glance, like the approvers of a booking.
+
+### When not to use
+
+- For **companies or parties**: use their name, or a logo image if you have one.
+- As **decoration**: an avatar should always stand for a real person.
+
+### Photo or initials
+
+- Show the **photo** when there is one. If it fails to load, a person icon shows instead.
+- Otherwise show **initials**: the first letters of the first two words of the name (“Sajal Ahmed” → “SA”).
+- With **no name**, a generic person icon shows.
+
+<Canvas of={Stories.NoName} sourceState="none" />
+
+### Size
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Size</th><th>Use for</th></tr></thead>
+<tbody>
+<tr><td>sm</td><td>Lists, tables, comments, avatar groups</td></tr>
+<tr><td>md</td><td>The Header and most places (default)</td></tr>
+<tr><td>lg</td><td>Profile pages and person cards</td></tr>
+</tbody>
+</table>
+</div>
+
+<Canvas of={Stories.Sizes} sourceState="none" />
+
+### Groups
+
+- Overlap avatars in a row to show several people. Show up to about 4, then a count for the rest.
+- Always make the full list of names available, for example in a Tooltip or next to the group.
+
+<Canvas of={Stories.Group} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Circle</span><span><b>2</b> Photo, initials or person icon</span>
+</div>
+
+```js
+import { Avatar } from 'ordin';
+row.prepend(Avatar({ name: 'Rahim Uddin', size: 'sm' }));
+```
+
+## API reference
+
+<Canvas of={Stories.Initials} sourceState="none" />
+<Controls of={Stories.Initials} />
+
+## Accessibility
+
+- A photo has the person’s name as its `alt` text. Initials are read as the full name (`role="img"` with `aria-label`), not as letters.
+- If the name is already written next to the avatar, the avatar repeats it for screen readers; that’s fine for single avatars, but in dense lists consider hiding it with `aria-hidden="true"`.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Circle / initials</td><td>`--avatar-background`, `--avatar-text`, `--radius-pill`</td></tr>
+<tr><td>Photo / fallback icon</td><td>`--avatar-image-background`, `--avatar-image-icon`</td></tr>
+<tr><td>Size</td><td>`--avatar-size`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Header:** shows the signed-in person’s avatar.
+- **Timeline:** shows who did what.
