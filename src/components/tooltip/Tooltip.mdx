@@ -65,6 +65,7 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 - It appears after a **short delay** (300ms) on hover, so it doesn’t flash while the pointer moves across the page.
 - It also appears when the target gets **keyboard focus**, and hides on blur.
 - **Esc** hides it.
+- It **stays open while the pointer is over it**, so people who zoom in can move onto it and read it.
 
 ## Anatomy
 
@@ -98,7 +99,7 @@ Change a prop to see the tooltip update.
 
 ## Accessibility
 
-- The tooltip has `role="tooltip"` and is linked to its target with `aria-describedby`.
+- The tooltip has `role="tooltip"` and is linked to its target with `aria-describedby`, unless it only repeats the target’s `aria-label`; then it isn’t linked, so screen readers don’t say the label twice.
 - It shows on **keyboard focus** as well as hover, so keyboard users get the same label.
 - **Esc** hides it without moving focus.
 - A tooltip **doesn’t replace a label**. Icon buttons still need an `aria-label`; the tooltip is the visible version of it.

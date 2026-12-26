@@ -19,7 +19,8 @@ export function addTooltip(target, { text, shortcut = '', side = 'top', delay = 
   tip.classList.remove('o-tooltip--static');
   tip.id = `o-tip-${++uid}`;
   tip.setAttribute('role', 'tooltip');
-  target.setAttribute('aria-describedby', tip.id);
+  // If the tooltip only repeats the target's aria-label, don't link it too, or screen readers say it twice.
+  if ((target.getAttribute('aria-label') || '').trim().toLowerCase() !== String(text).trim().toLowerCase()) target.setAttribute('aria-describedby', tip.id);
   let timer;
   const place = () => {
     const r = target.getBoundingClientRect(), t = tip.getBoundingClientRect(), x = window.scrollX, y = window.scrollY, gap = 8;
@@ -29,7 +30,11 @@ export function addTooltip(target, { text, shortcut = '', side = 'top', delay = 
   };
   const show = () => { clearTimeout(timer); timer = setTimeout(() => { document.body.append(tip); place(); }, delay); };
   const hide = () => { clearTimeout(timer); tip.remove(); };
-  target.addEventListener('mouseenter', show); target.addEventListener('mouseleave', hide);
+  // Stay open while the pointer is over the target or the tooltip itself (WCAG 1.4.13), with a short grace period to move between them.
+  const hideSoon = () => { clearTimeout(timer); timer = setTimeout(() => { if (document.activeElement !== target) tip.remove(); }, 120); };
+  tip.addEventListener('mouseenter', () => clearTimeout(timer));
+  tip.addEventListener('mouseleave', hideSoon);
+  target.addEventListener('mouseenter', show); target.addEventListener('mouseleave', hideSoon);
   target.addEventListener('focus', show); target.addEventListener('blur', hide);
   target.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   return hide;
