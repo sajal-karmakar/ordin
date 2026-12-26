@@ -1,0 +1,113 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './breadcrumb.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Breadcrumb
+
+<p className="o-doc-lede">A trail of links above the page title that shows where the page sits in the app, and lets people jump back to any level above it.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- On pages that sit **two or more levels deep**: Module → List → Record, like Accounts & Finance → Vouchers → JV-0142.
+- When people arrive **directly** on a deep page, from a link or a notification, and need to see where they are.
+- At the top of the **Page header**, above the title.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Top-level pages, like a module’s dashboard</td><td>Nothing: the Sidebar already shows where people are</td></tr>
+<tr><td>Steps in a process</td><td>Stepper</td></tr>
+<tr><td>Sections of the same page</td><td>Tabs</td></tr>
+<tr><td>Going back to the previous page, whatever it was</td><td>A Back button or link; breadcrumbs show the structure, not the history</td></tr>
+</tbody>
+</table>
+</div>
+
+### Levels
+
+- Start at the **module** (Accounts & Finance), then the **list** (Vouchers), then the **record** (JV-0142).
+- Show the **structure of the app**, not the path people clicked. The same page always has the same breadcrumb.
+- The **last item is the current page**. It isn’t a link, and it is shown in a stronger text colour.
+- Every other item is a link to that level.
+- Keep it to **about 4 levels**. If the app is deeper than that, simplify the structure.
+
+### Labels
+
+- Use the **same names** people see in the Sidebar and on the page titles, so they recognise each level.
+- For records, use the **record number or name**: “JV-0142”, “HMKS1FB1”. Not “Details”.
+- Keep labels short. Don’t add “Home”: the module name is the top level.
+
+<DD doStory={Stories.DoNames} dont={Stories.DontNames}
+  doText="Use the real names of each level."
+  dontText="Don’t use generic names like “Module” or “Details”." />
+
+### Placement
+
+- Put the breadcrumb **at the top of the page content**, above the title, aligned with it.
+- On narrow screens it **wraps** onto more lines rather than hiding levels.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Link to a level</span><span><b>2</b> Separator (chevron)</span><span><b>3</b> Current page</span>
+</div>
+
+```js
+import { Breadcrumb } from 'ordin';
+
+page.prepend(Breadcrumb({ items: ['Accounts & Finance', 'Vouchers', 'Journal vouchers', 'JV-0142'] }));
+```
+
+## API reference
+
+Change the items to see the breadcrumb update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Breadcrumb()` returns a `<nav>` with an ordered list. Every item except the last is a link.
+
+## Accessibility
+
+- It is a `<nav>` landmark labelled “Breadcrumb”, so screen-reader users can jump to it.
+- The levels are an ordered list (`<ol>`), so screen readers say how many levels there are.
+- The current page has `aria-current="page"`.
+- The chevrons are decorative and hidden from screen readers.
+- Links are reached with **Tab** and opened with **Enter**, and show a visible focus ring.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Link</td><td>`--breadcrumb-link-text-default`, `--breadcrumb-link-text-hover`</td></tr>
+<tr><td>Current page</td><td>`--breadcrumb-current-text`</td></tr>
+<tr><td>Separator</td><td>`--breadcrumb-separator`</td></tr>
+<tr><td>Type / gap</td><td>`--body-sm-size`, `--spacing-4`</td></tr>
+<tr><td>Focus ring</td><td>`--focus-default`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Page header:** shows the breadcrumb above the title.
+- **Sidebar:** the main navigation between modules and pages.
+- **Tabs:** for sections within a page.
