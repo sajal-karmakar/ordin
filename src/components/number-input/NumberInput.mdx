@@ -1,0 +1,161 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './number-input.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Number input
+
+<p className="o-doc-lede">A field for amounts and quantities. People type plain digits, and it groups them the Bangladeshi way (4,50,000.00) when they leave the field.</p>
+
+<Canvas of={Stories.Amount} />
+
+## Usage guidelines
+
+### When to use
+
+- For **money**: voucher amounts, prices, budgets, with the currency in front.
+- For **quantities and measurements**: kg, metres, pieces, GSM, %, with the unit after.
+- When the value will be **added up, compared or checked** against a limit, so it must be a real number.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Numbers that aren’t amounts: phone numbers, IDs, account numbers, postcodes</td><td>Input (they can start with 0 and are never added up)</td></tr>
+<tr><td>Dates</td><td>Date picker</td></tr>
+<tr><td>Picking from a few fixed values, like 1, 2 or 3 shifts</td><td>Select or Radio group</td></tr>
+</tbody>
+</table>
+</div>
+
+<DD doStory={Stories.DoTextForIds} dont={Stories.DontNumberForIds}
+  doText="Use an Input for numbers that are really codes."
+  dontText="Don’t use a Number input for a phone number. It drops the leading 0 and adds commas." />
+
+### How it behaves
+
+- People type **plain digits**. While they type, the field shows the number as typed, with no commas.
+- When they **leave the field**, it groups the digits in lakh and crore (4,50,000.00) and shows the set number of decimals.
+- **↑ ↓** keys raise or lower the value by 1.
+- Phones show a number keyboard (`inputmode="decimal"`).
+
+<DD doStory={Stories.DoGrouped} dont={Stories.DontUngrouped}
+  doText="Use Number input so big amounts are easy to read."
+  dontText="Don’t show long amounts as one block of digits." />
+
+### Currency and units
+
+- Put the **currency before** the number. Use the **currency menu** when people can pick it (BDT, USD, EUR), or a **fixed prefix** when it can’t change.
+- Put the **unit after** the number as a suffix: kg, m, pcs, GSM, %.
+- Keep the label for the thing, not the unit: label “Fabric weight”, suffix “GSM”.
+
+<DD doStory={Stories.DoUnitInSuffix} dont={Stories.DontUnitInLabel}
+  doText="Put the unit in the suffix, next to the number."
+  dontText="Don’t put the unit in the label." />
+
+<Canvas of={Stories.FixedPrefix} sourceState="none" />
+<Canvas of={Stories.Quantity} sourceState="none" />
+
+### Decimals
+
+- Match decimals to the data: **2** for money, **0** for pieces and percentages, as many as needed for weights.
+- Use the same number of decimals for the same kind of value everywhere, so columns line up in tables and totals.
+
+### Limits
+
+- Set `min` and `max` when there are real limits, like a discount of 0–20%.
+- **Always say the range** in the helper text: “Between 0 and 20%.” Values outside the range are adjusted to the nearest limit when people leave the field, so they need to know why the number changed.
+- For limits that depend on other data, like a PO balance, check on submit and show an **error** instead of changing the value.
+
+<Canvas of={Stories.WithRange} sourceState="none" />
+
+### Validation
+
+- Use **error** when the value isn’t allowed and the form can’t be saved: “Must be less than the PO balance of BDT 3,20,000.”
+- Use **warning** for values that are allowed but unusual: “Higher than usual for this payee.”
+- Put the limit and the currency in the message, so people know what to type.
+
+<Canvas of={Stories.Error} sourceState="none" />
+<Canvas of={Stories.Warning} sourceState="none" />
+
+### Read only and disabled
+
+- Use **read only** for amounts that are fixed, like a posted voucher total. People can still focus and copy them.
+- Use **disabled** only when the field will become available later, and say what unlocks it.
+
+<Canvas of={Stories.ReadOnly} sourceState="none" />
+
+### Width and alignment
+
+- Size the field to the **largest expected value**. In tables, right-align amounts so the digits line up.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Label</span><span><b>2</b> Currency menu or prefix (optional)</span><span><b>3</b> Number</span><span><b>4</b> Suffix (optional)</span><span><b>5</b> Helper or message</span>
+</div>
+
+- Built on the **Input** field: 32px tall, same borders and states.
+- The currency menu is split from the number by a thin divider (`--number-input-divider`).
+
+```js
+import { NumberInput } from 'ordin';
+
+const amount = NumberInput({ label: 'Amount', currencies: ['BDT', 'USD'], currency: 'BDT', required: true });
+const field = amount.querySelector('input');
+field.addEventListener('blur', () => {
+  const value = parseFloat(field.value.replace(/,/g, ''));   // 450000
+  setAmount(value);
+});
+form.append(amount);
+```
+
+## API reference
+
+Change a prop to see the field update.
+
+<Canvas of={Stories.Amount} sourceState="none" />
+<Controls of={Stories.Amount} />
+
+`NumberInput()` returns a wrapper `<div class="o-field o-number">`. The input shows a formatted string, so **remove the commas** before using the value: `parseFloat(input.value.replace(/,/g, ''))`. The currency is in `el.querySelector('select')?.value`.
+
+## Accessibility
+
+- The input is a text field with `inputmode="decimal"`, not `type="number"`, so screen readers read the full value and browsers don’t change it on scroll.
+- The label is tied to the input, and helper or error text is linked with `aria-describedby`.
+- The currency menu is a native `<select>` labelled “Currency”, so it works with the keyboard and screen readers.
+- Errors set `aria-invalid="true"` and show a text message, so they don’t rely on colour alone.
+- **↑ ↓** change the value by 1.
+
+## Design tokens
+
+Number input uses the Input field tokens, plus:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Field, text, helper</td><td>`--field-*` (same as Input)</td></tr>
+<tr><td>Prefix / suffix text</td><td>`--field-text-affix`</td></tr>
+<tr><td>Currency menu chevron</td><td>`--field-icon-default`</td></tr>
+<tr><td>Divider after the currency</td><td>`--number-input-divider`</td></tr>
+<tr><td>Focus ring</td><td>`--focus-default`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Input:** for phone numbers, IDs and other text-like numbers.
+- **Table:** shows amounts right-aligned.
+- **Chart:** uses the same BDT formatting (`formatBDT`).
