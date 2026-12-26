@@ -1,0 +1,127 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './tabs.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Tabs
+
+<p className="o-doc-lede">A row of labels that switches between sections of the same record or page, like a voucher’s Lines, Attachments and History. Only one section shows at a time.</p>
+
+<Canvas of={Stories.WithPanels} />
+
+## Usage guidelines
+
+### When to use
+
+- To split **one record** into sections people look at one at a time: Lines, Attachments, Approval, History.
+- When the sections are **parallel**: each is a different view of the same thing, and people don’t need to see two at once.
+- To save space on a busy page, like a Page header with tabs under the title.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Moving between modules or pages of the app</td><td>Sidebar</td></tr>
+<tr><td>Steps people go through in order</td><td>Stepper</td></tr>
+<tr><td>Filtering the same list (All / Pending / Approved)</td><td>A filter or Select above the list</td></tr>
+<tr><td>Picking a value in a form</td><td>Radio group or Select</td></tr>
+<tr><td>People need to compare sections side by side</td><td>Show the sections on one page, one under another</td></tr>
+</tbody>
+</table>
+</div>
+
+### Labels
+
+- Keep labels to **one or two words**: “Lines”, “Attachments”, “History”.
+- Use **nouns** in sentence case. Don’t use verbs; tabs show content, they don’t run actions.
+- Add a **count** when it helps people decide where to look: “Attachments 2”. Leave it out when it’s always zero or doesn’t matter.
+
+<DD doStory={Stories.DoShort} dont={Stories.DontLong}
+  doText="Short nouns people can scan."
+  dontText="Don’t write long labels." />
+
+### Number and order
+
+- Use **2 to about 6 tabs**. With more, people stop noticing the last ones.
+- Put the **most-used** section first. It is selected when the page opens.
+- Keep the same tabs, in the same order, on every record of the same type.
+
+### Content
+
+- Each tab shows **its own panel** under the row. The tab row stays in place while the panel changes.
+- Switching tabs **doesn’t lose anything**: keep what people typed in each panel.
+- Don’t put a Save button in each tab. If tabs contain a form, save the whole form once.
+
+### Placement
+
+- Put tabs **at the top** of the content they switch, full width, with the line under them.
+- In a Page header, tabs sit under the title and actions.
+- Don’t put tabs on the side or at the bottom, where people miss them.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Tab list (with line)</span><span><b>2</b> Tab label</span><span><b>3</b> Count (optional)</span><span><b>4</b> Selected indicator</span><span><b>5</b> Tab panel</span>
+</div>
+
+- **Tab:** 40px tall, 24px between tabs.
+- **Indicator:** a 2px brand line under the selected tab.
+
+```js
+import { Tabs } from 'ordin';
+
+const panels = [linesPanel, attachmentsPanel, approvalPanel, historyPanel];
+const tabs = Tabs({
+  label: 'Voucher sections',
+  tabs: [{ label: 'Lines', count: 3 }, { label: 'Attachments', count: 2 }, { label: 'Approval' }, { label: 'History' }],
+  onChange: (i) => panels.forEach((p, j) => { p.hidden = i !== j; }),
+});
+page.append(tabs, ...panels);
+```
+
+## API reference
+
+Change a prop to see the tabs update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`Tabs()` returns the tab list. It doesn’t hold the panels: show and hide your panels in `onChange`, and give each one `role="tabpanel"`.
+
+## Accessibility
+
+- Follows the WAI-ARIA tabs pattern: `role="tablist"` with a label, and `role="tab"` with `aria-selected` on each tab.
+- The tab list is **one Tab stop**. **← →** move to the next tab and select it; **Home / End** jump to the first or last.
+- Focus shows a visible ring on the tab.
+- Give each panel `role="tabpanel"` so screen readers know where the tab’s content is.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Label</td><td>`--tabs-line-text-default`, `-hover`, `-active`, `-disabled`</td></tr>
+<tr><td>Indicator</td><td>`--tabs-line-indicator`</td></tr>
+<tr><td>Line under the tabs</td><td>`--tabs-line-border`</td></tr>
+<tr><td>Spacing / type</td><td>`--spacing-24`, `--spacing-6`, `--label-md-size`</td></tr>
+<tr><td>Focus ring</td><td>`--focus-default`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Page header:** often has tabs under the title.
+- **Sidebar:** for moving between modules and pages.
+- **Stepper:** for steps in order.
