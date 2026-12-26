@@ -1,0 +1,97 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './lightbox.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Lightbox
+
+<p className="o-doc-lede">Shows images at full size over the page, like fabric swatches or sample photos on a booking. With several images, people can move between them.</p>
+
+<Canvas of={Stories.Try} />
+
+## Usage guidelines
+
+### When to use
+
+- To view **photos attached to a record** at full size: swatches, samples, damage photos.
+- Opened from an **Image thumbnail**, at the image people clicked.
+
+### When not to use
+
+- For **documents** like PDFs or Excel files: open them in a new tab or download them.
+- For images people need to **compare side by side**: show them on the page.
+- For forms or other content: use Dialog.
+
+### Single and gallery
+
+- With **one image** (Single), it shows the image with its name and details.
+- With **several** (Gallery), it adds previous / next buttons and a counter: “2 of 7”. The type follows the number of images.
+
+<Canvas of={Stories.Single} sourceState="none" />
+<Canvas of={Stories.Gallery} sourceState="none" />
+
+### Content
+
+- Give each image a **name** and short **details**: “Navy single jersey · 160 GSM”.
+- Show images **whole**, not cropped, on a neutral background.
+
+### Opening and closing
+
+- Opens at the image people clicked.
+- **← →** move between images; **Esc**, the close button or clicking outside closes it. Focus goes back to the thumbnail.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Scrim</span><span><b>2</b> Image</span><span><b>3</b> Previous / next (gallery)</span><span><b>4</b> Close</span><span><b>5</b> Name and details</span><span><b>6</b> Counter (gallery)</span>
+</div>
+
+```js
+import { ThumbnailGroup, openLightbox } from 'ordin';
+
+row.append(ThumbnailGroup({
+  images: swatches,               // [{ src, alt, name, details }]
+  onOpen: (i) => openLightbox({ images: swatches, index: i, title: 'Fabric swatches' }),
+}));
+```
+
+## API reference
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>`openLightbox({ images, index, title })`</td><td>Opens it as a modal at `index`. Returns a close function.</td></tr>
+<tr><td>`Lightbox({ images, index, title, onClose })`</td><td>Draws the content in place, for mockups and docs.</td></tr>
+</tbody>
+</table>
+</div>
+
+Each image is `{ src, alt, name, details }`.
+
+## Accessibility
+
+- Opens as a modal `<dialog>` labelled with its title; the page behind can’t be reached until it closes.
+- Images need real `alt` text.
+- Previous, next and close are labelled buttons. The counter is announced politely when the image changes.
+- **← →** move between images, **Esc** closes.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Scrim</td><td>`--dialog-scrim`</td></tr>
+<tr><td>Image area</td><td>`--background-layer-sunken`, `--radius-control`</td></tr>
+<tr><td>Name / details</td><td>`--text-base-primary`, `--text-base-muted`</td></tr>
+<tr><td>Buttons</td><td>Button (outline) tokens</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Image thumbnail:** opens the Lightbox.
+- **Dialog:** for content that isn’t images.

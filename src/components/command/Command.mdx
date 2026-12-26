@@ -1,0 +1,114 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './command.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Command
+
+<p className="o-doc-lede">A search box, opened with Ctrl K (⌘ K on Mac), that jumps to any page or runs an action by typing its name. Fast for people who know what they want.</p>
+
+<Canvas of={Stories.Try} />
+
+## Usage guidelines
+
+### When to use
+
+- As the app’s **global search and launcher**, opened from the Header search or **Ctrl K** anywhere.
+- To reach **pages deep in the menu** quickly: “Journal voucher”, “Trial balance”.
+- To run **common actions** without hunting for a button: “New payment voucher”, “Export trial balance”.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Filling a field from a long list</td><td>Combobox</td></tr>
+<tr><td>Searching inside one table</td><td>An Input with a search icon above the table</td></tr>
+<tr><td>Actions on one row or record</td><td>Menu</td></tr>
+<tr><td>The only way to reach something</td><td>Keep it in the Sidebar too; Command is a shortcut</td></tr>
+</tbody>
+</table>
+</div>
+
+### Groups and items
+
+- Group results by **kind**: Pages, Actions, Recent.
+- Item labels match the **page titles and button labels** people already know.
+- Add a short **description** when two items look alike: “Payment voucher · Accounts”.
+- Show a **shortcut** next to an item only if it really exists.
+
+<Canvas of={Stories.Results} sourceState="none" />
+
+### Searching
+
+- Results filter **as people type**, matching any part of the label.
+- The **first result is highlighted**, so Enter runs it straight away.
+- When nothing matches, say so and suggest what to try.
+
+<Canvas of={Stories.NoResults} sourceState="none" />
+
+### Opening and closing
+
+- Opens with **Ctrl K / ⌘ K** (`bindCommandShortcut()`), or by clicking the Header search.
+- Closes with **Esc**, by clicking outside, or after running an item. Focus goes back to where it was.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Search field</span><span><b>2</b> Group label</span><span><b>3</b> Item: icon, label, description, shortcut</span><span><b>4</b> Highlighted item</span><span><b>5</b> No results message</span>
+</div>
+
+```js
+import { bindCommandShortcut } from 'ordin';
+
+bindCommandShortcut({
+  groups: [
+    { group: 'Pages', items: [{ label: 'Journal vouchers', icon: 'file', onSelect: () => go('/vouchers/journal') }] },
+    { group: 'Actions', items: [{ label: 'New payment voucher', icon: 'plus', shortcut: 'N', onSelect: newVoucher }] },
+  ],
+});
+```
+
+## API reference
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>`Command({ groups, placeholder, onSelect, onClose })`</td><td>Draws the search box and results in place. `el.search(text)` filters from code.</td></tr>
+<tr><td>`openCommand(options)`</td><td>Opens Command as a modal. Returns a close function.</td></tr>
+<tr><td>`bindCommandShortcut(options)`</td><td>Opens it on Ctrl K / ⌘ K. Returns a function that removes the shortcut.</td></tr>
+</tbody>
+</table>
+</div>
+
+Each item is `{ label, icon, description, shortcut, onSelect }`.
+
+## Accessibility
+
+- The search field is a `combobox` that controls a `listbox` of results, so screen readers announce it as a search with suggestions.
+- Focus stays in the field; the highlighted result is announced with `aria-activedescendant`.
+- Keyboard: type to filter, **↑ ↓** to move, **Enter** to run, **Esc** to close.
+- Opened as a modal `<dialog>` labelled “Command menu”, so the page behind can’t be reached until it closes.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Panel</td><td>`--background-layer-overlay`, `--border-base-default`, `--shadow-lg`, `--radius-overlay`</td></tr>
+<tr><td>Scrim</td><td>`--dialog-scrim`</td></tr>
+<tr><td>Search</td><td>`--text-base-primary`, `--field-text-placeholder`, `--icon-base-muted`</td></tr>
+<tr><td>Items</td><td>List tokens, the same as Menu</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Header:** its search opens Command.
+- **Kbd:** shows Ctrl K and item shortcuts.
+- **Menu:** for actions on one item.

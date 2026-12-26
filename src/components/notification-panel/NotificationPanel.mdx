@@ -1,0 +1,107 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from './notification-panel.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Notification panel
+
+<p className="o-doc-lede">The list that opens from the bell in the Header. It collects updates people should know about, like approvals waiting for them, newest first.</p>
+
+<Canvas of={Stories.Default} />
+
+## Usage guidelines
+
+### When to use
+
+- For updates that **happen in the background** or come from **other people**: an approval waiting, a rejection, an export that’s ready.
+- For things people may want to **come back to** later.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>The result of something people just did</td><td>Toast</td></tr>
+<tr><td>A problem on the current page</td><td>Alert</td></tr>
+<tr><td>A decision needed right now</td><td>Alert dialog</td></tr>
+</tbody>
+</table>
+</div>
+
+### What to notify
+
+- Only things people need to **act on** or really **want to know**: “PRMK2FB1 is waiting for your approval”, “Karim rejected JV-0142”.
+- Don’t notify about people’s own actions; they already know.
+
+### Content
+
+- **Title:** what happened, with the record: “Karim rejected JV-0142”.
+- **Description:** the key detail: “Reason: quantity mismatch”.
+- **Time:** relative for recent items (“2 min ago”), dates for older ones.
+- Clicking an item **opens the record** and marks it as read.
+
+### Read and unread
+
+- **Unread** items have a dot and stronger text. The bell in the Header shows the unread count.
+- **Mark all as read** clears the dots. It turns off when everything is read.
+
+### Empty
+
+- When there’s nothing, the panel says so calmly: “You’re all caught up.”
+
+<Canvas of={Stories.Empty} sourceState="none" />
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Title</span><span><b>2</b> Mark all as read</span><span><b>3</b> Item: unread dot, title, description, time</span><span><b>4</b> Empty state</span>
+</div>
+
+```js
+import { NotificationPanel } from 'ordin';
+
+const panel = NotificationPanel({
+  items: notices.map((n) => ({ title: n.title, description: n.detail, time: n.when, read: n.read, onClick: () => open(n.link) })),
+  onChange: (unread) => updateBellCount(unread),
+});
+```
+
+## API reference
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Function</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>`NotificationPanel({ items, onChange })`</td><td>Builds the panel. `onChange(unread)` runs when the unread count changes.</td></tr>
+<tr><td>`NotificationItem({ title, description, time, read, onClick })`</td><td>One item on its own.</td></tr>
+</tbody>
+</table>
+</div>
+
+## Accessibility
+
+- The panel is a `<section>` labelled “Notifications”, with a heading.
+- Each item is a button, so it works with **Tab** and **Enter**. Unread items say “Unread” to screen readers; the dot is decorative.
+- The bell’s label carries the unread count: “Notifications, 12 unread”.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Panel</td><td>`--background-layer-overlay`, `--border-base-default`, `--shadow-lg`, `--radius-overlay`</td></tr>
+<tr><td>Item</td><td>`--text-base-primary`, `--text-base-muted`, `--list-item-background-hover`, `--radius-item`</td></tr>
+<tr><td>Unread dot</td><td>`--icon-brand-default`, `--border-brand-default`</td></tr>
+<tr><td>Empty icon</td><td>`--icon-base-muted`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Header:** the bell opens this panel.
+- **Toast:** for the result of the person’s own action.
+- **Alert:** for problems on the current page.
