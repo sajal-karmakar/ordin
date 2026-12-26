@@ -1,0 +1,149 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './menu.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Menu
+
+<p className="o-doc-lede">A list of actions that opens from a button, like “More actions” on a table row. It keeps less-used actions out of the way until people need them.</p>
+
+<Canvas of={Stories.Try} />
+
+## Usage guidelines
+
+### When to use
+
+- When there are **more actions than fit** as buttons, like on a table row or a page header.
+- For **less-used actions** next to the main ones: duplicate, export, archive.
+- To group **related actions** behind one button: Export → PDF, Excel.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>Picking a value for a form field</td><td>Select or Combobox</td></tr>
+<tr><td>One or two actions with room to show them</td><td>Buttons</td></tr>
+<tr><td>Moving between pages</td><td>Tabs, Sidebar or links</td></tr>
+<tr><td>Searching for actions across the app</td><td>Command</td></tr>
+<tr><td>The main action of a page</td><td>A primary Button, always visible</td></tr>
+</tbody>
+</table>
+</div>
+
+- **Never hide the main action** in a menu. People should see the most common action without opening anything.
+
+### The button that opens it
+
+- Use an **icon button with “⋯”** (`more`) for row and card actions, with a Tooltip and `aria-label` like “More actions”.
+- Use a **button with a label and a chevron** when the label helps: “Export ▾”.
+- Put the button where the actions apply: at the end of a table row, or next to the page header’s buttons.
+
+### Items
+
+- Start each item with a **verb**: “Edit”, “Duplicate”, “Download PDF”.
+- Keep labels to **one to three words**, in sentence case.
+- Use **icons** for all items or none. Don’t mix.
+- Add a **shortcut** only if it really exists in the app.
+- Use a **description** under an item only when the difference isn’t clear from the label.
+
+<DD doStory={Stories.DoVerbs} dont={Stories.DontNouns}
+  doText="Start with a verb and keep it short."
+  dontText="Don’t use nouns or long sentences." />
+
+### Order and groups
+
+- Put the **most-used** actions first.
+- Group related actions with a **group label** or a **divider**.
+- Put **destructive** actions like Delete **last**, after a divider, in red. Confirm them with an Alert dialog.
+- Keep the same order on every page, so people learn where things are.
+- Aim for **no more than about 7 items**. For longer lists, split into groups or rethink the actions.
+
+<DD doStory={Stories.DoOrder} dont={Stories.DontOrder}
+  doText="Common actions first, Delete last after a divider."
+  dontText="Don’t put Delete at the top where people click by habit." />
+
+<Canvas of={Stories.WithGroups} sourceState="none" />
+
+### Disabled items
+
+- Show an action as **disabled** when it exists but can’t be used right now, like Export while there is no data. It tells people the action is there.
+- If it will never be available to this person, **leave it out**.
+- Explain why with an item description if it isn’t obvious.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Trigger button</span><span><b>2</b> Container</span><span><b>3</b> Group label (optional)</span><span><b>4</b> Item: icon, label, shortcut</span><span><b>5</b> Divider</span><span><b>6</b> Destructive item</span>
+</div>
+
+```js
+import { Button, attachMenu, openAlertDialog } from 'ordin';
+
+const more = Button({ label: '', variant: 'ghost', startIcon: 'more' });
+more.classList.add('o-btn--icon');
+more.setAttribute('aria-label', 'More actions');
+
+attachMenu(more, {
+  items: [
+    { label: 'Edit', icon: 'pencil', onSelect: edit },
+    { label: 'Duplicate', icon: 'copy', onSelect: duplicate },
+    { divider: true },
+    { label: 'Delete', icon: 'trash', destructive: true, onSelect: async () => { if (await openAlertDialog({ title: 'Delete JV-0142?' })) remove(); } },
+  ],
+});
+```
+
+## API reference
+
+Change the items to see the menu update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`attachMenu(button, options)` opens the menu under the button and runs each item’s `onSelect` when it is picked. `Menu()` draws the list in place, for mockups and docs.
+
+## Accessibility
+
+- The trigger gets `aria-haspopup="menu"` and `aria-expanded`, so screen readers know it opens a menu.
+- The list has `role="menu"` and each row `role="menuitem"`. Dividers are `separator`s.
+- Keyboard:
+  - **Enter**, **Space** or **↓** on the button opens the menu and focuses the first item; **↑** focuses the last.
+  - **↑ ↓** move, **Home / End** jump to the first or last item.
+  - **Enter** or **Space** picks the item.
+  - **Esc** or **Tab** closes the menu and returns focus to the button.
+- Disabled items use `aria-disabled="true"` and are skipped by the arrow keys.
+
+## Design tokens
+
+Menu shares the list tokens with Option list.
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Container</td><td>`--list-background-default`, `--list-border-default`, `--shadow-md`, `--radius-overlay`</td></tr>
+<tr><td>Item</td><td>`--list-item-text-default`, `--list-item-icon-default`, `--list-item-background-hover`</td></tr>
+<tr><td>Destructive item</td><td>`--list-item-text-destructive`, `--list-item-icon-destructive`, `--list-item-background-destructive-hover`</td></tr>
+<tr><td>Shortcut / description</td><td>`--list-item-text-shortcut`, `--list-item-text-description`</td></tr>
+<tr><td>Group label / divider</td><td>`--list-label-default`, `--list-divider-default`</td></tr>
+<tr><td>Item shape</td><td>`--radius-item`, `--spacing-8`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Button:** the trigger.
+- **Option list:** the same list for picking values in Select-like fields.
+- **Alert dialog:** to confirm destructive items.
+- **Command:** to search actions across the app.
