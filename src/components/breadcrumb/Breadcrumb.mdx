@@ -71,7 +71,14 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 ```js
 import { Breadcrumb } from 'ordin';
 
-page.prepend(Breadcrumb({ items: ['Accounts & Finance', 'Vouchers', 'Journal vouchers', 'JV-0142'] }));
+page.prepend(Breadcrumb({
+  items: [
+    { label: 'Accounts & Finance', href: '/accounts' },
+    { label: 'Vouchers', href: '/accounts/vouchers' },
+    { label: 'Journal vouchers', href: '/accounts/vouchers/journal' },
+    'JV-0142',                       // current page: a plain name is enough
+  ],
+}));
 ```
 
 ## API reference
@@ -81,7 +88,7 @@ Change the items to see the breadcrumb update.
 <Canvas of={Stories.Default} sourceState="none" />
 <Controls of={Stories.Default} />
 
-`Breadcrumb()` returns a `<nav>` with an ordered list. Every item except the last is a link.
+`Breadcrumb()` returns a `<nav>` with an ordered list. Each item is a name or `{ label, href }`. Every item except the last is a link to its `href`; the last is the current page.
 
 ## Accessibility
 
