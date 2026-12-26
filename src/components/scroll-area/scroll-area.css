@@ -1,0 +1,7 @@
+.o-scroll-area { overflow: hidden; scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; border-radius: var(--radius-control); }
+.o-scroll-area--vertical { overflow-y: auto; } .o-scroll-area--horizontal { overflow-x: auto; } .o-scroll-area--both { overflow: auto; }
+.o-scroll-area:focus-visible { outline: 2px solid var(--border-brand-default); outline-offset: 2px; }
+.o-scroll-area::-webkit-scrollbar { width: 6px; height: 6px; }
+.o-scroll-area::-webkit-scrollbar-track { background: transparent; }
+.o-scroll-area:hover::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+.o-scroll-area::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: var(--radius-full); }

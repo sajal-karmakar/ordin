@@ -726,6 +726,20 @@
   --thumbnail-border-hover: var(--border-base-strong);
   --thumbnail-count-text: var(--text-base-muted);
   --thumbnail-border-selected: var(--border-brand-default);
+  --scrollbar-thumb: var(--border-base-strong);
+  --scrollbar-track: var(--background-state-muted);
+  --chart-grid: var(--border-base-default);
+  --chart-axis-line: var(--border-base-strong);
+  --chart-axis-label: var(--text-base-muted);
+  --chart-legend-text: var(--text-base-primary);
+  --chart-tooltip-background: var(--background-layer-overlay);
+  --chart-tooltip-border: var(--border-base-default);
+  --chart-tooltip-title: var(--text-base-primary);
+  --chart-tooltip-name: var(--text-base-muted);
+  --chart-tooltip-value: var(--text-base-primary);
+  --chart-donut-center-label: var(--text-base-muted);
+  --chart-donut-center-value: var(--text-base-primary);
+  --chart-donut-gap: var(--background-layer-surface);
 }
 
 /* 08 Effects: shadows and focus rings (colours follow light / dark) */

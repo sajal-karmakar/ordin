@@ -1590,5 +1590,73 @@
       "$type": "color",
       "$value": "{border.brand.default}"
     }
+  },
+  "scrollbar": {
+    "thumb": {
+      "$type": "color",
+      "$value": "{border.base.strong}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{background.state.muted}"
+    }
+  },
+  "chart": {
+    "grid": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    },
+    "axis": {
+      "line": {
+        "$type": "color",
+        "$value": "{border.base.strong}"
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      }
+    },
+    "legend": {
+      "text": {
+        "$type": "color",
+        "$value": "{text.base.primary}"
+      }
+    },
+    "tooltip": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.layer.overlay}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      },
+      "title": {
+        "$type": "color",
+        "$value": "{text.base.primary}"
+      },
+      "name": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      },
+      "value": {
+        "$type": "color",
+        "$value": "{text.base.primary}"
+      }
+    },
+    "donut": {
+      "center-label": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      },
+      "center-value": {
+        "$type": "color",
+        "$value": "{text.base.primary}"
+      },
+      "gap": {
+        "$type": "color",
+        "$value": "{background.layer.surface}"
+      }
+    }
   }
 }

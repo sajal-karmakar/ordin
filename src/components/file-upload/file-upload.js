@@ -16,8 +16,8 @@ export function FileItem({ name = 'Rahman_invoice_Nov.pdf', bytes = 2097152, pro
       ${state === 'uploading' ? `<div class="o-progress" role="progressbar" aria-label="Uploading ${name}" aria-valuenow="${progress}" aria-valuemin="0" aria-valuemax="100"><div class="o-progress__track"><div class="o-progress__fill" style="width:${progress}%"></div></div></div>` : ''}
       <span class="o-file-item__meta"${state === 'error' ? ' role="alert"' : ''}>${meta}</span></div>
     <div class="o-file-item__actions">
-      ${state === 'error' ? `<button type="button" class="o-btn o-btn--ghost o-btn--sm" data-act="retry">Retry</button>` : ''}
-      <button type="button" class="o-btn o-btn--ghost o-btn--sm o-btn--icon" data-act="remove" aria-label="${state === 'uploading' ? 'Cancel upload of' : 'Remove'} ${name}">${icon(state === 'uploading' ? 'x' : 'trash')}</button></div>`;
+      ${state === 'error' ? `<button type="button" class="o-btn o-btn--ghost" data-act="retry">Retry</button>` : ''}
+      <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-act="remove" aria-label="${state === 'uploading' ? 'Cancel upload of' : 'Remove'} ${name}">${icon(state === 'uploading' ? 'x' : 'trash')}</button></div>`;
   el.querySelector('[data-act="remove"]').addEventListener('click', () => { onRemove?.(); el.remove(); });
   el.querySelector('[data-act="retry"]')?.addEventListener('click', () => onRetry?.());
   return el;

@@ -41,3 +41,8 @@ export { Combobox } from './components/combobox/combobox.js';
 export { DatePicker, Calendar, formatDate, parseDate } from './components/date-picker/date-picker.js';
 export { FileUpload, FileItem } from './components/file-upload/file-upload.js';
 export { ImageThumbnail, ThumbnailGroup } from './components/image-thumbnail/image-thumbnail.js';
+export { BarChart, LineChart, AreaChart, DonutChart, Legend, LegendItem, ChartTooltip, formatBDT, shortBDT } from './components/chart/chart.js';
+export { ScrollArea } from './components/scroll-area/scroll-area.js';
+export { Command, openCommand, bindCommandShortcut } from './components/command/command.js';
+export { NotificationPanel, NotificationItem } from './components/notification-panel/notification-panel.js';
+export { Lightbox, openLightbox } from './components/lightbox/lightbox.js';

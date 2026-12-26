@@ -1,0 +1,11 @@
+.o-lightbox { width: 800px; max-width: calc(100vw - 32px); }
+.o-lightbox__content { display: flex; flex-direction: column; gap: var(--spacing-12); padding: 0 var(--spacing-24) var(--spacing-24); }
+.o-lightbox__stage { position: relative; display: grid; place-items: center; height: 420px; max-height: 60vh; border-radius: var(--radius-control); background: var(--background-layer-sunken); overflow: hidden; }
+.o-lightbox__stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.o-lightbox__prev, .o-lightbox__next { position: absolute; top: 50%; transform: translateY(-50%); }
+.o-lightbox__prev { left: var(--spacing-12); } .o-lightbox__next { right: var(--spacing-12); }
+.o-lightbox__info { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-16); font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); }
+.o-lightbox__details { color: var(--text-base-muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.o-lightbox__counter { flex: none; font-weight: var(--font-weight-semibold); color: var(--text-base-primary); font-variant-numeric: tabular-nums; }
+.o-lightbox-dialog { padding: 0; border: 0; background: none; overflow: visible; }
+.o-lightbox-dialog::backdrop { background: var(--dialog-scrim); }

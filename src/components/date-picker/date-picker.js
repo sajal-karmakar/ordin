@@ -28,16 +28,16 @@ export function Calendar({ type = 'single', value = null, month = null, min = nu
     const cells = Array.from({ length: 42 }, (_, i) => new Date(first.getFullYear(), first.getMonth(), first.getDate() + i));
     const [a, b] = type === 'range' ? sel : [sel, null];
     el.innerHTML = `<div class="o-calendar__body"><div class="o-calendar__head">
-      <button type="button" class="o-btn o-btn--ghost o-btn--sm o-btn--icon" data-nav="-1" aria-label="Previous month">${icon('chevronLeft')}</button>
+      <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-nav="-1" aria-label="Previous month">${icon('chevronLeft')}</button>
       <span class="o-calendar__title" aria-live="polite">${MONTHS[m]} ${y}</span>
-      <button type="button" class="o-btn o-btn--ghost o-btn--sm o-btn--icon" data-nav="1" aria-label="Next month">${icon('chevronRight')}</button></div>
+      <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-nav="1" aria-label="Next month">${icon('chevronRight')}</button></div>
       <table class="o-calendar__grid" role="grid" aria-label="${MONTHS[m]} ${y}"><thead><tr>${DAYS.map((d) => `<th scope="col" abbr="${d}">${d}</th>`).join('')}</tr></thead><tbody>
       ${[0, 1, 2, 3, 4, 5].map((r) => `<tr>${cells.slice(r * 7, r * 7 + 7).map((d) => {
         const isSel = same(d, a) || same(d, b); const inRange = a && b && d > a && d < b;
         const cls = ['o-calendar__day', d.getMonth() !== m && 'is-outside', isSel && 'is-selected', inRange && 'is-in-range', same(d, a) && b && 'is-range-start', same(d, b) && 'is-range-end', same(d, today) && 'is-today'].filter(Boolean).join(' ');
         return `<td role="gridcell" class="${inRange || (b && (same(d, a) || same(d, b))) ? 'o-calendar__cell--range' : ''}${same(d, a) && b ? ' is-start' : ''}${same(d, b) ? ' is-end' : ''}"><button type="button" class="${cls}" data-date="${d.toISOString()}" tabindex="${same(d, focusDay) ? 0 : -1}" aria-pressed="${isSel}"${disabled(d) ? ' disabled' : ''} aria-label="${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}">${d.getDate()}</button></td>`;
       }).join('')}</tr>`).join('')}</tbody></table></div>
-      ${showFooter ? `<div class="o-calendar__footer"><button type="button" class="o-btn o-btn--ghost o-btn--sm" data-act="today">Today</button><button type="button" class="o-btn o-btn--ghost o-btn--sm" data-act="clear">Clear</button></div>` : ''}`;
+      ${showFooter ? `<div class="o-calendar__footer"><button type="button" class="o-btn o-btn--ghost" data-act="today">Today</button><button type="button" class="o-btn o-btn--ghost" data-act="clear">Clear</button></div>` : ''}`;
     if (keepFocus) el.querySelector('.o-calendar__day[tabindex="0"]')?.focus();
   };
   const choose = (d) => {
