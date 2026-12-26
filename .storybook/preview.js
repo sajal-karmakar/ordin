@@ -12,9 +12,26 @@ export const initialGlobals = { theme: 'light' };
 export const decorators = [
   (story, context) => {
     const theme = context.globals.theme || 'light';
-    document.documentElement.setAttribute('data-theme', theme);
-    document.querySelectorAll('.docs-story').forEach((el) => el.setAttribute('data-theme', theme));
-    return story();
+    // Story view: the whole page follows the theme.
+    if (context.viewMode !== 'docs') {
+      document.documentElement.setAttribute('data-theme', theme);
+      return story();
+    }
+    // Docs view: the docs text stays light so it is always readable;
+    // only each example canvas switches to the chosen theme.
+    document.documentElement.setAttribute('data-theme', 'light');
+    const out = story();
+    const wrap = document.createElement('div');
+    wrap.setAttribute('data-theme', theme);
+    wrap.style.color = 'var(--text-base-primary)';
+    if (out instanceof Node) wrap.append(out); else wrap.innerHTML = out;
+    requestAnimationFrame(() => {
+      const canvas = wrap.closest('.docs-story');
+      if (!canvas) return;
+      canvas.setAttribute('data-theme', theme);
+      canvas.style.background = theme === 'dark' ? 'var(--background-layer-page)' : '';
+    });
+    return wrap;
   },
 ];
 

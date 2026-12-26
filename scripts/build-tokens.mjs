@@ -68,8 +68,8 @@ ${block(groups.semanticLight)}
 ${block(groups.semanticDark)}
 }
 
-/* 04 Component */
-:root {
+/* 04 Component: repeated on [data-theme] so a themed section inside a page resolves its own colours */
+:root, [data-theme="light"], [data-theme="dark"] {
 ${block(groups.component)}
 }
 
