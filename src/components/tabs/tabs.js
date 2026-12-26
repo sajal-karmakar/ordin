@@ -11,7 +11,7 @@ export function Tabs({ tabs = [{ label: 'Lines', count: 3 }, { label: 'Attachmen
   el.setAttribute('role', 'tablist');
   el.setAttribute('aria-label', label);
   const select = (i, focus) => {
-    el.querySelectorAll('.o-tab').forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; if (i === j && focus) t.focus(); });
+    el.querySelectorAll('.o-tab').forEach((t, j) => { t.setAttribute('aria-selected', String(i === j)); t.tabIndex = i === j ? 0 : -1; if (i === j) { if (focus) t.focus(); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } });
     onChange?.(i);
   };
   tabs.forEach((t, i) => {
