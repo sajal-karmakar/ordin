@@ -1,0 +1,156 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './toast.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Toast
+
+<p className="o-doc-lede">A short message in the bottom-right corner after an action, like “Voucher posted”. It closes by itself after a few seconds.</p>
+
+<Canvas of={Stories.Try} />
+
+## Usage guidelines
+
+### When to use
+
+- To **confirm an action** people just took: saved, approved, posted, copied.
+- To offer a quick **Undo** right after an action, like archiving a record.
+- To show that something is **in progress** in the background, then its result: “Posting voucher…” → “Voucher posted”.
+- To report a **failure of an action** people can retry: “Could not post the voucher.”
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A problem people must fix on this screen, or that blocks the task</td><td>Alert: it stays until fixed</td></tr>
+<tr><td>A mistake in a form field</td><td>The field’s own error message</td></tr>
+<tr><td>People must decide before continuing</td><td>Alert dialog</td></tr>
+<tr><td>Something important people mustn’t miss</td><td>Alert, or the Notification panel</td></tr>
+<tr><td>A long message or several steps</td><td>Alert or a page</td></tr>
+</tbody>
+</table>
+</div>
+
+### Choosing a type
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Type</th><th>Use it for</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Success</td><td>The action worked</td><td>Voucher posted</td></tr>
+<tr><td>Error</td><td>The action failed; usually with Retry</td><td>Could not post the voucher</td></tr>
+<tr><td>Warning</td><td>It worked, but something needs a look</td><td>Saved as draft. Two lines are missing a cost center.</td></tr>
+<tr><td>Info</td><td>Something will happen later</td><td>Exporting 248 vouchers. We’ll email you.</td></tr>
+<tr><td>Loading</td><td>The action is still running</td><td>Posting voucher…</td></tr>
+<tr><td>Default</td><td>A small, neutral confirmation</td><td>Link copied</td></tr>
+</tbody>
+</table>
+</div>
+
+### Content
+
+- Keep it **short**: a title of a few words, and at most **one line** of description. People may only glance at it.
+- Say **what happened**, using the record’s name or number: “PV-0142 was sent for payment.”
+- Use past tense for results (“Voucher posted”) and “…ing” for loading (“Posting voucher…”).
+
+<DD doStory={Stories.DoShort} dont={Stories.DontLong}
+  doText="Keep it to a glance."
+  dontText="Don’t write a paragraph. It will close before people finish reading." />
+
+### Action
+
+- Add **at most one action**: **Undo**, **Retry** or **View**. Keep the label to one word if you can.
+- The toast closes after the action is clicked.
+- Never put the **only way** to do something in a toast. People may miss it before it closes, so the same action must exist on the page too.
+
+<DD doStory={Stories.DoUndo} dont={Stories.DontTwoActions}
+  doText="Offer one quick action."
+  dontText="Don’t add several actions to a toast." />
+
+### Timing
+
+- Toasts close after **5 seconds** by default, and **pause while the pointer is over them**.
+- **Loading** toasts stay until you close them, then show the result.
+- For an **error with Retry**, or any toast with an action people need, keep it open until they close it: `showToast({ ..., duration: 0 })`. Five seconds isn’t enough for everyone, especially screen-reader users.
+- Show **one toast per action**. Several toasts stack in the same corner.
+
+### Placement
+
+- Toasts appear in the **bottom-right corner**, above the page content. Don’t place them elsewhere, so people learn where to look.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Container</span><span><b>2</b> Icon</span><span><b>3</b> Title</span><span><b>4</b> Description (optional)</span><span><b>5</b> Action (optional)</span><span><b>6</b> Close</span>
+</div>
+
+```js
+import { showToast } from 'ordin';
+
+// After an action
+showToast({ type: 'success', title: 'Voucher approved', description: 'PV-0142 was sent for payment.', actionLabel: 'Undo', onAction: undoApprove });
+
+// Loading, then the result
+const close = showToast({ type: 'loading', title: 'Posting voucher…' });
+await post();
+close();
+showToast({ type: 'success', title: 'Voucher posted' });
+
+// An error people need to act on: keep it open
+showToast({ type: 'error', title: 'Could not post the voucher', description: 'Check your connection and try again.', actionLabel: 'Retry', onAction: post, duration: 0 });
+```
+
+## Examples
+
+<Canvas of={Stories.Success} sourceState="none" />
+<Canvas of={Stories.Error} sourceState="none" />
+<Canvas of={Stories.Warning} sourceState="none" />
+<Canvas of={Stories.Info} sourceState="none" />
+<Canvas of={Stories.Loading} sourceState="none" />
+<Canvas of={Stories.Default} sourceState="none" />
+
+## API reference
+
+Change a prop to see the toast update. In apps, call `showToast()` instead of building a Toast yourself.
+
+<Canvas of={Stories.Success} sourceState="none" />
+<Controls of={Stories.Success} />
+
+`showToast(options)` takes the props above plus `duration` (ms, default `5000`; `0` keeps it open). It returns a `close()` function. `Toast()` builds a single toast without showing it, for mockups and docs.
+
+## Accessibility
+
+- Toasts appear in a region labelled “Notifications”.
+- **Error** toasts use `role="alert"` and are announced straight away. Others use `role="status"` and are announced politely.
+- Keyboard users can reach the action and close buttons with **Tab**. For toasts with an action they need, use `duration: 0` so it doesn’t vanish first.
+- The type is shown by the icon and the words, not only colour.
+
+## Design tokens
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Container</td><td>`--toast-background`, `--toast-border`, `--shadow-lg`, `--radius-overlay`</td></tr>
+<tr><td>Title / description</td><td>`--toast-title`, `--toast-description`</td></tr>
+<tr><td>Icon</td><td>`--toast-success-icon`, `--toast-error-icon`, `--toast-warning-icon`, `--toast-info-icon`, `--toast-loading-icon`, `--toast-default-icon`</td></tr>
+<tr><td>Spacing</td><td>`--spacing-12`, `--spacing-16`, `--spacing-24` (from the screen edge)</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Alert:** for messages that must stay on the page.
+- **Alert dialog:** when people must decide.
+- **Notification panel:** for updates people come back to.

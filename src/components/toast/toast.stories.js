@@ -4,7 +4,15 @@ import { Button } from '../button/button.js';
 export default {
   title: 'Components/Toast',
   render: (args) => Toast(args),
-  argTypes: { type: { control: 'select', options: ['default', 'success', 'error', 'warning', 'info', 'loading'] } },
+  tags: ['!autodocs'],
+  argTypes: {
+    type: { description: 'What kind of message it is. Sets the icon.', control: 'select', options: ['default', 'success', 'error', 'warning', 'info', 'loading'], table: { type: { summary: "'default' | 'success' | 'error' | 'warning' | 'info' | 'loading'" }, defaultValue: { summary: "'success'" } } },
+    title: { description: 'The message, in a few words.', table: { defaultValue: { summary: "'Voucher posted'" } } },
+    description: { description: 'One short line of detail. Empty hides it.', table: { defaultValue: { summary: "'JV-0142 was posted to the general ledger.'" } } },
+    actionLabel: { description: 'Adds one button, like Undo or Retry. Empty hides it.', table: { defaultValue: { summary: "''" } } },
+    onAction: { description: 'Called when the action is clicked. The toast then closes.', control: false, table: { type: { summary: '() => void' } } },
+    onClose: { description: 'Called when the toast closes.', control: false, table: { type: { summary: '() => void' } } },
+  },
   args: { type: 'success', title: 'Voucher posted', description: 'JV-0142 was posted to the general ledger.', actionLabel: '' },
   parameters: { docs: { description: { component: 'A short message after an action, in the bottom-right corner. It closes by itself after 5 seconds and pauses while the pointer is over it. Use Alert for messages that must stay.' } } },
 };
@@ -32,3 +40,10 @@ export const Try = {
     return row;
   },
 };
+
+/* ---------- Docs-page examples (hidden from the sidebar) ---------- */
+const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
+export const DoShort = { ...docOnly, render: () => Toast({ type: 'success', title: 'Voucher approved', description: 'PV-0142 was sent for payment.' }) };
+export const DontLong = { ...docOnly, render: () => Toast({ type: 'success', title: 'The voucher you submitted has been successfully approved by the system', description: 'Your voucher PV-0142 has now been forwarded to the Finance Manager, who will review it and process the payment to the payee within 2–3 working days.' }) };
+export const DoUndo = { ...docOnly, render: () => Toast({ type: 'default', title: 'Voucher archived', description: '', actionLabel: 'Undo' }) };
+export const DontTwoActions = { ...docOnly, render: () => { const t = Toast({ type: 'default', title: 'Voucher archived', description: '', actionLabel: 'Undo' }); const extra = t.querySelector('.o-toast__action').cloneNode(true); extra.querySelector('span').textContent = 'View archive'; t.querySelector('.o-toast__content').append(extra); return t; } };
