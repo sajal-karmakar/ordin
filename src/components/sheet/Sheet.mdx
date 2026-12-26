@@ -1,0 +1,156 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './sheet.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Sheet
+
+<p className="o-doc-lede">A panel that slides in from the right edge, full height, for longer forms and record details. The page behind stays visible, so people keep their place.</p>
+
+<Canvas of={Stories.Try} />
+
+## Usage guidelines
+
+### When to use
+
+- To **create or edit a record** with more fields than fit in a Dialog: a fabric booking, a new party, a voucher line.
+- To show the **details of a row** from a table without leaving the list: open a booking, check it, close, open the next.
+- When people benefit from **seeing the page behind**, like the list they came from.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>A short task with one to five fields, or a confirmation</td><td>Dialog</td></tr>
+<tr><td>Confirming a delete</td><td>Alert dialog</td></tr>
+<tr><td>A big workflow with many sections or steps, or that people return to</td><td>A full page (with Stepper if needed)</td></tr>
+<tr><td>A list of updates</td><td>Notification panel</td></tr>
+<tr><td>Main navigation</td><td>Sidebar</td></tr>
+</tbody>
+</table>
+</div>
+
+### Sheet or Dialog
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th></th><th>Dialog</th><th>Sheet</th></tr></thead>
+<tbody>
+<tr><td>Position</td><td>Centre of the screen</td><td>Right edge, full height</td></tr>
+<tr><td>Content</td><td>Short: up to about five fields</td><td>Longer forms and details</td></tr>
+<tr><td>Page behind</td><td>Covered by the panel</td><td>Mostly visible, for context</td></tr>
+<tr><td>Typical use</td><td>Rename, approve, confirm</td><td>New booking, view record</td></tr>
+</tbody>
+</table>
+</div>
+
+Both are **modal**: the page behind can’t be used until the sheet closes.
+
+### Title and description
+
+- The title says what the sheet is for: “New fabric booking”, or the record’s name when showing details: “HMKS1FB1”.
+- When a button opened it, reuse the button’s words.
+- Use the description for context, like the record type and status: “Fabric booking · Approved”.
+
+### Content
+
+- Put the most important fields **first**. Group longer forms with Fieldset headings.
+- Stretch fields to the **full width** of the sheet.
+- When the content is taller than the screen, the **body scrolls**. The header and the footer stay in place, so Save is always in reach.
+- For details, show label–value pairs (a Description list), with an **Edit** button in the footer.
+
+<Canvas of={Stories.Details} sourceState="none" />
+
+### Buttons
+
+- The **primary** button is on the right of the footer: “Save”, “Create booking”, “Edit”.
+- **Cancel** (or **Close** for a details view) sits to its left.
+- An optional **tertiary** button on the left, like “Save as draft”.
+
+### Size
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Size</th><th>Width</th><th>Use for</th></tr></thead>
+<tbody>
+<tr><td>sm</td><td>400px</td><td>A single column of fields, or record details</td></tr>
+<tr><td>md</td><td>560px</td><td>Forms with some fields side by side (the default)</td></tr>
+<tr><td>lg</td><td>800px</td><td>Forms with a small table, like booking lines</td></tr>
+</tbody>
+</table>
+</div>
+
+On small screens, the sheet shrinks so it never runs off the screen.
+
+### Saving and closing
+
+- When people open the sheet, focus goes to the **first field**, so they can start typing.
+- If saving fails or a field is wrong, the sheet **stays open** and shows the error next to the field. Return `false` from `onPrimary` to keep it open.
+- People can close with **Cancel**, the **× button** or **Esc**. If they have typed something, ask before throwing it away.
+- After saving, close the sheet and confirm with a **Toast**: “Booking saved”. Focus goes back to the button that opened it.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Scrim</span><span><b>2</b> Header: title, description, close</span><span><b>3</b> Body (scrolls)</span><span><b>4</b> Footer: tertiary, cancel, primary</span>
+</div>
+
+```js
+import { openSheet, showToast } from 'ordin';
+
+openSheet({
+  size: 'sm',
+  title: 'New fabric booking',
+  description: 'Fill in the booking details.',
+  body: bookingForm(),
+  primaryLabel: 'Save',
+  tertiaryLabel: 'Save as draft',
+  onPrimary: async () => {
+    const ok = await saveBooking();   // return false to keep the sheet open
+    if (ok) showToast({ type: 'success', title: 'Booking saved' });
+    return ok;
+  },
+});
+```
+
+## API reference
+
+Change a prop to see the sheet update.
+
+<Canvas of={Stories.Default} sourceState="none" />
+<Controls of={Stories.Default} />
+
+`openSheet(options)` opens a modal sheet and returns a `close()` function. It takes the props above plus `body`, `onPrimary` and `onClose`, and works the same way as `openDialog`. `Sheet()` draws one in place, for mockups and docs.
+
+## Accessibility
+
+- Built on the browser’s `<dialog>` with `showModal()`: focus moves to the first field (or the primary button), the page behind can’t be reached with Tab or a screen reader, and **Esc** closes it.
+- The sheet is labelled by its title and described by its description.
+- When it closes, focus returns to the button that opened it.
+- The × button is labelled “Close”.
+
+## Design tokens
+
+Sheet uses the Dialog tokens, with its own layout:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Panel, scrim, text, footer</td><td>`--dialog-*` (same as Dialog)</td></tr>
+<tr><td>Width</td><td>`--dialog-width` (400 / 560 / 800)</td></tr>
+<tr><td>Header divider</td><td>`--dialog-footer-border`</td></tr>
+<tr><td>Header padding</td><td>`--spacing-20`, `--spacing-24`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Dialog:** for short tasks in the centre of the screen.
+- **Description list:** for record details inside a sheet.
+- **Fieldset:** to group fields in longer forms.
+- **Toast:** to confirm the result after saving.

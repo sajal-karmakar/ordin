@@ -18,7 +18,18 @@ const form = () => {
 export default {
   title: 'Components/Surfaces/Sheet',
   render: ({ withForm, ...args }) => Sheet({ ...args, body: withForm ? form() : '' }),
-  argTypes: { size: { control: 'inline-radio', options: ['sm', 'md', 'lg'] } },
+  tags: ['!autodocs'],
+  argTypes: {
+    size: { description: 'Width: sm 400px, md 560px, lg 800px.', control: 'inline-radio', options: ['sm', 'md', 'lg'], table: { defaultValue: { summary: "'md'" } } },
+    title: { description: 'What the sheet is for. Reuse the label of the button that opened it.', table: { defaultValue: { summary: "'Dialog title'" } } },
+    description: { description: 'One line under the title with context.', table: { defaultValue: { summary: "''" } } },
+    withForm: { description: 'Docs only: show a sample form. In code, pass `body` (a DOM node or HTML).', table: { type: { summary: 'boolean' } } },
+    primaryLabel: { description: 'The main button, on the right of the footer.', table: { defaultValue: { summary: "'Save'" } } },
+    cancelLabel: { description: 'Closes the sheet without saving. Empty hides it.', table: { defaultValue: { summary: "'Cancel'" } } },
+    tertiaryLabel: { description: 'Optional ghost button on the left, like Save as draft.', table: { defaultValue: { summary: "''" } } },
+    footer: { description: 'Show the button row.', table: { defaultValue: { summary: 'true' } } },
+    closable: { description: 'Show the × button in the header.', table: { defaultValue: { summary: 'true' } } },
+  },
   args: { size: 'sm', title: 'New fabric booking', description: 'Fill in the booking details.', withForm: true, primaryLabel: 'Save', cancelLabel: 'Cancel', tertiaryLabel: '', footer: true, closable: true },
   parameters: { layout: 'fullscreen', docs: { description: { component: 'A panel that slides in from the right for longer forms and details, while the list behind stays in view. Same behaviour as Dialog: focus moves inside, Esc closes it, and the page behind is locked.' } } },
 };
@@ -36,3 +47,8 @@ export const Try = {
     return b;
   },
 };
+
+/* ---------- Docs-page examples (hidden from the sidebar) ---------- */
+const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
+const dl = (rows) => { const d = document.createElement('dl'); d.style.cssText = 'display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:0;font:14px/1.5 var(--font-family-sans);color:var(--text-base-primary)'; rows.forEach(([k, v]) => { d.insertAdjacentHTML('beforeend', `<dt style="color:var(--text-base-muted)">${k}</dt><dd style="margin:0">${v}</dd>`); }); return d; };
+export const Details = { ...docOnly, tags: ['!dev'], name: 'Details', parameters: { layout: 'fullscreen', controls: { disable: true } }, render: () => Sheet({ size: 'sm', title: 'HMKS1FB1', description: 'Fabric booking · Approved', body: dl([['Buyer', 'H&M'], ['Style no.', 'HMKS1'], ['Fabric', 'Single jersey 160 GSM'], ['Colour', 'Navy'], ['Finish qty', '12.00 kg'], ['Booked by', 'Rahim, 12 Dec 2026']]), primaryLabel: 'Edit', cancelLabel: 'Close' }) };
