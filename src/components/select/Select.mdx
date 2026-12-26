@@ -87,7 +87,7 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 
 - Use **read only** to show a choice that can’t be changed any more, like the bank account on a posted voucher.
 - Use **disabled** only when the field will become available, like a branch select that waits for a bank to be chosen. Say what unlocks it in the helper text.
-- A native select can’t be truly read only, so Ordin’s read-only select can’t take focus. If people need to copy the value, show it as a read-only Input.
+- A read-only select keeps its chevron but doesn’t open. It can still be focused, read by screen readers and copied.
 
 <Canvas of={Stories.ReadOnly} sourceState="none" />
 <Canvas of={Stories.Disabled} sourceState="none" />
@@ -135,6 +135,7 @@ Change a prop to see the field update.
   - Typing a letter jumps to the first option starting with it.
 - The label is a real `<label>` tied to the select, and helper or error text is linked with `aria-describedby`.
 - Errors set `aria-invalid="true"` and show a text message, so they don’t rely on colour alone.
+- Read only shows the value in a read-only text field, so it stays in the tab order. Disabled selects are skipped.
 - The \* mark is hidden from screen readers; the native `required` attribute tells them instead.
 - Focus shows a visible ring (`--effect-focus-default`, or `--effect-focus-error` with an error).
 

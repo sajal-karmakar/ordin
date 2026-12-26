@@ -81,10 +81,21 @@ function rt({
   required: r = !1
 } = {}) {
   const l = `o-select-${++fe}`, i = o ? `${l}-help` : "", c = document.createElement("div");
-  c.className = `o-field${a !== "default" ? ` o-field--${a}` : ""}`, c.innerHTML = `<label class="o-field__label" for="${l}">${e}${r ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}</label>
-    <div class="o-select"><select id="${l}"${r ? " required" : ""}${a === "disabled" || a === "readonly" ? " disabled" : ""}${a === "error" ? ' aria-invalid="true"' : ""}${i ? ` aria-describedby="${i}"` : ""}>
+  if (c.className = `o-field${a !== "default" ? ` o-field--${a}` : ""}`, c.innerHTML = `<label class="o-field__label" for="${l}">${e}${r ? '<span class="o-field__required" aria-hidden="true">*</span>' : ""}</label>
+    <div class="o-select"><select id="${l}"${r ? " required" : ""}${a === "disabled" ? " disabled" : ""}${a === "error" ? ' aria-invalid="true"' : ""}${i ? ` aria-describedby="${i}"` : ""}>
       <option value="" disabled>${n}</option>${s.map((h) => `<option>${h}</option>`).join("")}</select>${y("chevronDown")}</div>
-    ${o ? `<span class="o-field__helper" id="${i}">${o}</span>` : ""}`;
+    ${o ? `<span class="o-field__helper" id="${i}">${o}</span>` : ""}`, a === "readonly") {
+    const h = c.querySelector(".o-select");
+    h.querySelector("select").replaceWith(Object.assign(document.createElement("input"), {
+      id: l,
+      type: "text",
+      readOnly: !0,
+      value: t || "",
+      placeholder: n
+    }));
+    const f = h.querySelector("input");
+    return i && f.setAttribute("aria-describedby", i), h.classList.toggle("o-select--empty", !t), c;
+  }
   const u = c.querySelector("select");
   u.value = t;
   const d = () => c.querySelector(".o-select").classList.toggle("o-select--empty", !u.value);
@@ -267,12 +278,12 @@ function vt({
   }), o;
 }
 let Le = 0;
-function Me({ text: e = "Edit voucher", shortcut: s = "", side: t = "top" } = {}) {
+function xe({ text: e = "Edit voucher", shortcut: s = "", side: t = "top" } = {}) {
   const n = document.createElement("span");
   return n.className = "o-tooltip o-tooltip--static", n.dataset.side = t, n.innerHTML = `${e}${s ? `<span class="o-tooltip__shortcut">${s}</span>` : ""}`, n;
 }
 function $t(e, { text: s, shortcut: t = "", side: n = "top", delay: o = 300 } = {}) {
-  const a = Me({ text: s, shortcut: t, side: n });
+  const a = xe({ text: s, shortcut: t, side: n });
   a.classList.remove("o-tooltip--static"), a.id = `o-tip-${++Le}`, a.setAttribute("role", "tooltip"), e.setAttribute("aria-describedby", a.id);
   let r;
   const l = () => {
@@ -302,7 +313,7 @@ function _t({ label: e = "Uploading voucher file", value: s = 50, state: t = "ac
     <div class="o-progress__track" role="progressbar" aria-label="${e}"${t === "indeterminate" ? "" : ` aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r}"`}><div class="o-progress__fill" style="width:${r}%"></div></div>
     ${n ? `<span class="o-progress__helper">${n}</span>` : ""}`, a;
 }
-const oe = (e) => Number(e).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), xe = { Draft: "neutral", "In review": "info", Approved: "success", Pending: "warning", Rejected: "error" };
+const oe = (e) => Number(e).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), Me = { Draft: "neutral", "In review": "info", Approved: "success", Pending: "warning", Rejected: "error" };
 function gt({ columns: e, rows: s, selectable: t = !1, compact: n = !1, actions: o = !1, footer: a = !1, caption: r = "Journal vouchers" }) {
   let l = [...s], i = { key: null, dir: "asc" };
   const c = /* @__PURE__ */ new Set(), u = document.createElement("div");
@@ -311,8 +322,8 @@ function gt({ columns: e, rows: s, selectable: t = !1, compact: n = !1, actions:
     const h = document.createElement("table");
     h.className = `o-table${n ? " o-table--compact" : ""}`;
     const f = i.key ? [...l].sort((m, p) => {
-      const b = m[i.key], $ = p[i.key], x = typeof b == "number" ? b - $ : String(b).localeCompare(String($));
-      return i.dir === "asc" ? x : -x;
+      const b = m[i.key], $ = p[i.key], M = typeof b == "number" ? b - $ : String(b).localeCompare(String($));
+      return i.dir === "asc" ? M : -M;
     }) : l, v = e.map((m) => {
       const p = m.type === "number" ? ' class="o-num"' : "";
       if (!m.sortable) return `<th scope="col"${p}>${m.label}</th>`;
@@ -325,14 +336,14 @@ function gt({ columns: e, rows: s, selectable: t = !1, compact: n = !1, actions:
     if (h.innerHTML = `<caption class="sr-only" style="position:absolute;left:-9999px">${r}</caption>
       <thead><tr>${t ? '<th class="o-cell-check" data-all></th>' : ""}${v}${o ? '<th scope="col">Actions</th>' : ""}</tr></thead>
       <tbody>${f.map((m, p) => `<tr data-i="${l.indexOf(m)}" aria-selected="${c.has(l.indexOf(m))}">${t ? '<td class="o-cell-check" data-check></td>' : ""}${e.map((b) => _(b, m)).join("")}${o ? `<td><div class="o-actions"><button type="button" class="o-icon-btn" aria-label="Edit ${m[e[0].key]}">${y("pencil")}</button><button type="button" class="o-icon-btn" aria-label="Copy ${m[e[0].key]}">${y("copy")}</button><button type="button" class="o-icon-btn o-icon-btn--danger" aria-label="Delete ${m[e[0].key]}">${y("trash")}</button></div></td>` : ""}</tr>`).join("")}</tbody>
-      ${a ? `<tfoot><tr>${t ? "<td></td>" : ""}${e.map((m, p) => m.type === "number" ? `<td class="o-num">${oe(l.reduce((b, $) => b + $[m.key], 0))}</td>` : `<td>${p === 0 ? "Total" : ""}</td>`).join("")}${o ? "<td></td>" : ""}</tr></tfoot>` : ""}`, h.querySelectorAll("[data-badge]").forEach((m) => m.append(B({ label: m.dataset.badge, tone: xe[m.dataset.badge] || "neutral" }))), t) {
+      ${a ? `<tfoot><tr>${t ? "<td></td>" : ""}${e.map((m, p) => m.type === "number" ? `<td class="o-num">${oe(l.reduce((b, $) => b + $[m.key], 0))}</td>` : `<td>${p === 0 ? "Total" : ""}</td>`).join("")}${o ? "<td></td>" : ""}</tr></tfoot>` : ""}`, h.querySelectorAll("[data-badge]").forEach((m) => m.append(B({ label: m.dataset.badge, tone: Me[m.dataset.badge] || "neutral" }))), t) {
       const m = ae({ label: "", checked: c.size === 0 ? !1 : c.size === l.length ? !0 : "indeterminate" });
       m.querySelector("input").setAttribute("aria-label", "Select all rows"), m.querySelector("input").addEventListener("change", (p) => {
         l.forEach((b, $) => p.target.checked ? c.add($) : c.delete($)), d();
       }), h.querySelector("[data-all]").append(m), h.querySelectorAll("[data-check]").forEach((p) => {
         const b = Number(p.parentElement.dataset.i), $ = ae({ label: "", checked: c.has(b) });
-        $.querySelector("input").setAttribute("aria-label", `Select ${l[b][e[0].key]}`), $.querySelector("input").addEventListener("change", (x) => {
-          x.target.checked ? c.add(b) : c.delete(b), d();
+        $.querySelector("input").setAttribute("aria-label", `Select ${l[b][e[0].key]}`), $.querySelector("input").addEventListener("change", (M) => {
+          M.target.checked ? c.add(b) : c.delete(b), d();
         }), p.append($);
       });
     }
@@ -459,11 +470,11 @@ function R(e, {
   }
   return e;
 }
-function Mt({ size: e = "md", ...s } = {}) {
+function xt({ size: e = "md", ...s } = {}) {
   const t = document.createElement("div");
   return t.className = `o-dialog o-dialog--${e}`, t.setAttribute("role", "dialog"), R(t, s);
 }
-function xt({ size: e = "md", onPrimary: s, onClose: t, ...n } = {}) {
+function Mt({ size: e = "md", onPrimary: s, onClose: t, ...n } = {}) {
   const o = document.activeElement, a = document.createElement("dialog");
   a.className = `o-dialog o-dialog--${e}`;
   const r = () => {
@@ -768,7 +779,7 @@ function Ft({
   const b = () => [...p.querySelectorAll(".o-option")], $ = (g) => {
     const N = b();
     N.forEach((w) => w.classList.remove("is-active")), m = N.length ? (g + N.length) % N.length : -1, m >= 0 && (N[m].classList.add("is-active"), f.setAttribute("aria-activedescendant", N[m].id || ""), N[m].scrollIntoView({ block: "nearest" }));
-  }, x = () => {
+  }, M = () => {
     const g = f.value.trim().toLowerCase(), N = s.filter((w) => w.toLowerCase().includes(g));
     if (p.setOptions(N), p.setSelected(_ ? [_] : []), l && g && !s.some((w) => w.toLowerCase() === g)) {
       const w = document.createElement("li");
@@ -778,22 +789,22 @@ function Ft({
       }), p.append(w);
     }
     !N.length && !p.querySelector(".o-option--add") && (p.innerHTML = `<li class="o-options__empty" role="presentation">No matches for “${f.value.trim()}”</li>`), $(N.indexOf(_) >= 0 ? N.indexOf(_) : 0);
-  }, M = () => {
-    h || !p.hidden || (p.hidden = !1, f.setAttribute("aria-expanded", "true"), d.classList.add("is-open"), x());
+  }, x = () => {
+    h || !p.hidden || (p.hidden = !1, f.setAttribute("aria-expanded", "true"), d.classList.add("is-open"), M());
   }, L = () => {
     p.hidden = !0, f.setAttribute("aria-expanded", "false"), f.removeAttribute("aria-activedescendant"), d.classList.remove("is-open");
   };
   function S(g) {
     _ = g, f.value = g, L(), i?.(g);
   }
-  return f.addEventListener("focus", M), f.addEventListener("click", M), f.addEventListener("input", () => {
-    M(), x();
+  return f.addEventListener("focus", x), f.addEventListener("click", x), f.addEventListener("input", () => {
+    x(), M();
   }), f.addEventListener("blur", () => {
     L(), s.includes(f.value) || (f.value = _);
   }), f.addEventListener("keydown", (g) => {
-    g.key === "ArrowDown" ? (g.preventDefault(), p.hidden ? M() : $(m + 1)) : g.key === "ArrowUp" ? (g.preventDefault(), $(m - 1)) : g.key === "Enter" && !p.hidden && m >= 0 ? (g.preventDefault(), b()[m].click()) : g.key === "Escape" && (L(), f.value = _);
+    g.key === "ArrowDown" ? (g.preventDefault(), p.hidden ? x() : $(m + 1)) : g.key === "ArrowUp" ? (g.preventDefault(), $(m - 1)) : g.key === "Enter" && !p.hidden && m >= 0 ? (g.preventDefault(), b()[m].click()) : g.key === "Escape" && (L(), f.value = _);
   }), d.querySelector(".o-combobox__toggle").addEventListener("mousedown", (g) => {
-    g.preventDefault(), p.hidden ? (f.focus(), M()) : L();
+    g.preventDefault(), p.hidden ? (f.focus(), x()) : L();
   }), v.addEventListener("mousedown", (g) => {
     g.target === v && (g.preventDefault(), f.focus());
   }), d;
@@ -812,15 +823,15 @@ function Ye({ type: e = "single", value: s = null, month: t = null, min: n = nul
   const u = t || (e === "range" ? c[0] : c) || a;
   let d = new Date(u.getFullYear(), u.getMonth(), 1), h = (e === "range" ? c[0] : c) || a;
   const f = (m) => n && m < new Date(n.toDateString()) || o && m > o, v = (m) => {
-    const p = d.getFullYear(), b = d.getMonth(), $ = new Date(p, b, 1 - new Date(p, b, 1).getDay()), x = Array.from({ length: 42 }, (S, g) => new Date($.getFullYear(), $.getMonth(), $.getDate() + g)), [M, L] = e === "range" ? c : [c, null];
+    const p = d.getFullYear(), b = d.getMonth(), $ = new Date(p, b, 1 - new Date(p, b, 1).getDay()), M = Array.from({ length: 42 }, (S, g) => new Date($.getFullYear(), $.getMonth(), $.getDate() + g)), [x, L] = e === "range" ? c : [c, null];
     i.innerHTML = `<div class="o-calendar__body"><div class="o-calendar__head">
       <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-nav="-1" aria-label="Previous month">${y("chevronLeft")}</button>
       <span class="o-calendar__title" aria-live="polite">${Z[b]} ${p}</span>
       <button type="button" class="o-btn o-btn--ghost o-btn--icon" data-nav="1" aria-label="Next month">${y("chevronRight")}</button></div>
       <table class="o-calendar__grid" role="grid" aria-label="${Z[b]} ${p}"><thead><tr>${Ve.map((S) => `<th scope="col" abbr="${S}">${S}</th>`).join("")}</tr></thead><tbody>
-      ${[0, 1, 2, 3, 4, 5].map((S) => `<tr>${x.slice(S * 7, S * 7 + 7).map((g) => {
-      const N = C(g, M) || C(g, L), w = M && L && g > M && g < L, E = ["o-calendar__day", g.getMonth() !== b && "is-outside", N && "is-selected", w && "is-in-range", C(g, M) && L && "is-range-start", C(g, L) && "is-range-end", C(g, a) && "is-today"].filter(Boolean).join(" ");
-      return `<td role="gridcell" class="${w || L && (C(g, M) || C(g, L)) ? "o-calendar__cell--range" : ""}${C(g, M) && L ? " is-start" : ""}${C(g, L) ? " is-end" : ""}"><button type="button" class="${E}" data-date="${g.toISOString()}" tabindex="${C(g, h) ? 0 : -1}" aria-pressed="${N}"${f(g) ? " disabled" : ""} aria-label="${g.getDate()} ${Z[g.getMonth()]} ${g.getFullYear()}">${g.getDate()}</button></td>`;
+      ${[0, 1, 2, 3, 4, 5].map((S) => `<tr>${M.slice(S * 7, S * 7 + 7).map((g) => {
+      const N = C(g, x) || C(g, L), w = x && L && g > x && g < L, E = ["o-calendar__day", g.getMonth() !== b && "is-outside", N && "is-selected", w && "is-in-range", C(g, x) && L && "is-range-start", C(g, L) && "is-range-end", C(g, a) && "is-today"].filter(Boolean).join(" ");
+      return `<td role="gridcell" class="${w || L && (C(g, x) || C(g, L)) ? "o-calendar__cell--range" : ""}${C(g, x) && L ? " is-start" : ""}${C(g, L) ? " is-end" : ""}"><button type="button" class="${E}" data-date="${g.toISOString()}" tabindex="${C(g, h) ? 0 : -1}" aria-pressed="${N}"${f(g) ? " disabled" : ""} aria-label="${g.getDate()} ${Z[g.getMonth()]} ${g.getFullYear()}">${g.getDate()}</button></td>`;
     }).join("")}</tr>`).join("")}</tbody></table></div>
       ${r ? '<div class="o-calendar__footer"><button type="button" class="o-btn o-btn--ghost" data-act="today">Today</button><button type="button" class="o-btn o-btn--ghost" data-act="clear">Clear</button></div>' : ""}`, m && i.querySelector('.o-calendar__day[tabindex="0"]')?.focus();
   }, _ = (m) => {
@@ -857,20 +868,20 @@ function It({ label: e = "Date", value: s = null, placeholder: t = "DD/MM/YYYY",
   const p = document.createElement("div");
   p.className = "o-date-picker__popover", p.setAttribute("role", "dialog"), p.setAttribute("aria-label", `Choose ${e.toLowerCase()}`), p.hidden = !0;
   const b = Ye({ value: m, min: r, max: l, today: i, onChange: (L) => {
-    $(L), L && (M(), f.focus());
+    $(L), L && (x(), f.focus());
   } });
   p.append(b), d.append(p);
   const $ = (L) => {
     m = L, f.value = re(L), c?.(L);
-  }, x = () => {
-    p.hidden = !1, v.setAttribute("aria-expanded", "true"), b.setValue(m), (b.querySelector(".o-calendar__day.is-selected") || b.querySelector('.o-calendar__day[tabindex="0"]'))?.focus();
   }, M = () => {
+    p.hidden = !1, v.setAttribute("aria-expanded", "true"), b.setValue(m), (b.querySelector(".o-calendar__day.is-selected") || b.querySelector('.o-calendar__day[tabindex="0"]'))?.focus();
+  }, x = () => {
     p.hidden = !0, v.setAttribute("aria-expanded", "false");
   };
-  return v.addEventListener("click", () => p.hidden ? x() : M()), p.addEventListener("keydown", (L) => {
-    L.key === "Escape" && (M(), v.focus());
+  return v.addEventListener("click", () => p.hidden ? M() : x()), p.addEventListener("keydown", (L) => {
+    L.key === "Escape" && (x(), v.focus());
   }), document.addEventListener("mousedown", (L) => {
-    !p.hidden && !d.contains(L.target) && M();
+    !p.hidden && !d.contains(L.target) && x();
   }), f.addEventListener("blur", () => {
     if (!f.value.trim()) {
       $(null);
@@ -880,12 +891,12 @@ function It({ label: e = "Date", value: s = null, placeholder: t = "DD/MM/YYYY",
     d.classList.toggle("o-field--error", !!S), f.toggleAttribute("aria-invalid", !!S), _.hidden = !S && !n, _.textContent = S ? L ? "This date is outside the allowed range" : "Use DD/MM/YYYY, for example 05/11/2026" : n, S || $(L);
   }), d;
 }
-let ze = 0;
-const O = (e) => e >= 1048576 ? `${(e / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(e / 1024))} KB`;
-function J({ name: e = "Rahman_invoice_Nov.pdf", bytes: s = 2097152, progress: t = 50, state: n = "uploading", error: o = "Upload failed. Check your connection and try again.", onRemove: a, onRetry: r } = {}) {
+let Oe = 0;
+const W = (e) => e >= 1048576 ? `${(e / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(e / 1024))} KB`;
+function z({ name: e = "Rahman_invoice_Nov.pdf", bytes: s = 2097152, progress: t = 50, state: n = "uploading", error: o = "Upload failed. Check your connection and try again.", onRemove: a, onRetry: r } = {}) {
   const l = document.createElement("li");
   l.className = `o-file-item o-file-item--${n}`;
-  const i = n === "uploading" ? `${O(s * t / 100)} of ${O(s)} · ${t}%` : n === "error" ? o : O(s);
+  const i = n === "uploading" ? `${W(s * t / 100)} of ${W(s)} · ${t}%` : n === "error" ? o : W(s);
   return l.innerHTML = `${y(n === "error" ? "alert" : "file", "o-icon o-file-item__icon")}
     <div class="o-file-item__body"><span class="o-file-item__name">${e}</span>
       ${n === "uploading" ? `<div class="o-progress" role="progressbar" aria-label="Uploading ${e}" aria-valuenow="${t}" aria-valuemin="0" aria-valuemax="100"><div class="o-progress__track"><div class="o-progress__fill" style="width:${t}%"></div></div></div>` : ""}
@@ -897,7 +908,7 @@ function J({ name: e = "Rahman_invoice_Nov.pdf", bytes: s = 2097152, progress: t
   }), l.querySelector('[data-act="retry"]')?.addEventListener("click", () => r?.()), l;
 }
 function jt({ label: e = "Attachments", helper: s = "PDF, JPG, PNG, XLSX up to 10 MB each", accept: t = ".pdf,.jpg,.jpeg,.png,.xlsx", maxBytes: n = 10485760, multiple: o = !0, state: a = "default", error: r = "", files: l = [], onFiles: i } = {}) {
-  const c = `o-upload-${++ze}`, u = document.createElement("div");
+  const c = `o-upload-${++Oe}`, u = document.createElement("div");
   u.className = "o-file-upload", u.innerHTML = `${e ? `<span class="o-field__label" id="${c}-label">${e}</span>` : ""}
     <label class="o-drop-zone o-drop-zone--${a}" for="${c}">
       <input id="${c}" type="file" class="o-drop-zone__input" accept="${t}"${o ? " multiple" : ""}${a === "disabled" ? " disabled" : ""}${e ? ` aria-labelledby="${c}-label ${c}-text"` : ""} aria-describedby="${c}-help">
@@ -906,12 +917,12 @@ function jt({ label: e = "Attachments", helper: s = "PDF, JPG, PNG, XLSX up to 1
       <span class="o-drop-zone__helper" id="${c}-help">${a === "error" && r ? r : s}</span>
     </label><ul class="o-file-upload__list" aria-label="Uploaded files"></ul>`;
   const d = u.querySelector(".o-drop-zone"), h = u.querySelector("input"), f = u.querySelector("ul");
-  l.forEach((_) => f.append(J(_)));
+  l.forEach((_) => f.append(z(_)));
   const v = (_) => {
     const m = t.split(",").map((p) => p.trim().toLowerCase());
     [..._].forEach((p) => {
       const b = `.${p.name.split(".").pop().toLowerCase()}`;
-      m.includes(b) ? p.size > n ? f.append(J({ name: p.name, bytes: p.size, state: "error", error: `Larger than ${O(n)}` })) : f.append(J({ name: p.name, bytes: p.size, state: "uploaded" })) : f.append(J({ name: p.name, bytes: p.size, state: "error", error: `${b.toUpperCase().slice(1)} files aren't allowed` }));
+      m.includes(b) ? p.size > n ? f.append(z({ name: p.name, bytes: p.size, state: "error", error: `Larger than ${W(n)}` })) : f.append(z({ name: p.name, bytes: p.size, state: "uploaded" })) : f.append(z({ name: p.name, bytes: p.size, state: "error", error: `${b.toUpperCase().slice(1)} files aren't allowed` }));
     }), i?.([..._]);
   };
   return h.addEventListener("change", () => {
@@ -930,7 +941,7 @@ function Bt({ images: e = [], max: s = 4, size: t = "md", onOpen: n } = {}) {
   const o = document.createElement("div");
   return o.className = "o-thumb-group", e.slice(0, s).forEach((a, r) => o.append(le({ size: t, src: a.src, alt: a.alt, onClick: n ? () => n(r) : void 0 }))), e.length > s && o.append(le({ size: t, type: "count", count: e.length - s, onClick: n ? () => n(s) : void 0 })), o;
 }
-const Je = "http://www.w3.org/2000/svg", j = (e) => `var(--chart-${e % 5 + 1})`, z = (e) => `৳ ${Math.round(e).toLocaleString("en-IN")}`, W = (e) => Math.abs(e) >= 1e7 ? `৳ ${+(e / 1e7).toFixed(1)}Cr` : Math.abs(e) >= 1e5 ? `৳ ${+(e / 1e5).toFixed(0)}L` : Math.abs(e) >= 1e3 ? `৳ ${+(e / 1e3).toFixed(0)}K` : `৳ ${e}`, Oe = (e) => {
+const ze = "http://www.w3.org/2000/svg", j = (e) => `var(--chart-${e % 5 + 1})`, O = (e) => `৳ ${Math.round(e).toLocaleString("en-IN")}`, J = (e) => Math.abs(e) >= 1e7 ? `৳ ${+(e / 1e7).toFixed(1)}Cr` : Math.abs(e) >= 1e5 ? `৳ ${+(e / 1e5).toFixed(0)}L` : Math.abs(e) >= 1e3 ? `৳ ${+(e / 1e3).toFixed(0)}K` : `৳ ${e}`, We = (e) => {
   if (e <= 0) return 1;
   const s = 10 ** Math.floor(Math.log10(e)), t = e / s;
   return (t <= 1 ? 1 : t <= 2 ? 2 : t <= 2.5 ? 2.5 : t <= 5 ? 5 : 10) * s;
@@ -939,94 +950,94 @@ function de({ label: e = "Income", color: s = 0, shape: t = "square" } = {}) {
   const n = document.createElement("li");
   return n.className = "o-legend__item", n.innerHTML = `<span class="o-legend__mark o-legend__mark--${t}" style="background:${j(s)}" aria-hidden="true"></span>${e}`, n;
 }
-function We({ items: e = [], shape: s = "square" } = {}) {
+function Je({ items: e = [], shape: s = "square" } = {}) {
   const t = document.createElement("ul");
   return t.className = "o-legend", e.forEach((n, o) => t.append(de({ label: n, color: o, shape: s }))), t;
 }
-function Ke({ title: e = "Nov 2026", rows: s = [{ name: "Income", value: 88e5 }, { name: "Expense", value: 64e5 }], format: t = z } = {}) {
+function Ke({ title: e = "Nov 2026", rows: s = [{ name: "Income", value: 88e5 }, { name: "Expense", value: 64e5 }], format: t = O } = {}) {
   const n = document.createElement("div");
   return n.className = "o-chart-tooltip", n.innerHTML = `<span class="o-chart-tooltip__title">${e}</span>${s.map((o, a) => `<span class="o-chart-tooltip__row"><span class="o-chart-tooltip__dot" style="background:${j(o.color ?? a)}"></span><span class="o-chart-tooltip__name">${o.name}</span><span class="o-chart-tooltip__value">${t(o.value)}</span></span>`).join("")}`, n;
 }
 const q = (e, s = {}) => {
-  const t = document.createElementNS(Je, e);
+  const t = document.createElementNS(ze, e);
   return Object.entries(s).forEach(([n, o]) => t.setAttribute(n, o)), t;
 };
 function G({ kind: e, labels: s, series: t, title: n, height: o, format: a, axisFormat: r, stacked: l, legend: i }) {
-  const u = o, d = { t: 12, r: 12, b: 28, l: 56 }, h = 600 - d.l - d.r, f = u - d.t - d.b, v = s.map((E, T) => t.reduce((k, A) => k + A.values[T], 0)), _ = Oe(Math.max(...l ? v : t.flatMap((E) => E.values))), m = (E) => d.t + f - E / _ * f, p = h / s.length, b = document.createElement("figure");
+  const u = o, d = { t: 12, r: 12, b: 28, l: 56 }, h = 600 - d.l - d.r, f = u - d.t - d.b, v = s.map((E, T) => t.reduce((k, A) => k + A.values[T], 0)), _ = We(Math.max(...l ? v : t.flatMap((E) => E.values))), m = (E) => d.t + f - E / _ * f, p = h / s.length, b = document.createElement("figure");
   b.className = "o-chart", n && (b.innerHTML = `<figcaption class="o-chart__title">${n}</figcaption>`);
   const $ = document.createElement("div");
   $.className = "o-chart__plot";
-  const x = q("svg", { viewBox: `0 0 600 ${u}`, role: "img", "aria-label": `${n || "Chart"}: ${t.map((E) => E.name).join(", ")} by ${s[0]} to ${s[s.length - 1]}` });
+  const M = q("svg", { viewBox: `0 0 600 ${u}`, role: "img", "aria-label": `${n || "Chart"}: ${t.map((E) => E.name).join(", ")} by ${s[0]} to ${s[s.length - 1]}` });
   for (let E = 0; E <= 4; E++) {
     const T = _ / 4 * E, k = m(T);
-    x.append(q("line", { x1: d.l, x2: 600 - d.r, y1: k, y2: k, class: E ? "o-chart__grid" : "o-chart__axis" }));
+    M.append(q("line", { x1: d.l, x2: 600 - d.r, y1: k, y2: k, class: E ? "o-chart__grid" : "o-chart__axis" }));
     const A = q("text", { x: d.l - 8, y: k + 4, "text-anchor": "end", class: "o-chart__label" });
-    A.textContent = r(T), x.append(A);
+    A.textContent = r(T), M.append(A);
   }
   s.forEach((E, T) => {
     const k = q("text", { x: d.l + p * T + p / 2, y: u - 8, "text-anchor": "middle", class: "o-chart__label" });
-    k.textContent = E, x.append(k);
+    k.textContent = E, M.append(k);
   });
-  const M = (E) => d.l + p * E + p / 2;
+  const x = (E) => d.l + p * E + p / 2;
   if (e === "bar") {
     const E = Math.min(p * 0.6, l || t.length === 1 ? 32 : 18 * t.length);
     s.forEach((T, k) => {
       let A = 0;
       t.forEach((H, F) => {
-        const I = H.values[k], V = l ? E : E / t.length, ue = l ? M(k) - E / 2 : M(k) - E / 2 + F * V, te = m(l ? A + I : I), K = m(l ? A : 0), pe = !l || F === t.length - 1, me = Math.max(0, K - te), P = pe ? Math.min(3, me) : 0, be = l ? V : V - 2;
-        x.append(q("path", { d: `M${ue},${K}V${te + P}q0,-${P} ${P},-${P}h${be - 2 * P}q${P},0 ${P},${P}V${K}Z`, style: `fill:${j(F)}`, class: "o-chart__bar" })), A += I;
+        const I = H.values[k], V = l ? E : E / t.length, ue = l ? x(k) - E / 2 : x(k) - E / 2 + F * V, te = m(l ? A + I : I), K = m(l ? A : 0), pe = !l || F === t.length - 1, me = Math.max(0, K - te), P = pe ? Math.min(3, me) : 0, be = l ? V : V - 2;
+        M.append(q("path", { d: `M${ue},${K}V${te + P}q0,-${P} ${P},-${P}h${be - 2 * P}q${P},0 ${P},${P}V${K}Z`, style: `fill:${j(F)}`, class: "o-chart__bar" })), A += I;
       });
     });
   } else {
     const E = s.map(() => 0), T = t.map((k) => k.values.map((A, H) => l ? E[H] += A : A));
     T.forEach((k, A) => {
-      const H = k.map((F, I) => `${M(I)},${m(F)}`);
+      const H = k.map((F, I) => `${x(I)},${m(F)}`);
       if (e === "area") {
-        const F = l && A ? T[A - 1].map((I, V) => `${M(V)},${m(I)}`).reverse() : [`${M(k.length - 1)},${m(0)}`, `${M(0)},${m(0)}`];
-        x.append(q("polygon", { points: [...H, ...F].join(" "), style: `fill:${j(A)}`, class: "o-chart__area" }));
+        const F = l && A ? T[A - 1].map((I, V) => `${x(V)},${m(I)}`).reverse() : [`${x(k.length - 1)},${m(0)}`, `${x(0)},${m(0)}`];
+        M.append(q("polygon", { points: [...H, ...F].join(" "), style: `fill:${j(A)}`, class: "o-chart__area" }));
       }
-      x.append(q("polyline", { points: H.join(" "), style: `stroke:${j(A)}`, class: "o-chart__line" }));
+      M.append(q("polyline", { points: H.join(" "), style: `stroke:${j(A)}`, class: "o-chart__line" }));
     });
   }
   const L = q("line", { y1: d.t, y2: d.t + f, class: "o-chart__hover", visibility: "hidden" });
-  x.append(L);
+  M.append(L);
   const S = t.map((E, T) => {
     const k = q("circle", { r: 4, style: `fill:${j(T)}`, class: "o-chart__dot", visibility: "hidden" });
-    return x.append(k), k;
+    return M.append(k), k;
   });
-  $.append(x);
+  $.append(M);
   const g = document.createElement("div");
   g.className = "o-chart__tip", g.hidden = !0, $.append(g);
   const N = (E) => {
     g.replaceChildren(Ke({ title: s[E], rows: t.map((k, A) => ({ name: k.name, value: k.values[E], color: A })), format: a })), g.hidden = !1;
-    const T = M(E) / 600 * $.clientWidth;
+    const T = x(E) / 600 * $.clientWidth;
     if (g.style.left = `${Math.min(T + 12, $.clientWidth - 210)}px`, e !== "bar") {
-      L.setAttribute("x1", M(E)), L.setAttribute("x2", M(E)), L.setAttribute("visibility", "visible");
+      L.setAttribute("x1", x(E)), L.setAttribute("x2", x(E)), L.setAttribute("visibility", "visible");
       let k = 0;
       S.forEach((A, H) => {
-        k += t[H].values[E], A.setAttribute("cx", M(E)), A.setAttribute("cy", m(l ? k : t[H].values[E])), A.setAttribute("visibility", "visible");
+        k += t[H].values[E], A.setAttribute("cx", x(E)), A.setAttribute("cy", m(l ? k : t[H].values[E])), A.setAttribute("visibility", "visible");
       });
     }
   }, w = () => {
     g.hidden = !0, L.setAttribute("visibility", "hidden"), S.forEach((E) => E.setAttribute("visibility", "hidden"));
   };
   return $.addEventListener("mousemove", (E) => {
-    const T = x.getBoundingClientRect(), k = (E.clientX - T.left) / T.width * 600, A = Math.floor((k - d.l) / p);
+    const T = M.getBoundingClientRect(), k = (E.clientX - T.left) / T.width * 600, A = Math.floor((k - d.l) / p);
     A >= 0 && A < s.length ? N(A) : w();
-  }), $.addEventListener("mouseleave", w), b.append($), t.length > 1 && b.append(We({ items: t.map((E) => E.name), shape: e === "line" ? "line" : "square" })), b.append(Ze(s, t, a)), b;
+  }), $.addEventListener("mouseleave", w), b.append($), t.length > 1 && b.append(Je({ items: t.map((E) => E.name), shape: e === "line" ? "line" : "square" })), b.append(Ze(s, t, a)), b;
 }
 function Ze(e, s, t) {
   const n = document.createElement("table");
   return n.className = "o-chart__data", n.innerHTML = `<thead><tr><th scope="col">Period</th>${s.map((o) => `<th scope="col">${o.name}</th>`).join("")}</tr></thead><tbody>${e.map((o, a) => `<tr><th scope="row">${o}</th>${s.map((r) => `<td>${t(r.values[a])}</td>`).join("")}</tr>`).join("")}</tbody>`, n;
 }
 const Q = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], Y = { name: "Income", values: [62e5, 71e5, 66e5, 79e5, 88e5, 83e5] }, ee = { name: "Expense", values: [51e5, 54e5, 59e5, 61e5, 64e5, 6e6] };
-function Rt({ type: e = "simple", labels: s = Q, series: t = e === "simple" ? [Y] : [Y, ee], title: n = "", height: o = 240, format: a = z, axisFormat: r = W } = {}) {
+function Rt({ type: e = "simple", labels: s = Q, series: t = e === "simple" ? [Y] : [Y, ee], title: n = "", height: o = 240, format: a = O, axisFormat: r = J } = {}) {
   return G({ kind: "bar", labels: s, series: t, title: n, height: o, format: a, axisFormat: r, stacked: e === "stacked", legend: !0 });
 }
-function Vt({ labels: e = Q, series: s = [Y, ee], title: t = "", height: n = 240, format: o = z, axisFormat: a = W } = {}) {
+function Vt({ labels: e = Q, series: s = [Y, ee], title: t = "", height: n = 240, format: o = O, axisFormat: a = J } = {}) {
   return G({ kind: "line", labels: e, series: s, title: t, height: n, format: o, axisFormat: a, stacked: !1, legend: !0 });
 }
-function Ut({ type: e = "simple", labels: s = Q, series: t = e === "simple" ? [Y] : [Y, ee], title: n = "", height: o = 240, format: a = z, axisFormat: r = W } = {}) {
+function Ut({ type: e = "simple", labels: s = Q, series: t = e === "simple" ? [Y] : [Y, ee], title: n = "", height: o = 240, format: a = O, axisFormat: r = J } = {}) {
   return G({ kind: "area", labels: s, series: t, title: n, height: o, format: a, axisFormat: r, stacked: e === "stacked", legend: !0 });
 }
 function Yt({
@@ -1034,16 +1045,16 @@ function Yt({
   centerLabel: s = "Total cost",
   title: t = "",
   legend: n = "right",
-  format: o = z,
-  centerFormat: a = W
+  format: o = O,
+  centerFormat: a = J
 } = {}) {
   const r = e.reduce((p, b) => p + b.value, 0), l = document.createElement("figure");
   l.className = `o-chart o-donut o-donut--${n}`, t && (l.innerHTML = `<figcaption class="o-chart__title">${t}</figcaption>`);
   const i = 70, c = 48, u = 80, d = q("svg", { viewBox: "0 0 160 160", role: "img", "aria-label": `${t || s}: ${e.map((p) => `${p.name} ${Math.round(p.value / r * 100)}%`).join(", ")}` });
   let h = -Math.PI / 2;
   e.forEach((p, b) => {
-    const $ = p.value / r * Math.PI * 2, x = h + $, M = $ > Math.PI ? 1 : 0, L = (N, w) => `${u + N * Math.cos(w)},${u + N * Math.sin(w)}`, S = q("path", { d: `M${L(i, h)}A${i},${i} 0 ${M} 1 ${L(i, x)}L${L(c, x)}A${c},${c} 0 ${M} 0 ${L(c, h)}Z`, style: `fill:${j(b)}`, class: "o-donut__seg" }), g = q("title");
-    g.textContent = `${p.name}: ${o(p.value)} (${Math.round(p.value / r * 100)}%)`, S.append(g), d.append(S), h = x;
+    const $ = p.value / r * Math.PI * 2, M = h + $, x = $ > Math.PI ? 1 : 0, L = (N, w) => `${u + N * Math.cos(w)},${u + N * Math.sin(w)}`, S = q("path", { d: `M${L(i, h)}A${i},${i} 0 ${x} 1 ${L(i, M)}L${L(c, M)}A${c},${c} 0 ${x} 0 ${L(c, h)}Z`, style: `fill:${j(b)}`, class: "o-donut__seg" }), g = q("title");
+    g.textContent = `${p.name}: ${o(p.value)} (${Math.round(p.value / r * 100)}%)`, S.append(g), d.append(S), h = M;
   });
   const f = q("text", { x: u, y: u - 4, "text-anchor": "middle", class: "o-donut__label" });
   f.textContent = s;
@@ -1057,7 +1068,7 @@ function Yt({
     $.insertAdjacentHTML("beforeend", `<span class="o-legend__value">${Math.round(p.value / r * 100)}%</span>`), m.append($);
   }), _.append(m), l.append(_), l;
 }
-function zt({ content: e = "", height: s = 200, width: t = "", orientation: n = "vertical", label: o = "Scrollable content" } = {}) {
+function Ot({ content: e = "", height: s = 200, width: t = "", orientation: n = "vertical", label: o = "Scrollable content" } = {}) {
   const a = document.createElement("div");
   return a.className = `o-scroll-area o-scroll-area--${n}`, a.tabIndex = 0, a.setAttribute("role", "region"), a.setAttribute("aria-label", o), s && (a.style.maxHeight = typeof s == "number" ? `${s}px` : s), t && (a.style.maxWidth = typeof t == "number" ? `${t}px` : t), typeof e == "string" ? a.innerHTML = e : a.append(e), a;
 }
@@ -1089,7 +1100,7 @@ function Qe({ groups: e = Ge, placeholder: s = "Search pages and actions…", on
       const p = document.createElement("div");
       p.setAttribute("role", "group"), p.setAttribute("aria-labelledby", `${o}-g${_}`), p.innerHTML = `<div class="o-menu__group" id="${o}-g${_}">${v.group}</div>`, m.forEach((b) => {
         const $ = document.createElement("div");
-        $.className = "o-option o-command__item", $.id = `${o}-${f++}`, $.setAttribute("role", "option"), $.setAttribute("aria-selected", "false"), $.innerHTML = `${b.icon ? y(b.icon) : ""}<span class="o-menu__label"><span>${b.label}</span>${b.description ? `<span class="o-menu__desc">${b.description}</span>` : ""}</span>${b.shortcut ? `<kbd class="o-kbd">${b.shortcut}</kbd>` : ""}`, $.addEventListener("mousedown", (x) => x.preventDefault()), $.addEventListener("mousemove", () => u(i.indexOf($))), $.addEventListener("click", () => {
+        $.className = "o-option o-command__item", $.id = `${o}-${f++}`, $.setAttribute("role", "option"), $.setAttribute("aria-selected", "false"), $.innerHTML = `${b.icon ? y(b.icon) : ""}<span class="o-menu__label"><span>${b.label}</span>${b.description ? `<span class="o-menu__desc">${b.description}</span>` : ""}</span>${b.shortcut ? `<kbd class="o-kbd">${b.shortcut}</kbd>` : ""}`, $.addEventListener("mousedown", (M) => M.preventDefault()), $.addEventListener("mousemove", () => u(i.indexOf($))), $.addEventListener("click", () => {
           b.onSelect?.(), t?.(b);
         }), p.append($), i.push($);
       }), l.append(p);
@@ -1113,7 +1124,7 @@ function et({ onSelect: e, ...s } = {}) {
     a.target === n && o();
   }), document.body.append(n), n.showModal(), n.querySelector("input").focus(), o;
 }
-function Jt(e = {}) {
+function zt(e = {}) {
   const s = (t) => {
     (t.ctrlKey || t.metaKey) && t.key.toLowerCase() === "k" && !document.querySelector(".o-command-dialog") && (t.preventDefault(), et(e));
   };
@@ -1133,7 +1144,7 @@ function at({ title: e, description: s = "", time: t = "", read: n = !1, onClick
     a.querySelector("button").classList.add("is-read"), a.querySelector(".o-visually-hidden")?.remove(), o?.();
   }), a;
 }
-function Ot({ items: e = tt, onChange: s } = {}) {
+function Wt({ items: e = tt, onChange: s } = {}) {
   const t = document.createElement("section");
   t.className = "o-notifications", t.setAttribute("aria-label", "Notifications");
   const n = () => t.querySelectorAll(".o-notice:not(.is-read)").length;
@@ -1171,7 +1182,7 @@ function nt({ images: e = [], index: s = 0, title: t = "Images", onClose: n } = 
     r && (c.key === "ArrowLeft" && i(a - 1), c.key === "ArrowRight" && i(a + 1));
   }), e.length && i(a), o;
 }
-function Wt(e = {}) {
+function Jt(e = {}) {
   const s = document.activeElement, t = document.createElement("dialog");
   t.className = "o-lightbox-dialog", t.setAttribute("aria-label", e.title || "Images");
   const n = () => t.close(), o = nt({ ...e, onClose: n });
@@ -1198,30 +1209,30 @@ export {
   Qe as Command,
   It as DatePicker,
   vt as DescriptionList,
-  Mt as Dialog,
+  xt as Dialog,
   Yt as DonutChart,
   ft as EmptyState,
   Dt as Fieldset,
-  J as FileItem,
+  z as FileItem,
   jt as FileUpload,
   Pt as Header,
   le as ImageThumbnail,
   st as Input,
   ge as Kbd,
-  We as Legend,
+  Je as Legend,
   de as LegendItem,
   nt as Lightbox,
   Vt as LineChart,
   Te as Menu,
   at as NotificationItem,
-  Ot as NotificationPanel,
+  Wt as NotificationPanel,
   dt as NumberInput,
   Ce as OptionList,
   Ct as PageHeader,
   yt as Pagination,
   _t as ProgressBar,
   it as RadioGroup,
-  zt as ScrollArea,
+  Ot as ScrollArea,
   rt as Select,
   Tt as Sheet,
   Ht as Sidebar,
@@ -1236,20 +1247,20 @@ export {
   Bt as ThumbnailGroup,
   Nt as Timeline,
   we as Toast,
-  Me as Tooltip,
+  xe as Tooltip,
   $t as addTooltip,
   wt as attachMenu,
-  Jt as bindCommandShortcut,
-  z as formatBDT,
+  zt as bindCommandShortcut,
+  O as formatBDT,
   re as formatDate,
   y as icon,
   ot as iconNames,
   At as openAlertDialog,
   et as openCommand,
-  xt as openDialog,
-  Wt as openLightbox,
+  Mt as openDialog,
+  Jt as openLightbox,
   qt as openSheet,
   Ue as parseDate,
-  W as shortBDT,
+  J as shortBDT,
   Lt as showToast
 };
