@@ -1,0 +1,78 @@
+import { Meta, Canvas, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as Stories from './button.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+# Button
+
+<p className="o-doc-lede">Starts an action, like saving, approving or deleting. Use one primary button in each area of a page.</p>
+
+<Canvas of={Stories.Primary} />
+
+## Usage guidelines
+
+- Use **one primary button** per page area, for the most important action. Use secondary or outline for the rest.
+- Use **destructive** for actions that delete or reject. Ask for confirmation with an Alert dialog when it can’t be undone.
+- Write the label as a verb that says what happens: **Approve**, **Save draft**, **Export**. Avoid “OK” and “Submit”.
+- Use the **link** variant for small actions inside text. To go to another page, use a real link (`<a>`), not a button.
+- Show **loading** while the action runs, so people don’t click twice.
+
+## Anatomy
+
+```js
+import { Button } from 'ordin';
+
+const button = Button({ label: 'Approve', variant: 'primary', startIcon: 'check' });
+document.body.append(button);
+```
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Container</span><span><b>2</b> Start icon (optional)</span><span><b>3</b> Label</span><span><b>4</b> End icon (optional)</span>
+</div>
+
+## Examples
+
+### Variants
+
+Primary for the main action, secondary and outline for others, ghost for low-emphasis actions, destructive for deleting.
+
+<Canvas of={Stories.AllVariants} />
+
+### With an icon
+
+Icons help people scan, but the label still carries the meaning.
+
+<Canvas of={Stories.Outline} />
+
+### Loading
+
+The button keeps its width and shows a spinner. It can’t be clicked again until the action finishes.
+
+<Canvas of={Stories.Loading} />
+
+### Disabled
+
+Use sparingly. If possible, keep the button active and explain what is missing when it is clicked.
+
+<Canvas of={Stories.Disabled} />
+
+## API reference
+
+Change a prop to see the button update.
+
+<Canvas of={Stories.Primary} sourceState="none" />
+<Controls of={Stories.Primary} />
+
+Returns an `HTMLButtonElement` with the class `o-btn`. Add your own handler with `button.onclick` or `addEventListener('click', …)`. For an icon-only button, add the class `o-btn--icon` and an `aria-label`.
+
+## Accessibility
+
+- Renders a native `<button type="button">`, so it works with the keyboard (Tab, Enter, Space) out of the box.
+- Icon-only buttons need an `aria-label` that says what the button does.
+- Loading buttons set `aria-busy="true"`.
+- Keyboard focus shows a visible 3px ring.
+
+## Design tokens
+
+Every colour comes from `button.*` component tokens, for example `--button-primary-background-default`, `--button-primary-text-default` and `--button-primary-background-hover`. Height uses `--size-control-sm` (32px), radius `--radius-control`, focus ring `--effect-focus-default`.

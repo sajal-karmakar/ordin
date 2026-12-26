@@ -1,0 +1,6 @@
+.o-doc-lede{font-size:18px;line-height:1.55;color:inherit;opacity:.8;margin:0 0 24px;max-width:680px}
+.o-doc-anatomy{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
+.o-doc-anatomy span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #E6E3E3;border-radius:999px;font-size:13px}
+.o-doc-anatomy b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:999px;background:#1F5EFF;color:#fff;font-size:11px}
+.o-doc-table table{width:100%}
+.o-doc-table td:first-child code{white-space:nowrap}

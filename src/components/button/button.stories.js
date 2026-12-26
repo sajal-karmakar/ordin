@@ -3,11 +3,15 @@ import { iconNames } from '../icons.js';
 
 export default {
   title: 'Components/Button',
+  tags: ['!autodocs'],
   render: (args) => Button(args),
   argTypes: {
-    variant: { control: 'select', options: ['primary', 'secondary', 'outline', 'ghost', 'destructive', 'destructive-subtle', 'link'] },
-    startIcon: { control: 'select', options: ['', ...iconNames] },
-    endIcon: { control: 'select', options: ['', ...iconNames] },
+    label: { description: 'Text on the button.', table: { defaultValue: { summary: "'Button'" } } },
+    variant: { description: 'Visual style and emphasis.', control: 'select', options: ['primary', 'secondary', 'outline', 'ghost', 'destructive', 'destructive-subtle', 'link'], table: { type: { summary: "'primary' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'destructive-subtle' | 'link'" }, defaultValue: { summary: "'primary'" } } },
+    startIcon: { description: 'Icon name shown before the label.', control: 'select', options: ['', ...iconNames], table: { defaultValue: { summary: "''" } } },
+    endIcon: { description: 'Icon name shown after the label.', control: 'select', options: ['', ...iconNames], table: { defaultValue: { summary: "''" } } },
+    disabled: { description: 'Turns the button off.', table: { defaultValue: { summary: 'false' } } },
+    loading: { description: 'Shows a spinner and blocks clicks.', table: { defaultValue: { summary: 'false' } } },
   },
   args: { label: 'Approve', variant: 'primary', startIcon: '', endIcon: '', disabled: false, loading: false },
   parameters: { docs: { description: { component: 'Buttons start an action. Use one primary button per area; use secondary or outline for the rest. Destructive is for actions that delete or reject.' } } },
