@@ -25,3 +25,13 @@
 .o-check--readonly { cursor: default; }
 .o-check--readonly .o-check__box, .o-check--readonly input:checked + .o-check__box { background: var(--selection-background-readonly); border-color: var(--selection-border-readonly); color: var(--selection-icon-readonly); }
 .o-check--disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+
+/* Checkbox group: matches the Ordin Figma "Checkbox group" (label 14 medium, gap 8; horizontal gap 24; helper 12). */
+.o-check-group { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacing-8); font-family: var(--font-family-sans); min-width: 0; }
+.o-check-group legend { padding: 0; margin-bottom: var(--spacing-8); display: flex; gap: var(--spacing-4); align-items: baseline;
+  font: var(--font-weight-medium) var(--label-md-size)/var(--label-md-line-height) var(--font-family-sans); color: var(--field-label-default); }
+.o-check-group__options { display: flex; flex-direction: column; gap: var(--spacing-8); }
+.o-check-group--horizontal .o-check-group__options { flex-direction: row; flex-wrap: wrap; gap: var(--spacing-24); }
+.o-check-group--error .o-field__helper { color: var(--field-helper-error); }
+.o-check-group--disabled { opacity: var(--opacity-disabled); }
+.o-check-group--disabled .o-check { opacity: 1; }

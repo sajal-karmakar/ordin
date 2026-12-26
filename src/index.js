@@ -4,7 +4,7 @@ import './styles/base.css';
 export { Button } from './components/button/button.js';
 export { Input } from './components/input/input.js';
 export { Select } from './components/select/select.js';
-export { Checkbox } from './components/checkbox/checkbox.js';
+export { Checkbox, CheckboxGroup } from './components/checkbox/checkbox.js';
 export { Textarea } from './components/textarea/textarea.js';
 export { RadioGroup } from './components/radio/radio.js';
 export { Switch } from './components/switch/switch.js';

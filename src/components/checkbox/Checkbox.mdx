@@ -46,11 +46,11 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 
 ### Groups
 
-- Put related checkboxes in a **Fieldset** with a short title, so people (and screen readers) know what the list is about: “Notify me when”.
-- Add a description if it helps, like “Pick any.” or “Pick at least one.”
+- Put related checkboxes in a **Checkbox group** with a short title, so people (and screen readers) know what the list is about: “Notify me when”.
+- Use the group’s helper text if it helps, like “Pick any.” or “Pick at least one.”
 - **Stack checkboxes vertically**. A vertical list is faster to scan. Use a row only for two or three very short labels.
 - Put options in a logical order: most common first, or alphabetical.
-- Keep 12px between checkboxes in a list.
+- The group keeps 8px between stacked options and 24px between options in a row.
 
 <Canvas of={Stories.Group} sourceState="none" />
 
@@ -86,10 +86,12 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 
 ### Validation
 
-- Show an **error** when a required box isn’t ticked on submit, such as a confirmation. Put a message under it that says what’s needed: “Confirm the amounts to submit the voucher.”
-- For a group, put the message under the group, not under each box: “Pick at least one department.”
+- Show an **error** when a required choice is missing on submit. Say what’s needed: “Pick at least one department.”
+- Put **one message under the group**, not under each box. The Checkbox group shows it and links it to the group for screen readers.
+- A single required checkbox, like a confirmation, also goes in a Checkbox group, so it can show its message: “Confirm the amounts to submit the voucher.”
 
-<Canvas of={Stories.Error} sourceState="none" />
+<Canvas of={Stories.GroupError} sourceState="none" />
+<Canvas of={Stories.SingleError} sourceState="none" />
 
 ### Read only and disabled
 
@@ -102,7 +104,7 @@ export const DD = ({ doStory, dont, doText, dontText }) => (
 ## Anatomy
 
 <div className="o-doc-anatomy">
-  <span><b>1</b> Box</span><span><b>2</b> Check or dash</span><span><b>3</b> Label</span><span><b>4</b> Description (optional)</span><span><b>5</b> Group title (Fieldset)</span>
+  <span><b>1</b> Box</span><span><b>2</b> Check or dash</span><span><b>3</b> Label</span><span><b>4</b> Description (optional)</span><span><b>5</b> Group title</span><span><b>6</b> Group helper or message</span>
 </div>
 
 - **Box:** `--size-selection`, `--radius-checkbox` corners, 8px from the label.
@@ -123,6 +125,8 @@ Change a prop to see the checkbox update.
 <Canvas of={Stories.Unchecked} sourceState="none" />
 <Controls of={Stories.Unchecked} />
 
+`CheckboxGroup()` takes `label`, `options`, `value` (checked labels), `orientation`, `state`, `helper`, `required`, `optional` and `onChange` (gets the checked labels). See its page for live controls.
+
 `Checkbox()` returns a `<label class="o-check">` with a native `<input type="checkbox">` inside. Read `el.querySelector('input').checked` and listen for `change`. Set `input.indeterminate = true` for the partly-checked state.
 
 ## Accessibility
@@ -133,7 +137,7 @@ Change a prop to see the checkbox update.
 - Read only sets `aria-readonly="true"` and stays in the tab order.
 - Errors set `aria-invalid="true"`. Add a text message too, so the error doesn’t rely on colour.
 - A checkbox with no visible label (like in a Table row) gets an `aria-label`. Give it a specific one, like “Select voucher JV-0142”.
-- Group checkboxes in a Fieldset so the group title is read with each option.
+- Checkbox group is a `<fieldset>` with a `<legend>`, so the title is read with each option, and its helper is linked with `aria-describedby`.
 
 ## Design tokens
 
@@ -155,5 +159,5 @@ Change a prop to see the checkbox update.
 
 - **Radio group:** to pick only one.
 - **Switch:** for settings that apply straight away.
-- **Fieldset:** to group checkboxes with a title.
+- **Checkbox group:** a titled set of checkboxes with one message. Its props are on the Checkbox group page.
 - **Table:** row selection with select all.
