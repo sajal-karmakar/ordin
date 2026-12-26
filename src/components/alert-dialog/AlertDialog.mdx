@@ -1,0 +1,147 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as Stories from './alert-dialog.stories.js';
+import '../../stories/docs.css';
+
+<Meta of={Stories} name="Docs" />
+
+export const DD = ({ doStory, dont, doText, dontText }) => (
+  <div className="o-dd">
+    <div className="o-dd__do"><Canvas of={doStory} sourceState="none" /><h5>Do</h5><p>{doText}</p></div>
+    <div className="o-dd__dont"><Canvas of={dont} sourceState="none" /><h5>Don’t</h5><p>{dontText}</p></div>
+  </div>
+);
+
+# Alert dialog
+
+<p className="o-doc-lede">A small dialog that asks people to confirm an important action before it happens, like deleting a voucher. It has no close button: people must choose.</p>
+
+<Canvas of={Stories.Try} />
+
+## Usage guidelines
+
+### When to use
+
+- Before an action that **can’t be undone**: deleting, voiding, closing an accounting period.
+- Before an action with **serious consequences** for money or other people: posting to the ledger, sending a payment, submitting with known problems.
+- When people should **stop and read** before going on.
+
+### When not to use
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Situation</th><th>Use instead</th></tr></thead>
+<tbody>
+<tr><td>The action can be undone easily, like archiving</td><td>Do it at once, then show a Toast with <b>Undo</b></td></tr>
+<tr><td>Everyday, low-risk actions like saving</td><td>No confirmation at all</td></tr>
+<tr><td>People need to fill in fields</td><td>Dialog</td></tr>
+<tr><td>A message with no decision</td><td>Alert or Toast</td></tr>
+</tbody>
+</table>
+</div>
+
+- **Don’t confirm everything.** If every action asks “Are you sure?”, people click through without reading, and the important ones lose their warning. Prefer **Undo** where it’s possible.
+
+### Choosing a tone
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Tone</th><th>Use it for</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Destructive</td><td>Deleting or removing something for good. The action button is red.</td><td>Delete JV-0142?</td></tr>
+<tr><td>Warning</td><td>Going ahead despite a known problem</td><td>Submit with missing cost centers?</td></tr>
+<tr><td>Info</td><td>A big step that is allowed and expected, but final</td><td>Close the October period?</td></tr>
+</tbody>
+</table>
+</div>
+
+<Canvas of={Stories.Warning} sourceState="none" />
+<Canvas of={Stories.Info} sourceState="none" />
+
+### Title
+
+- Ask a **question that names the action and the record**: “Delete JV-0142?”, “Close the October period?”.
+- Never “Are you sure?” or “Warning”. People should understand the choice from the title alone.
+
+### Description
+
+- Say **what will happen** and **what can’t be undone**: “This removes the voucher and its 3 lines. You can’t undo this.”
+- Mention anything people might not expect, like other records or people affected.
+- Keep it to one or two short sentences.
+
+### Buttons
+
+- The action button **repeats the verb** from the title: “Delete voucher”, “Close period”, “Submit anyway”. Never “Yes”, “OK” or “Confirm”.
+- The other button is **Cancel**. It is the safe choice, and it has focus when the dialog opens, so pressing Enter never deletes by accident.
+- There are always exactly **two buttons**: the action and Cancel.
+
+<DD doStory={Stories.DoSpecific} dont={Stories.DontVague}
+  doText="Name the action, the record and the result."
+  dontText="Don’t make people guess what “Yes” will do." />
+
+### Behaviour
+
+- It opens **only after people click** an action, never on its own.
+- There’s **no × button**, and clicking outside doesn’t close it. **Esc** and **Cancel** both mean “no”.
+- After confirming, do the action and show the result with a **Toast**: “Voucher deleted”.
+- If the action fails, keep things as they were and show an error Toast with Retry.
+
+## Anatomy
+
+<div className="o-doc-anatomy">
+  <span><b>1</b> Scrim</span><span><b>2</b> Tone icon</span><span><b>3</b> Title (question)</span><span><b>4</b> Description</span><span><b>5</b> Cancel</span><span><b>6</b> Action</span>
+</div>
+
+```js
+import { openAlertDialog, showToast } from 'ordin';
+
+deleteButton.addEventListener('click', async () => {
+  const yes = await openAlertDialog({
+    tone: 'destructive',
+    title: 'Delete JV-0142?',
+    description: 'This removes the voucher and its 3 lines. You can’t undo this.',
+    actionLabel: 'Delete voucher',
+  });
+  if (!yes) return;
+  await deleteVoucher();
+  showToast({ type: 'success', title: 'Voucher deleted' });
+});
+```
+
+## API reference
+
+Change a prop to see the dialog update.
+
+<Canvas of={Stories.Destructive} sourceState="none" />
+<Controls of={Stories.Destructive} />
+
+`openAlertDialog(options)` returns a **Promise** that resolves `true` when people confirm and `false` when they cancel or press Esc. `AlertDialog()` draws one in place, for mockups and docs.
+
+## Accessibility
+
+- Uses the browser’s `<dialog>` with `role="alertdialog"`, so screen readers announce it as an urgent question and read the title and description.
+- Focus moves to **Cancel** when it opens, and back to the button that opened it when it closes.
+- The page behind can’t be reached until people choose. **Tab** moves between Cancel and the action; **Esc** cancels.
+- The tone is shown by the icon and the words, not only colour.
+
+## Design tokens
+
+Alert dialog uses the Dialog tokens for the panel, plus its icon tokens:
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Part</th><th>Token</th></tr></thead>
+<tbody>
+<tr><td>Panel, scrim, text, footer</td><td>`--dialog-*` (same as Dialog)</td></tr>
+<tr><td>Destructive icon</td><td>`--alert-dialog-destructive-icon`, `--alert-dialog-destructive-icon-background`</td></tr>
+<tr><td>Warning icon</td><td>`--alert-dialog-warning-icon`, `--alert-dialog-warning-icon-background`</td></tr>
+<tr><td>Info icon</td><td>`--alert-dialog-info-icon`, `--alert-dialog-info-icon-background`</td></tr>
+<tr><td>Icon shape / spacing</td><td>`--radius-pill`, `--spacing-16`, `--spacing-24`</td></tr>
+</tbody>
+</table>
+</div>
+
+## Related components
+
+- **Dialog:** for tasks with fields.
+- **Toast:** to confirm the result, or to offer Undo instead of asking first.
+- **Button:** the destructive variants that open an Alert dialog.
