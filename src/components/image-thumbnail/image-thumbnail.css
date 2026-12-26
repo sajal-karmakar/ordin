@@ -1,0 +1,11 @@
+.o-thumb { display: inline-grid; place-items: center; flex: none; padding: 0; overflow: hidden; border: 1px solid var(--thumbnail-border); background: var(--thumbnail-background); color: var(--thumbnail-count-text); font: var(--font-weight-medium) var(--label-sm-size)/1 var(--font-family-sans); box-sizing: border-box; }
+.o-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.o-thumb--sm { width: 32px; height: 32px; border-radius: var(--radius-4); } .o-thumb--sm .o-icon { width: 14px; height: 14px; }
+.o-thumb--md { width: 48px; height: 48px; border-radius: var(--radius-6); } .o-thumb--md .o-icon { width: 18px; height: 18px; }
+.o-thumb--lg { width: 72px; height: 72px; border-radius: var(--radius-8); font-size: var(--label-md-size); } .o-thumb--lg .o-icon { width: 24px; height: 24px; }
+.o-thumb--empty { background: var(--thumbnail-empty-background); border-style: dashed; }
+button.o-thumb { cursor: pointer; }
+button.o-thumb:hover { border-color: var(--thumbnail-border-hover); }
+button.o-thumb:focus-visible { outline: 2px solid var(--border-brand-default); outline-offset: 2px; }
+.o-thumb.is-selected { border: 2px solid var(--thumbnail-border-selected); }
+.o-thumb-group { display: flex; gap: var(--spacing-8); flex-wrap: wrap; }

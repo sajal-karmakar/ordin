@@ -37,3 +37,7 @@ export { PageHeader } from './components/page-header/page-header.js';
 export { Sidebar } from './components/sidebar/sidebar.js';
 export { Header } from './components/header/header.js';
 export { icon, iconNames } from './components/icons.js';
+export { Combobox } from './components/combobox/combobox.js';
+export { DatePicker, Calendar, formatDate, parseDate } from './components/date-picker/date-picker.js';
+export { FileUpload, FileItem } from './components/file-upload/file-upload.js';
+export { ImageThumbnail, ThumbnailGroup } from './components/image-thumbnail/image-thumbnail.js';

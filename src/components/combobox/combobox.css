@@ -1,0 +1,7 @@
+.o-combobox { position: relative; }
+.o-combobox__toggle { display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--combobox-caret); cursor: pointer; }
+.o-combobox__toggle .o-icon { width: 16px; height: 16px; transition: transform .15s; }
+.o-combobox.is-open .o-combobox__toggle .o-icon { transform: rotate(180deg); }
+.o-combobox__toggle:disabled { cursor: not-allowed; opacity: var(--opacity-disabled); }
+.o-combobox__list { top: calc(100% + var(--spacing-4)); left: 0; width: 100%; max-width: none; max-height: 240px; overflow-y: auto; }
+.o-combobox:has(.o-field__helper) .o-combobox__list { top: calc(100% - 14px); }
