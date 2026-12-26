@@ -620,6 +620,45 @@
   --switch-track-off-hover: var(--border-base-input);
   --switch-thumb-default: var(--icon-brand-on-brand);
   --number-input-divider: var(--border-base-default);
+  --tooltip-background: var(--background-layer-inverse);
+  --tooltip-text: var(--text-base-inverse);
+  --tooltip-shortcut: var(--text-base-inverse-muted);
+  --card-background: var(--background-layer-surface);
+  --card-border-default: var(--border-base-default);
+  --card-border-hover: var(--border-base-strong);
+  --card-border-focus: var(--border-base-focus);
+  --card-title: var(--text-base-primary);
+  --card-description: var(--text-base-muted);
+  --card-icon: var(--icon-base-muted);
+  --avatar-background: var(--background-brand-subtle);
+  --avatar-text: var(--text-brand-default);
+  --avatar-image-background: var(--background-state-muted);
+  --avatar-image-icon: var(--icon-base-muted);
+  --skeleton-background: var(--background-skeleton);
+  --empty-state-media-background: var(--background-state-muted);
+  --empty-state-media-icon: var(--icon-base-muted);
+  --empty-state-media-background-error: var(--background-status-error-subtle);
+  --empty-state-media-icon-error: var(--icon-status-error);
+  --empty-state-title: var(--text-base-primary);
+  --empty-state-description: var(--text-base-muted);
+  --progress-track: var(--background-state-muted);
+  --progress-fill-active: var(--background-brand-default);
+  --progress-fill-success: var(--background-status-success);
+  --progress-fill-error: var(--background-status-error);
+  --progress-label: var(--text-base-primary);
+  --progress-value: var(--text-base-muted);
+  --progress-helper-default: var(--text-base-muted);
+  --progress-helper-error: var(--text-status-error);
+  --progress-icon-success: var(--icon-status-success);
+  --progress-icon-error: var(--icon-status-error);
+  --spinner-track-default: var(--border-base-default);
+  --spinner-indicator-brand: var(--icon-brand-default);
+  --spinner-indicator-neutral: var(--icon-base-muted);
+  --spinner-indicator-on-color: var(--icon-brand-on-brand);
+  --description-list-label: var(--text-base-muted);
+  --description-list-value: var(--text-base-primary);
+  --description-list-link: var(--text-brand-default);
+  --description-list-divider: var(--border-base-default);
 }
 
 /* 08 Effects: shadows and focus rings (colours follow light / dark) */

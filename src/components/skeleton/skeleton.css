@@ -1,0 +1,6 @@
+/* Skeleton: matches the Ordin Figma "Skeleton" (Line 12, Title 20, Circle 32, Block 96; radius 4). */
+.o-skeleton { display: block; background: var(--skeleton-background); border-radius: 4px; }
+.o-skeleton--line { height: 12px; } .o-skeleton--title { height: 20px; width: 60%; }
+.o-skeleton--circle { width: 32px; height: 32px; border-radius: var(--radius-pill); } .o-skeleton--block { height: 96px; border-radius: var(--radius-control); }
+@media (prefers-reduced-motion: no-preference) { .o-skeleton { animation: o-pulse 1.4s ease-in-out infinite; } }
+@keyframes o-pulse { 50% { opacity: .55; } }

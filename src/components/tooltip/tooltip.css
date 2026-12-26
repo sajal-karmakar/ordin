@@ -1,0 +1,10 @@
+/* Tooltip: matches the Ordin Figma "Tooltip" (padding 6/12, radius control, inverse colours, 10x5 arrow). */
+.o-tooltip { position: absolute; z-index: 1100; max-width: 240px; padding: 6px var(--spacing-12); border-radius: var(--radius-control); pointer-events: none;
+  background: var(--tooltip-background); color: var(--tooltip-text); font: var(--font-weight-regular) var(--body-xs-size)/var(--body-xs-line-height) var(--font-family-sans);
+  display: inline-flex; gap: var(--spacing-8); align-items: center; }
+.o-tooltip__shortcut { color: var(--tooltip-shortcut); }
+.o-tooltip::after { content: ''; position: absolute; width: 10px; height: 5px; background: var(--tooltip-background); clip-path: polygon(0 0, 100% 0, 50% 100%); left: calc(50% - 5px); top: 100%; }
+.o-tooltip[data-side="bottom"]::after { top: auto; bottom: 100%; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.o-tooltip[data-side="left"]::after { width: 5px; height: 10px; left: 100%; top: calc(50% - 5px); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.o-tooltip[data-side="right"]::after { width: 5px; height: 10px; left: auto; right: 100%; top: calc(50% - 5px); clip-path: polygon(100% 0, 100% 100%, 0 50%); }
+.o-tooltip--static { position: relative; }

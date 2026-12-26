@@ -1,0 +1,8 @@
+/* Spinner: matches the Ordin Figma "Spinner" (xs 12, sm 16, md 20, lg 32; brand, neutral, on colour). */
+.o-spin { --spin-size: 16px; --spin-color: var(--spinner-indicator-brand); display: inline-block; width: var(--spin-size); height: var(--spin-size); flex: none;
+  border-radius: var(--radius-pill); border: 2px solid var(--spinner-track-default); border-top-color: var(--spin-color); animation: o-spin .7s linear infinite; }
+.o-spin--xs { --spin-size: 12px; border-width: 1.5px; } .o-spin--md { --spin-size: 20px; } .o-spin--lg { --spin-size: 32px; border-width: 3px; }
+.o-spin--neutral { --spin-color: var(--spinner-indicator-neutral); }
+.o-spin--on-color { --spin-color: var(--spinner-indicator-on-color); border-color: transparent; border-top-color: var(--spin-color); }
+@keyframes o-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .o-spin { animation-duration: 2s; } }

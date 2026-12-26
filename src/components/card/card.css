@@ -1,0 +1,17 @@
+/* Card: matches the Ordin Figma "Card" (padding 24, gap 16, radius overlay; sm padding 16). Clickable cards show hover and focus. */
+.o-card { display: flex; flex-direction: column; gap: var(--spacing-16); padding: var(--spacing-24); background: var(--card-background);
+  border: var(--border-width-1) solid var(--card-border-default); border-radius: var(--radius-overlay); font-family: var(--font-family-sans); color: inherit; text-decoration: none; }
+.o-card--sm { padding: var(--spacing-16); gap: var(--spacing-12); }
+.o-card--clickable { cursor: pointer; transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+.o-card--clickable:hover { border-color: var(--card-border-hover); box-shadow: var(--shadow-xs); }
+.o-card--clickable:focus-visible { outline: none; border-color: var(--card-border-focus); box-shadow: var(--focus-default); }
+.o-card__header { display: flex; align-items: flex-start; gap: var(--spacing-12); }
+.o-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--spacing-4); }
+.o-card__title { margin: 0; font-size: var(--heading-h4-size); line-height: var(--heading-h4-line-height); font-weight: var(--font-weight-semibold); color: var(--card-title); }
+.o-card--sm .o-card__title { font-size: var(--body-md-size); line-height: var(--body-md-line-height); }
+.o-card__desc { margin: 0; font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--card-description); }
+.o-card__footer { display: flex; justify-content: flex-end; gap: var(--spacing-8); }
+.o-stat { display: flex; flex-direction: column; gap: var(--spacing-6); }
+.o-stat__value { font-size: var(--heading-h2-size); line-height: var(--heading-h2-line-height); letter-spacing: var(--heading-h2-letter-spacing); font-weight: var(--font-weight-semibold); color: var(--card-title); font-variant-numeric: tabular-nums; }
+.o-stat__trend { display: flex; align-items: center; gap: var(--spacing-6); }
+.o-stat__compare { font-size: var(--body-xs-size); line-height: var(--body-xs-line-height); color: var(--card-description); }

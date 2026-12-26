@@ -1,5 +1,7 @@
 import { icon } from '../icons.js';
 import { Button } from '../button/button.js';
+import '../avatar/avatar.css';
+import '../kbd/kbd.css';
 import './header.css';
 
 /** Ordin Header: global search (Ctrl K), notifications and the signed-in user. */

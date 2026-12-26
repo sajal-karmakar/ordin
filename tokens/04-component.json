@@ -1060,5 +1060,193 @@
       "$type": "color",
       "$value": "{border.base.default}"
     }
+  },
+  "tooltip": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.layer.inverse}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.base.inverse}"
+    },
+    "shortcut": {
+      "$type": "color",
+      "$value": "{text.base.inverse-muted}"
+    }
+  },
+  "card": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.layer.surface}"
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{border.base.strong}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{border.base.focus}"
+      }
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "description": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{icon.base.muted}"
+    }
+  },
+  "avatar": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.brand.subtle}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.brand.default}"
+    },
+    "image": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.state.muted}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.muted}"
+      }
+    }
+  },
+  "skeleton": {
+    "background": {
+      "$type": "color",
+      "$value": "{background.skeleton}"
+    }
+  },
+  "empty-state": {
+    "media": {
+      "background": {
+        "$type": "color",
+        "$value": "{background.state.muted}"
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{icon.base.muted}"
+      },
+      "background-error": {
+        "$type": "color",
+        "$value": "{background.status.error-subtle}"
+      },
+      "icon-error": {
+        "$type": "color",
+        "$value": "{icon.status.error}"
+      }
+    },
+    "title": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "description": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    }
+  },
+  "progress": {
+    "track": {
+      "$type": "color",
+      "$value": "{background.state.muted}"
+    },
+    "fill": {
+      "active": {
+        "$type": "color",
+        "$value": "{background.brand.default}"
+      },
+      "success": {
+        "$type": "color",
+        "$value": "{background.status.success}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{background.status.error}"
+      }
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "value": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    },
+    "helper": {
+      "default": {
+        "$type": "color",
+        "$value": "{text.base.muted}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{text.status.error}"
+      }
+    },
+    "icon": {
+      "success": {
+        "$type": "color",
+        "$value": "{icon.status.success}"
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{icon.status.error}"
+      }
+    }
+  },
+  "spinner": {
+    "track": {
+      "default": {
+        "$type": "color",
+        "$value": "{border.base.default}"
+      }
+    },
+    "indicator": {
+      "brand": {
+        "$type": "color",
+        "$value": "{icon.brand.default}"
+      },
+      "neutral": {
+        "$type": "color",
+        "$value": "{icon.base.muted}"
+      },
+      "on-color": {
+        "$type": "color",
+        "$value": "{icon.brand.on-brand}"
+      }
+    }
+  },
+  "description-list": {
+    "label": {
+      "$type": "color",
+      "$value": "{text.base.muted}"
+    },
+    "value": {
+      "$type": "color",
+      "$value": "{text.base.primary}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{text.brand.default}"
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{border.base.default}"
+    }
   }
 }

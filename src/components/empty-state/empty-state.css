@@ -1,0 +1,10 @@
+/* Empty state: matches the Ordin Figma "Empty state" (No data, No results, Error; sm, md, lg). */
+.o-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--spacing-8); padding: var(--spacing-16) 0; max-width: 280px; margin: 0 auto; font-family: var(--font-family-sans); }
+.o-empty--md { max-width: 360px; padding: var(--spacing-32) 0; gap: var(--spacing-12); } .o-empty--lg { max-width: 440px; padding: var(--spacing-48) 0; gap: var(--spacing-16); }
+.o-empty__media { width: 40px; height: 40px; border-radius: var(--radius-pill); display: grid; place-items: center; background: var(--empty-state-media-background); color: var(--empty-state-media-icon); }
+.o-empty--md .o-empty__media { width: 48px; height: 48px; } .o-empty--lg .o-empty__media { width: 64px; height: 64px; }
+.o-empty__media .o-icon { width: 50%; height: 50%; }
+.o-empty--error .o-empty__media { background: var(--empty-state-media-background-error); color: var(--empty-state-media-icon-error); }
+.o-empty__title { margin: 0; font-size: var(--body-md-size); line-height: var(--body-md-line-height); font-weight: var(--font-weight-semibold); color: var(--empty-state-title); }
+.o-empty__desc { margin: 0; font-size: var(--body-sm-size); line-height: var(--body-sm-line-height); color: var(--empty-state-description); }
+.o-empty__actions { display: flex; gap: var(--spacing-8); align-items: center; justify-content: center; flex-wrap: wrap; margin-top: var(--spacing-4); }
