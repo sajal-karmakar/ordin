@@ -31,9 +31,9 @@ export const WithTable = {
     box.className = 'o-table-wrap';
     const show = ({ page, perPage }) => {
       const t = Table({ columns, rows: all.slice((page - 1) * perPage, page * perPage) });
-      const table = t.querySelector('table');
-      const old = box.querySelector('table');
-      old ? old.replaceWith(table) : box.prepend(table);
+      t.className = 'o-table-scroll'; t.style.overflow = 'auto';
+      const old = box.querySelector('.o-table-scroll');
+      old ? old.replaceWith(t) : box.prepend(t);
     };
     show({ page: 1, perPage: 10 });
     box.append(Pagination({ total: all.length, noun: 'vouchers', onChange: show }));

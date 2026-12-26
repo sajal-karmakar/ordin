@@ -39,7 +39,12 @@ export const JournalVouchers = {
     alert.style.maxWidth = 'none';
     content.append(alert);
     const box = document.createElement('div'); box.className = 'o-table-wrap';
-    const show = ({ page, perPage }) => { const t = Table({ columns, rows: all.slice((page - 1) * perPage, page * perPage), selectable: true }).querySelector('table'); const old = box.querySelector('table'); old ? old.replaceWith(t) : box.prepend(t); };
+    const show = ({ page, perPage }) => {
+      // Keep the Table's own wrapper: it re-renders inside it when rows are selected or sorted.
+      const t = Table({ columns, rows: all.slice((page - 1) * perPage, page * perPage), selectable: true });
+      t.className = 'o-table-scroll'; t.style.overflow = 'auto';
+      const old = box.querySelector('.o-table-scroll'); old ? old.replaceWith(t) : box.prepend(t);
+    };
     show({ page: 1, perPage: 10 });
     box.append(Pagination({ total: all.length, noun: 'vouchers', onChange: show }));
     content.append(box);
