@@ -7,7 +7,7 @@
 .o-sidebar__body { flex: 1; display: flex; min-height: 0; }
 .o-sidebar__rail { width: 72px; display: flex; flex-direction: column; gap: var(--spacing-4); padding: var(--spacing-8) var(--spacing-4); background: var(--sidebar-rail-background); border-right: var(--border-width-1) solid var(--sidebar-border); }
 .o-rail-item { width: 64px; display: flex; flex-direction: column; align-items: center; gap: var(--spacing-4); padding: var(--spacing-8) var(--spacing-4); border: 0; border-radius: var(--radius-control); background: transparent; cursor: pointer;
-  color: var(--sidebar-rail-item-icon-default); font: var(--font-weight-medium) var(--label-xs-size, 12px)/16px var(--font-family-sans); }
+  color: var(--sidebar-rail-item-icon-default); font: var(--font-weight-medium) var(--body-xs-size)/var(--body-xs-line-height) var(--font-family-sans); }
 .o-rail-item .o-icon { width: 24px; height: 24px; }
 .o-rail-item span { color: var(--sidebar-rail-item-label-default); }
 .o-rail-item:hover { background: var(--sidebar-rail-item-background-hover); }

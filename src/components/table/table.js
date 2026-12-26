@@ -32,7 +32,7 @@ export function Table({ columns, rows, selectable = false, compact = false, acti
       if (!c.sortable) return `<th scope="col"${cls}>${c.label}</th>`;
       const active = sort.key === c.key;
       const aria = active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none';
-      return `<th scope="col"${cls} aria-sort="${aria}"><button type="button" class="o-sort" data-key="${c.key}" aria-sort-active="${active}">${c.label}${icon(active ? (sort.dir === 'asc' ? 'arrowUp' : 'arrowDown') : 'arrowsUpDown')}</button></th>`;
+      return `<th scope="col"${cls} aria-sort="${aria}"><button type="button" class="o-sort" data-key="${c.key}" data-active="${active}">${c.label}${icon(active ? (sort.dir === 'asc' ? 'arrowUp' : 'arrowDown') : 'arrowsUpDown')}</button></th>`;
     }).join('');
 
     const cell = (c, r) => {

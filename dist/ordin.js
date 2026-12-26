@@ -108,7 +108,7 @@ function U({ columns: t, rows: c, selectable: s = !1, compact: i = !1, actions: 
       const v = d.type === "number" ? ' class="o-num"' : "";
       if (!d.sortable) return `<th scope="col"${v}>${d.label}</th>`;
       const m = r.key === d.key, g = m ? r.dir === "asc" ? "ascending" : "descending" : "none";
-      return `<th scope="col"${v} aria-sort="${g}"><button type="button" class="o-sort" data-key="${d.key}" aria-sort-active="${m}">${d.label}${$(m ? r.dir === "asc" ? "arrowUp" : "arrowDown" : "arrowsUpDown")}</button></th>`;
+      return `<th scope="col"${v} aria-sort="${g}"><button type="button" class="o-sort" data-key="${d.key}" data-active="${m}">${d.label}${$(m ? r.dir === "asc" ? "arrowUp" : "arrowDown" : "arrowsUpDown")}</button></th>`;
     }).join(""), _ = (d, v) => {
       const m = v[d.key];
       return d.type === "number" ? `<td class="o-num">${A(m)}</td>` : d.type === "link" ? `<td><a href="#">${m}</a></td>` : d.type === "muted" ? `<td class="o-muted">${m}</td>` : d.type === "status" ? `<td data-badge="${m}"></td>` : `<td>${m}</td>`;

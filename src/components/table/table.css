@@ -16,7 +16,7 @@
 .o-table a:hover { text-decoration: underline; }
 .o-sort { display: inline-flex; align-items: center; gap: var(--spacing-4); border: 0; background: none; padding: 0; color: inherit; font: inherit; cursor: pointer; }
 .o-sort .o-icon { width: 14px; height: 14px; color: var(--table-header-icon); }
-.o-sort[aria-sort-active="true"] .o-icon { color: var(--table-sort-icon-active); }
+.o-sort[data-active="true"] .o-icon { color: var(--table-sort-icon-active); }
 th.o-num .o-sort { flex-direction: row-reverse; }
 .o-table tfoot td { background: var(--table-footer-background); color: var(--table-footer-text); font-weight: var(--font-weight-semibold); border-top: var(--border-width-1) solid var(--table-border-default); border-bottom: 0; }
 .o-table .o-actions { display: flex; gap: var(--spacing-4); }

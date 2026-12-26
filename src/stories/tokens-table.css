@@ -9,7 +9,7 @@
 .tk-use { color: var(--text-base-muted); }
 .tk-cell { display: flex; align-items: center; gap: 12px; color: var(--text-base-muted); }
 .tk-sw { width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border-base-default); flex: none; }
-.tk-dark { background: var(--background-layer-page); }
+.tk-dark, .tk-table td[data-theme="light"], .tk-table th { background: var(--background-layer-page); }
 .tk-scale { display: flex; flex-wrap: wrap; gap: 8px; }
 .tk-chip { width: 96px; font-size: 12px; color: var(--text-base-muted); }
 .tk-chip .tk-sw { width: 96px; height: 48px; margin-bottom: 6px; }
