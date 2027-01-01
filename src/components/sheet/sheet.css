@@ -9,3 +9,5 @@ div.o-sheet { height: 560px; }
 @media (prefers-reduced-motion: no-preference) { dialog.o-sheet[open] { animation: o-sheet-in .22s ease-out; } }
 @keyframes o-sheet-in { from { transform: translateX(32px); opacity: 0; } }
 .o-sheet__back { flex: none; margin-top: -2px; } /* Figma: 32px ghost icon button, 24px from the left, 12px before the title */
+/* Non-modal sheet: floats over the page without a scrim; the page stays usable. */
+.o-sheet--nonmodal[open] { position: fixed; inset: 0 0 0 auto; z-index: 900; box-shadow: var(--shadow-lg); }

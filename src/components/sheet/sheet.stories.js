@@ -4,6 +4,7 @@ import { Select } from '../select/select.js';
 import { Checkbox } from '../checkbox/checkbox.js';
 import { Button } from '../button/button.js';
 import { showToast } from '../toast/toast.js';
+import { Timeline } from '../timeline/timeline.js';
 
 const form = () => {
   const f = document.createElement('div');
@@ -53,3 +54,21 @@ export const Try = {
 const docOnly = { tags: ['!dev'], parameters: { controls: { disable: true } } };
 const dl = (rows) => { const d = document.createElement('dl'); d.style.cssText = 'display:grid;grid-template-columns:140px 1fr;gap:10px 16px;margin:0;font:14px/1.5 var(--font-family-sans);color:var(--text-base-primary)'; rows.forEach(([k, v]) => { d.insertAdjacentHTML('beforeend', `<dt style="color:var(--text-base-muted)">${k}</dt><dd style="margin:0">${v}</dd>`); }); return d; };
 export const Details = { ...docOnly, tags: ['!dev'], name: 'Details', parameters: { layout: 'fullscreen', controls: { disable: true } }, render: () => Sheet({ size: 'sm', title: 'HMKS1FB1', description: 'Fabric booking · Approved', body: dl([['Buyer', 'H&M'], ['Style no.', 'HMKS1'], ['Fabric', 'Single jersey 160 GSM'], ['Colour', 'Navy'], ['Finish qty', '12.00 kg'], ['Booked by', 'Rahim, 12 Dec 2026']]), primaryLabel: 'Edit', cancelLabel: 'Close' }) };
+
+export const NonModal = {
+  name: 'Non-modal', tags: ['!dev'], parameters: { layout: 'padded', controls: { disable: true } },
+  render: () => {
+    const w = document.createElement('div'); w.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap';
+    const open = (booking, items) => openSheet({ modal: false, size: 'sm', title: 'Activity history', description: `${booking} · HKS82`, body: Timeline({ label: `${booking} activity`, items }), footer: false });
+    const yarn = Button({ label: 'Yarn booking history', variant: 'outline' });
+    yarn.onclick = () => open('Yarn booking', [
+      { type: 'approved', title: 'Acknowledged', meta: 'Knitting department · Echotex · 16/07/2026, 10:30 AM' },
+      { type: 'updated', title: 'Completed and sent for acknowledgement', meta: 'Sajal Karmakar · Merchandising · 16/07/2026, 10:30 AM' },
+      { type: 'created', title: 'Started', meta: 'Sajal Karmakar · Merchandising · 16/07/2026, 10:30 AM' }]);
+    const gar = Button({ label: 'Garments booking history', variant: 'outline' });
+    gar.onclick = () => open('Garments booking', [
+      { type: 'rejected', title: 'Halted', meta: 'Sajal Karmakar · Merchandising · 16/07/2026, 10:30 AM' },
+      { type: 'created', title: 'Started', meta: 'Sajal Karmakar · Merchandising · 15/07/2026, 09:10 AM' }]);
+    w.append(yarn, gar); return w;
+  },
+};

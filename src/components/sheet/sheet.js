@@ -22,17 +22,26 @@ export function Sheet({ size = 'md', onBack, backLabel = '', ...opts } = {}) {
   return addBack(buildPanel(el, { prefix: 'o-sheet', ...opts }), onBack, backLabel);
 }
 
-/** openSheet(options): opens a modal Sheet from the right. Same behaviour as openDialog. onBack (and backLabel) adds a back button before the title. Returns a close function. */
-export function openSheet({ size = 'md', onPrimary, onClose, onBack, backLabel = '', ...opts } = {}) {
+/**
+ * openSheet(options): opens a Sheet from the right. Returns a close function.
+ * modal (default true): page behind is blocked and dimmed, like openDialog.
+ * modal: false — non-modal (NN/g): no scrim, the page stays usable; Esc or × closes it.
+ *   Opening another non-modal sheet replaces the one that is open (e.g. another row's history).
+ * onBack (and backLabel) adds a back button before the title.
+ */
+export function openSheet({ size = 'md', modal = true, onPrimary, onClose, onBack, backLabel = '', ...opts } = {}) {
+  if (!modal) document.querySelectorAll('dialog.o-sheet--nonmodal').forEach((x) => x.close());
   const opener = document.activeElement;
   const d = document.createElement('dialog');
-  d.className = `o-dialog o-sheet o-dialog--${size}`;
+  d.className = `o-dialog o-sheet o-dialog--${size}${modal ? '' : ' o-sheet--nonmodal'}`;
+  if (!modal) d.setAttribute('aria-modal', 'false');
   const close = () => d.close();
-  d.addEventListener('close', () => { d.remove(); onClose?.(); opener?.focus?.(); });
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  d.addEventListener('close', () => { document.removeEventListener('keydown', onKey); d.remove(); onClose?.(); if (opener?.isConnected) opener.focus?.(); });
   buildPanel(d, { prefix: 'o-sheet', ...opts, onClose: close, onPrimary: primaryThenClose(d, onPrimary, close) });
   addBack(d, onBack, backLabel);
   document.body.append(d);
-  d.showModal();
+  if (modal) d.showModal(); else { d.show(); document.addEventListener('keydown', onKey); }
   focusFirst(d);
   return close;
 }

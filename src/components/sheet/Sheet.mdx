@@ -93,6 +93,25 @@ Both are **modal**: the page behind can’t be used until the sheet closes.
 
 On small screens, the sheet shrinks so it never runs off the screen.
 
+### Modal or non-modal
+
+<div className="o-doc-table">
+<table>
+<thead><tr><th>Type</th><th>Use for</th><th>Page behind</th></tr></thead>
+<tbody>
+<tr><td>Modal (default)</td><td>A task people must finish or cancel: a form, an edit</td><td>Dimmed and blocked</td></tr>
+<tr><td>Non-modal (`modal: false`)</td><td>Information people read while they keep working: activity history, details of a row</td><td>Stays usable, no scrim</td></tr>
+</tbody>
+</table>
+</div>
+
+- A non-modal sheet floats over the right side of the page and doesn’t shrink it.
+- Opening another one (for example, another row’s history) **replaces** the open sheet.
+- Highlight the row the sheet belongs to, so people know what they are looking at.
+- Don’t put a form in a non-modal sheet: people could lose their changes by clicking the page.
+
+<Canvas of={Stories.NonModal} sourceState="none" />
+
 ### Saving and closing
 
 - When people open the sheet, focus goes to the **first field**, so they can start typing.
@@ -135,7 +154,8 @@ Change a prop to see the sheet update.
 
 ## Accessibility
 
-- Built on the browser’s `<dialog>` with `showModal()`: focus moves to the first field (or the primary button), the page behind can’t be reached with Tab or a screen reader, and **Esc** closes it.
+- Modal: built on the browser’s `<dialog>` with `showModal()`: focus moves to the first field (or the primary button), the page behind can’t be reached with Tab or a screen reader, and **Esc** closes it.
+- Non-modal: opened with `show()` and `aria-modal="false"`. Focus moves into the sheet, but people can Tab back to the page. **Esc** or × closes it.
 - The sheet is labelled by its title and described by its description.
 - When it closes, focus returns to the button that opened it.
 - The × button is labelled “Close”.
