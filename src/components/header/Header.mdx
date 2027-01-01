@@ -19,6 +19,7 @@ import '../../stories/docs.css';
 ### What goes in it
 
 - **Search** in the middle: finds records across the app. **Ctrl K** (⌘ K on Mac) jumps to it from anywhere.
+- **Theme toggle** left of the bell: switches between light and dark.
 - **Notifications** (bell) on the right, with the unread count. It opens the Notification panel.
 - **The signed-in person** on the far right: initials, name and role. It opens a menu with Profile, Settings and Sign out.
 
@@ -40,10 +41,19 @@ import '../../stories/docs.css';
 
 <Canvas of={Stories.NoNotifications} sourceState="none" />
 
+### Theme toggle
+
+- The icon shows the theme **you’ll switch to**: a **moon** in light mode, a **sun** in dark mode. Its label says it too: “Switch to dark theme”.
+- The choice is **remembered** on this device. Start from the person’s system setting the first time.
+- Switch the whole app at once, right away; don’t reload the page.
+- Turn it off (`themeToggle: false`) if your app only has one theme or sets it in Settings.
+
+<Canvas of={Stories.DarkTheme} sourceState="none" />
+
 ## Anatomy
 
 <div className="o-doc-anatomy">
-  <span><b>1</b> Search with Ctrl K hint</span><span><b>2</b> Notifications (bell + count)</span><span><b>3</b> User: avatar, name, role, chevron</span>
+  <span><b>1</b> Search with Ctrl K hint</span><span><b>2</b> Theme toggle</span><span><b>3</b> Notifications (bell + count)</span><span><b>4</b> User: avatar, name, role, chevron</span>
 </div>
 
 ```js
@@ -71,6 +81,7 @@ Change a prop to see the header update.
 - It is a `<header>` landmark.
 - The search field has a label (“Search”), and **Ctrl K / ⌘ K** focuses it.
 - The bell is labelled with the count: “Notifications, 12 unread”. The visible badge is hidden from screen readers so the number isn’t read twice.
+- The theme toggle is labelled with what it will do: “Switch to dark theme”. The label updates after each switch.
 - The user button announces that it opens a menu (`aria-haspopup="menu"`).
 
 ## Design tokens
