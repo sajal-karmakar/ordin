@@ -1,8 +1,9 @@
-/* Avatar: matches the Ordin Figma "Avatar" (sm 24, md 32, lg 40; initials or image). */
+/* Avatar: matches the Ordin Figma "Avatar" (sm 24, md 32, lg 40; Type Initials, Icon, Image). */
 .o-avatar { --avatar-size: 32px; width: var(--avatar-size); height: var(--avatar-size); flex: none; border-radius: var(--radius-pill); display: grid; place-items: center; overflow: hidden;
   background: var(--avatar-background); color: var(--avatar-text); font: var(--font-weight-semibold) 12px/1 var(--font-family-sans); }
 .o-avatar--sm { --avatar-size: 24px; font-size: 10px; } .o-avatar--lg { --avatar-size: 40px; font-size: 14px; }
-.o-avatar--image { background: var(--avatar-image-background); color: var(--avatar-image-icon); }
+.o-avatar--icon { background: var(--avatar-image-background); color: var(--avatar-image-icon); }
+.o-avatar--image { background: var(--avatar-image-background); }
 .o-avatar img { width: 100%; height: 100%; object-fit: cover; }
-.o-avatar .o-icon { width: 60%; height: 60%; }
+.o-avatar .o-icon { width: 16px; height: 16px; } .o-avatar--lg .o-icon { width: 20px; height: 20px; } /* Figma: 16 / 16 / 20 */
 .o-avatar-group { display: flex; } .o-avatar-group .o-avatar { box-shadow: 0 0 0 2px var(--background-layer-surface); } .o-avatar-group .o-avatar + .o-avatar { margin-left: -6px; }

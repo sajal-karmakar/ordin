@@ -8,7 +8,7 @@ import '../../stories/docs.css';
 
 <p className="o-doc-lede">A small circle that shows who someone is: their photo, or their initials when there’s no photo.</p>
 
-<Canvas of={Stories.Initials} />
+<Canvas of={Stories.Image} />
 
 ## Usage guidelines
 
@@ -22,13 +22,16 @@ import '../../stories/docs.css';
 - For **companies or parties**: use their name, or a logo image if you have one.
 - As **decoration**: an avatar should always stand for a real person.
 
-### Photo or initials
+### Types: Image, Initials, Icon
 
-- Show the **photo** when there is one. If it fails to load, a person icon shows instead.
-- Otherwise show **initials**: the first letters of the first two words of the name (“Sajal Ahmed” → “SA”).
-- With **no name**, a generic person icon shows.
+<Canvas of={Stories.Types} sourceState="none" />
 
-<Canvas of={Stories.NoName} sourceState="none" />
+- **Image:** show the person’s **photo** when there is one (`src`). It fills the circle and is cropped to fit.
+- **Initials:** no photo → the first letters of the first two words of the name (“Sajal Ahmed” → “SA”). If a photo **fails to load**, the initials show instead, so nobody sees a broken image.
+- **Icon:** no photo and no name → a generic person icon.
+- Use a clear, face-centred photo. Don’t use logos or group photos.
+
+<Canvas of={Stories.BrokenImage} sourceState="none" />
 
 ### Size
 
@@ -65,8 +68,8 @@ row.prepend(Avatar({ name: 'Rahim Uddin', size: 'sm' }));
 
 ## API reference
 
-<Canvas of={Stories.Initials} sourceState="none" />
-<Controls of={Stories.Initials} />
+<Canvas of={Stories.Image} sourceState="none" />
+<Controls of={Stories.Image} />
 
 ## Accessibility
 
